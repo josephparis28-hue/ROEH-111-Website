@@ -5,7 +5,7 @@ Built with HTML, CSS, and JavaScript.
 
 ## What this project is about
 
-ROEH 111 brings three different services together on one website. **Digital** is for people who need a business website or help maintaining one. **Restore** covers inquiries about small property repairs and maintenance. **Life** shares free, Scripture-centered resources for reflection and Kingdom growth.
+ROEH 111 brings three different services together on one website. **Digital** will be for people who need a business website or help maintaining one. **Restore** covers inquiries about small property repairs and maintenance. **Life** shares free, Scripture-centered resources for reflection and Kingdom growth.
 
 In Project 01, I built the foundation of the site and the main service pages. For Project 02, I have focused on making it easier for someone visiting for the first time to understand what is offered, find the right page, and know what to do next. I also added a searchable FAQ, a Life resource library, and improvements to the contact form, calculators, and mobile experience.
 
