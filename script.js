@@ -1,0 +1,601 @@
+'use strict';
+
+/**
+ * ROEH 111 — Project 02
+ * Shared site behavior: navigation, motion, price estimates, FAQ/resources,
+ * and Formspree inquiry handling. No framework or build step required.
+ */
+(() => {
+  const $ = (selector, parent = document) => parent.querySelector(selector);
+  const $$ = (selector, parent = document) => [
+    ...parent.querySelectorAll(selector)
+  ];
+
+  const money = (value) => Number(value).toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0
+  });
+
+  const copyrightYear = $('#copyright-year');
+  if (copyrightYear) {
+    copyrightYear.textContent = String(new Date().getFullYear());
+  }
+
+  const serviceArea = $('#service-area-label');
+  if (serviceArea && window.ROEH_CONFIG?.restoreServiceArea) {
+    serviceArea.textContent = window.ROEH_CONFIG.restoreServiceArea;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Accessible mobile navigation
+  // ---------------------------------------------------------------------------
+  const menuToggle = $('.nav-toggle');
+  const navigation = $('#primary-nav');
+
+  const closeNavigation = () => {
+    if (!navigation || !menuToggle) {
+      return;
+    }
+
+    navigation.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open menu');
+    document.body.classList.remove('menu-open');
+  };
+
+  if (menuToggle && navigation) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !navigation.classList.contains('is-open');
+
+      navigation.classList.toggle('is-open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      document.body.classList.toggle('menu-open', isOpen);
+    });
+
+    $$('a', navigation).forEach((link) => {
+      link.addEventListener('click', closeNavigation);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navigation.classList.contains('is-open')) {
+        closeNavigation();
+        menuToggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      const open = navigation.classList.contains('is-open');
+      const outsideMenu = !navigation.contains(event.target);
+      const outsideToggle = !menuToggle.contains(event.target);
+
+      if (open && outsideMenu && outsideToggle) {
+        closeNavigation();
+      }
+    });
+
+    window.matchMedia('(min-width:1051px)').addEventListener('change', (event) => {
+      if (event.matches) {
+        closeNavigation();
+      }
+    });
+  }
+
+  // The More menu holds the same destination links as the footer.
+  // Close it when clicking elsewhere, when leaving the page, or with Escape.
+  const moreMenu = $('.nav-more');
+  if (moreMenu) {
+    document.addEventListener('click', (event) => {
+      if (!moreMenu.contains(event.target)) moreMenu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && moreMenu.open) {
+        moreMenu.open = false;
+        moreMenu.querySelector('summary')?.focus();
+      }
+    });
+    $$('.nav-more-links a', moreMenu).forEach((link) => {
+      link.addEventListener('click', () => { moreMenu.open = false; });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Subtle scroll reveals; content remains visible without animation support.
+  // ---------------------------------------------------------------------------
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
+    const revealSelectors = [
+      '.section-heading',
+      '.split-feature',
+      '.section > .container > .eyebrow',
+      '.division-card',
+      '.service-tile',
+      '.package',
+      '.care-grid > *',
+      '.price-preview-grid article',
+      '.value-grid article',
+      '.process-grid > *',
+      '.resource-card',
+      '.case-study',
+      '.calc-card',
+      '.faq-tools',
+      '.faq-card',
+      '.contact-layout',
+      '.cta-grid'
+    ];
+
+    const targets = $$(revealSelectors.join(','));
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) {
+          return;
+        }
+
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+
+        // Remove the initial hidden state after the reveal completes.
+        entry.target.addEventListener('transitionend', () => {
+          entry.target.classList.remove('is-motion-pending');
+        }, { once: true });
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -24px 0px'
+    });
+
+    targets.forEach((element, index) => {
+      const rect = element.getBoundingClientRect();
+
+      // Never hide content that the visitor has already seen.
+      if (rect.top < window.innerHeight * 0.96 || rect.height === 0) {
+        return;
+      }
+
+      element.style.setProperty('--reveal-delay', `${(index % 3) * 65}ms`);
+      element.classList.add('roeh-reveal', 'is-motion-pending');
+      revealObserver.observe(element);
+    });
+
+    prefersReducedMotion.addEventListener?.('change', (event) => {
+      if (event.matches) {
+        revealObserver.disconnect();
+        targets.forEach((element) => {
+          element.classList.remove('is-motion-pending');
+        });
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Feedback when a visitor changes a pricing calculator field
+  // ---------------------------------------------------------------------------
+  const highlightEstimate = (output) => {
+    if (prefersReducedMotion.matches || !output) {
+      return;
+    }
+
+    const panel = output.closest('.calculator-result');
+    if (!panel) {
+      return;
+    }
+
+    panel.classList.remove('is-updating');
+    void panel.offsetWidth; // Restart the CSS animation on successive edits.
+    panel.classList.add('is-updating');
+  };
+
+  $$('.calculator-result').forEach((panel) => {
+    panel.addEventListener('animationend', () => {
+      panel.classList.remove('is-updating');
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // Price estimates (planning only; never binding customer quotations)
+  // ---------------------------------------------------------------------------
+  const digitalTier = $('#digital-tier');
+
+  // One calculation supplies both the displayed amount and inquiry notes.
+  const digitalEstimate = () => {
+    const pages = Math.max(0, Math.min(20, Number($('#extra-pages')?.value) || 0));
+    const copyPages = Math.max(0, Math.min(20, Number($('#copy-pages')?.value) || 0));
+    const care = Boolean($('#care-add')?.checked);
+    const total = (Number(digitalTier?.value) || 0) +
+      pages * 199 + copyPages * 175 + (care ? 59 : 0);
+    return { pages, copyPages, care, total };
+  };
+
+  const restoreEstimate = () => {
+    const hours = Math.max(0, Math.min(100, Number($('#restore-hours')?.value) || 0));
+    const supplierCost = Math.max(0, Math.min(100000, Number($('#restore-material')?.value) || 0));
+    const total = Math.max(149, 85 * hours) + supplierCost * 1.15;
+    return { hours, supplierCost, total };
+  };
+
+  // ---------------------------------------------------------------------------
+  // Searchable FAQ and category filter
+  // ---------------------------------------------------------------------------
+  const faqSearch = $('#faq-search');
+  const faqFilter = $('#faq-filter');
+
+  if (faqSearch && faqFilter) {
+    const cards = $$('.faq-card');
+
+    const refreshFAQ = () => {
+      const term = faqSearch.value.trim().toLowerCase();
+      const category = faqFilter.value;
+      let shown = 0;
+
+      cards.forEach((card) => {
+        const matchesCategory = category === 'all' ||
+          card.dataset.faqCategory === category;
+        const matchesSearch = !term || (card.dataset.faqText || '').includes(term);
+        const match = matchesCategory && matchesSearch;
+
+        card.hidden = !match;
+        if (!match) {
+          card.open = false;
+        }
+        if (match) {
+          shown++;
+        }
+      });
+
+      const count = $('#faq-count');
+      if (count) {
+        count.textContent = `Showing ${shown} of ${cards.length} questions`;
+      }
+      if ($('#faq-empty')) {
+        $('#faq-empty').hidden = shown !== 0;
+      }
+    };
+
+    faqSearch.addEventListener('input', refreshFAQ);
+    faqFilter.addEventListener('change', refreshFAQ);
+    refreshFAQ();
+  }
+
+  // ---------------------------------------------------------------------------
+  // ROEH Life resource filters and print action
+  // ---------------------------------------------------------------------------
+  const resourceCards = $$('.resource-card');
+
+  if (resourceCards.length) {
+    const resourceCount = $('#resource-count');
+    const resourceEmpty = $('#resource-empty');
+    if (resourceCount) {
+      resourceCount.textContent =
+        `Showing ${resourceCards.length} of ${resourceCards.length} resources`;
+    }
+
+    $$('.filter-pill').forEach((button) => {
+      button.addEventListener('click', () => {
+        const topic = button.dataset.resourceFilter;
+
+        $$('.filter-pill').forEach((item) => {
+          const selected = item === button;
+          item.classList.toggle('is-active', selected);
+          item.setAttribute('aria-pressed', String(selected));
+        });
+
+        let shown = 0;
+        resourceCards.forEach((card) => {
+          const match = topic === 'all' || card.dataset.resourceCategory === topic;
+          card.hidden = !match;
+          if (match) {
+            shown++;
+          }
+        });
+
+        if (resourceCount) {
+          resourceCount.textContent =
+            `Showing ${shown} of ${resourceCards.length} resources`;
+        }
+        if (resourceEmpty) {
+          resourceEmpty.hidden = shown !== 0;
+        }
+      });
+    });
+
+    $('#print-resources')?.addEventListener('click', () => window.print());
+  }
+
+  // ---------------------------------------------------------------------------
+  // Carry Digital and Restore calculator notes into a prefilled inquiry.
+  // ---------------------------------------------------------------------------
+  const digitalEstimateLink = $('#digital-estimate-link');
+  const restoreEstimateLink = $('#restore-estimate-link');
+  const tierLabels = {
+    '300': 'Launch',
+    '1000': 'Establish',
+    '2000': 'Elevate'
+  };
+
+  const estimateHref = (divisionName, summary, packageName = '') => {
+    const params = new URLSearchParams({
+      division: divisionName,
+      estimate: summary
+    });
+
+    if (packageName) {
+      params.set('package', packageName);
+    }
+
+    return 'contact.html?' + params.toString();
+  };
+
+  // Update the visible totals and estimate links using one calculation per
+  // division. Keeping them together prevents mismatched quoted amounts.
+  const refreshEstimates = () => {
+    if (digitalTier) {
+      const pkg = tierLabels[digitalTier.value] || 'Custom project';
+      const { pages, copyPages, care, total } = digitalEstimate();
+      const totalOutput = $('#digital-total');
+      if (totalOutput) totalOutput.textContent = money(total);
+
+      if (digitalEstimateLink) {
+        const notes = `${pkg} starting package; ${pages} extra standard pages; ` +
+          `${copyPages} optional copywriting pages; optional first month Essential Care: ` +
+          `${care ? 'yes' : 'no'}; illustrative total ${money(total)} before taxes and third-party fees.`;
+        digitalEstimateLink.href = estimateHref('Digital', notes, pkg);
+      }
+    }
+
+    if ($('#restore-hours')) {
+      const { hours, supplierCost, total } = restoreEstimate();
+      const totalOutput = $('#restore-total');
+      if (totalOutput) totalOutput.textContent = money(total);
+
+      if (restoreEstimateLink) {
+        const notes = `${hours} estimated labor hours at $85/hr with $149 minimum; ` +
+          `${money(supplierCost)} supplier material cost plus 15%; ` +
+          `illustrative job estimate ${money(total)} before tax and approved extras.`;
+        restoreEstimateLink.href = estimateHref('Restore', notes);
+      }
+    }
+  };
+
+  const watchCalculator = (fields, output) => {
+    fields.filter(Boolean).forEach((element) => {
+      element.addEventListener('input', () => {
+        refreshEstimates();
+        highlightEstimate(output);
+      });
+    });
+  };
+
+  watchCalculator(
+    [digitalTier, $('#extra-pages'), $('#copy-pages'), $('#care-add')],
+    $('#digital-total')
+  );
+  watchCalculator(
+    [$('#restore-hours'), $('#restore-material')],
+    $('#restore-total')
+  );
+  refreshEstimates();
+
+  // ---------------------------------------------------------------------------
+  // Branch-specific contact inquiries and Formspree submissions
+  // ---------------------------------------------------------------------------
+  const form = $('#inquiry-form');
+  if (!form) {
+    return;
+  }
+
+  const division = $('#division');
+  const status = $('#form-status');
+  const submitButton = $('#submit-btn');
+  const subjectField = $('#subject-field');
+  const preparedArea = $('#prepared-area');
+  const preparedText = $('#prepared-text');
+  const emailLink = $('#email-request');
+  const config = window.ROEH_CONFIG || {};
+  const formConfigured = typeof config.formEndpoint === 'string' &&
+    /^https:\/\//i.test(config.formEndpoint.trim());
+
+  if (formConfigured) {
+    submitButton.textContent = 'Send inquiry ↗';
+    form.setAttribute('action', config.formEndpoint);
+    form.setAttribute('method', 'POST');
+  } else {
+    submitButton.textContent = 'Prepare inquiry ↗';
+  }
+
+  // Restore the selected division, package, and estimate from the URL.
+  const prefill = new URLSearchParams(window.location.search);
+  const queryDivision = prefill.get('division');
+
+  if (['Digital', 'Restore', 'Life'].includes(queryDivision)) {
+    division.value = queryDivision;
+  }
+
+  const queryPackage = prefill.get('package');
+  if (queryPackage && $('#project-type')) {
+    const option = [...$('#project-type').options].find((item) => {
+      return item.value === queryPackage;
+    });
+    if (option) {
+      $('#project-type').value = queryPackage;
+    }
+  }
+
+  const estimateSummary = (prefill.get('estimate') || '').slice(0, 500);
+  const estimateDivision = ['Digital', 'Restore'].includes(division.value) &&
+    estimateSummary ? division.value : null;
+  const estimateContext = $('#estimate-context');
+  const estimateField = $('#planning-estimate');
+
+  if (estimateDivision && estimateContext && estimateField) {
+    estimateField.value = estimateSummary;
+  }
+
+  const updateBranch = () => {
+    $$('.branch-specific', form).forEach((section) => {
+      const show = section.dataset.visibleFor === division.value;
+      section.hidden = !show;
+      $$('input,select,textarea', section).forEach((element) => {
+        element.disabled = !show;
+      });
+    });
+
+    // Keep a calculator's notes only with the division that generated them.
+    // Disabled fields are not included in FormData submissions or copy fallback.
+    if (estimateContext && estimateField) {
+      const showEstimate = Boolean(estimateDivision) &&
+        division.value === estimateDivision;
+      estimateContext.hidden = !showEstimate;
+      estimateField.disabled = !showEstimate;
+    }
+
+    if (subjectField) {
+      subjectField.value = 'ROEH 111 — ' + (division.value || 'General') + ' inquiry';
+    }
+
+    status.textContent = '';
+    status.removeAttribute('data-kind');
+  };
+
+  division.addEventListener('change', updateBranch);
+  updateBranch();
+
+  const setEmailLink = () => {
+    const address = String(config.businessEmail || '').trim();
+    if (!emailLink) {
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      emailLink.hidden = true;
+      emailLink.removeAttribute('href');
+      return;
+    }
+
+    emailLink.href = 'mailto:' + encodeURIComponent(address) +
+      '?subject=' + encodeURIComponent('ROEH 111 inquiry — ' + (division.value || 'General')) +
+      '&body=' + encodeURIComponent(preparedText.value);
+    emailLink.hidden = false;
+  };
+
+  const getFormText = () => {
+    const data = new FormData(form);
+    const labels = {
+      fullName: 'Name',
+      email: 'Email',
+      division: 'Division',
+      projectType: 'Digital project',
+      propertyLocation: 'Property location',
+      propertyType: 'Property type',
+      lifeTopic: 'Life topic',
+      planningEstimate: 'Planning estimate',
+      timeline: 'Timeline',
+      details: 'Message'
+    };
+    const lines = ['ROEH 111 — New inquiry', ''];
+
+    Object.entries(labels).forEach(([key, label]) => {
+      const value = String(data.get(key) || '').trim();
+      if (value) {
+        lines.push(label + ': ' + value);
+      }
+    });
+
+    return lines.join('\n');
+  };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    status.textContent = '';
+    status.removeAttribute('data-kind');
+
+    $$('#inquiry-form [aria-invalid=true]').forEach((element) => {
+      element.removeAttribute('aria-invalid');
+    });
+
+    if (!form.checkValidity()) {
+      const invalid = $$('input,select,textarea', form).find((element) => {
+        return !element.disabled && !element.checkValidity();
+      });
+
+      if (invalid) {
+        invalid.setAttribute('aria-invalid', 'true');
+        invalid.focus();
+      }
+
+      status.dataset.kind = 'error';
+      status.textContent = 'Please complete the required fields and use a valid email address.';
+      return;
+    }
+
+    if ($('#website-check')?.value) {
+      return;
+    }
+
+    if (formConfigured) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending…';
+
+      try {
+        const response = await fetch(config.formEndpoint, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (!response.ok) {
+          throw new Error('Provider rejected the request');
+        }
+
+        form.reset();
+        updateBranch();
+        preparedArea.hidden = true;
+        status.dataset.kind = 'success';
+        status.textContent =
+          'Your inquiry was accepted by Formspree. Thank you! We will review it once received.';
+      } catch (error) {
+        status.dataset.kind = 'error';
+        status.textContent =
+          'The request could not be delivered. Your information is still here; ' +
+          'copy the prepared request below and try again or use a verified business email.';
+        preparedText.value = getFormText();
+        preparedArea.hidden = false;
+        setEmailLink();
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send inquiry ↗';
+      }
+
+      return;
+    }
+
+    preparedText.value = getFormText();
+    preparedArea.hidden = false;
+    setEmailLink();
+    status.dataset.kind = 'error';
+    status.textContent =
+      'This demo is not connected to an inbox. Your request has NOT been sent. ' +
+      'Copy it below and use the business contact method once configured.';
+    preparedArea.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+      block: 'nearest'
+    });
+  });
+
+  $('#copy-request')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(preparedText.value);
+      status.dataset.kind = 'success';
+      status.textContent = 'Prepared message copied. It has NOT been sent.';
+    } catch (_) {
+      preparedText.focus();
+      preparedText.select();
+      status.dataset.kind = 'error';
+      status.textContent =
+        'Automatic copy was unavailable. Select the text and copy it manually.';
+    }
+  });
+})();
