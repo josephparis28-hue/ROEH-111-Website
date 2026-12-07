@@ -32,8 +32,8 @@ Start with `index.html`, or open these pages directly:
 
 The project also has `styles.css` for the design, `script.js` for interactive features, `config.js` for public configuration, and `assets/` for logos and images.
 
-- Existing website: <https://josephparis28-hue.github.io/Roeh-111/>
-- GitHub repository: <https://github.com/josephparis28-hue/Roeh-111>
+- Existing website: <https://josephparis28-hue.github.io/ROEH-111-Website/>
+- GitHub repository: <https://github.com/josephparis28-hue/ROEH-111-Website>
 
 ## What the website can do right now
 
@@ -65,3 +65,11 @@ ROEH 111 uses the **Ocean Depth** look: navy and blue, teal accents, and a clean
 I wanted people to be able to find the same information whether they use the menu at the top or the links at the bottom. The header now gives quick access to Digital, Restore, Life, and Pricing, with a **More** menu for the other footer pages. Contact also has a visible **Get started** button. On phones, those links appear inside the mobile menu.
 
 I also standardized button sizing, interaction feedback, and transition timing across the pages. The motion stays subtle, and people who prefer reduced motion can use the site without those effects. These are presentation changes.
+
+## Project 02 accessibility and Lighthouse review (December 7, 2026)
+
+The owner-supplied PageSpeed reports recorded Lighthouse mobile/desktop Performance 80/93 and Accessibility 92 on both. The 28-day field measures recorded LCP 4.8s/4.4s, CLS 1.47/0.52, and INP 446ms/99ms (mobile/desktop). These are historical metrics and do not measure this release.
+
+This release retains relative navigation; adds canonical URLs, sitemap and robots metadata; improves reduced-motion visibility, and corrects Life's “mediation” to “meditation.” WAVE reports flagged contrast issues on section labels and fresh audits are still needed. Lighthouse ARIA/list findings also need element-level verification.
+
+A Digital/Launch Formspree inquiry reached the verified receiving email on December 7, 2026 at 2:03 PM CST. Restore and Life inquiry delivery are not yet individually verified. No automated audit proves WCAG compliance.

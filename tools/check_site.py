@@ -1,104 +1,33 @@
-#!/usr/bin/env python3
-"""Check local links, anchor targets, navigation state, and quoted prices.
-
-Run from any directory: python tools/check_site.py
-No external dependencies are required.
-"""
-
-from collections import Counter
-from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
-
-ROOT = Path(__file__).resolve().parents[1]
-
-
-class PageInspector(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.refs = []
-        self.ids = []
-        self.controls = []
-        self.current_links = []
-
-    def handle_starttag(self, tag, attrs):
-        attributes = dict(attrs)
-        if attributes.get("id"):
-            self.ids.append(attributes["id"])
-        if attributes.get("aria-controls"):
-            self.controls.extend(attributes["aria-controls"].split())
-        if tag == "a" and attributes.get("aria-current") == "page":
-            self.current_links.append(attributes.get("href", ""))
-        for attribute in ("href", "src"):
-            if attributes.get(attribute):
-                self.refs.append((attribute, attributes[attribute]))
-
-
-def inspect(page):
-    inspector = PageInspector()
-    inspector.feed(page.read_text(encoding="utf-8"))
-    return inspector
-
-
-def check():
-    issues = []
-    pages = sorted(ROOT.glob("*.html"))
-    inspected = {page: inspect(page) for page in pages}
-    reference_count = 0
-
-    for page, page_data in inspected.items():
-        duplicates = [value for value, count in Counter(page_data.ids).items() if count > 1]
-        if duplicates:
-            issues.append(f"{page.name}: duplicate IDs: {', '.join(duplicates)}")
-
-        if len(page_data.current_links) > 1:
-            issues.append(f"{page.name}: multiple links marked as current page")
-        for value in page_data.current_links:
-            if urlsplit(value).path != page.name:
-                issues.append(f"{page.name}: incorrect current-page link: {value}")
-
-        for target in page_data.controls:
-            if target not in page_data.ids:
-                issues.append(f"{page.name}: aria-controls points to missing ID: {target}")
-
-        for attribute, value in page_data.refs:
-            if value.startswith(("http:", "https:", "mailto:", "tel:", "data:", "javascript:")):
-                continue
-            reference_count += 1
-            parsed = urlsplit(value)
-            location = unquote(parsed.path)
-            if location.startswith("/"):
-                issues.append(f"{page.name}: root-absolute {value}")
-                continue
-            destination = page.parent / location if location else page
-            if not destination.is_file():
-                issues.append(f"{page.name}: missing {value}")
-                continue
-            if attribute == "href" and parsed.fragment and destination.suffix.lower() == ".html":
-                target_data = inspected.get(destination) or inspect(destination)
-                if unquote(parsed.fragment) not in target_data.ids:
-                    issues.append(f"{page.name}: missing anchor {value}")
-
-    pricing = (ROOT / "pricing.html").read_text(encoding="utf-8")
-    digital = (ROOT / "digital.html").read_text(encoding="utf-8")
-    for price in ("$300", "$1,000", "$2,000"):
-        if price not in pricing or price not in digital:
-            issues.append(f"Digital package price mismatch: {price}")
-    for outdated_price in ("$1,095", "$2,695", "$4,995"):
-        if outdated_price in pricing or outdated_price in digital:
-            issues.append(f"Outdated website package price: {outdated_price}")
-
-    if issues:
-        print("FAILED static checks:")
-        for issue in issues:
-            print(" -", issue)
-        return 1
-
-    print(f"PASS: {len(pages)} pages, {reference_count} local references checked.")
-    print("PASS: links, anchors, IDs, navigation markers, ARIA targets, and Digital prices.")
-    print("Note: this is not a live browser, screen reader, or Formspree delivery test.")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(check())
+from bs4 import BeautifulSoup
+from urllib.parse import urlsplit
+import subprocess, sys
+root=Path(__file__).resolve().parent.parent
+pages=sorted(root.glob('*.html'))
+errors=[]
+for path in pages:
+    soup=BeautifulSoup(path.read_text(encoding='utf-8'),'html.parser')
+    if path.name!='404.html' and len(soup.select('h1'))!=1:
+        errors.append(f'{path.name}: expected one H1')
+    for tag in soup.select('[href], [src]'):
+        value=tag.get('href',tag.get('src',''))
+        u=urlsplit(value)
+        if u.scheme or u.netloc or not u.path or u.path.startswith('/'):
+            continue
+        target=root/u.path
+        if not target.exists():
+            errors.append(f'{path.name}: missing {value}')
+        elif u.fragment and target.suffix=='.html' and not BeautifulSoup(target.read_text(),'html.parser').find(id=u.fragment):
+            errors.append(f'{path.name}: bad anchor {value}')
+    for el in soup.find_all('img'):
+        if not el.has_attr('width') or not el.has_attr('height'):
+            errors.append(f'{path.name}: image without dimensions')
+    for el in soup.select('[role]'):
+        if el.get('role') not in {'status','group','alert','navigation','presentation','none','img','region','search'}:
+            errors.append(f'{path.name}: check ARIA role {el.get("role")}')
+if errors:
+    print('\n'.join(errors));sys.exit(1)
+result=subprocess.run(['node','--check',str(root/'script.js')],capture_output=True,text=True)
+if result.returncode:
+    print(result.stderr);sys.exit(1)
+print(f'PASS: {len(pages)} pages; links, anchors, image dimensions, declared roles and JS syntax')

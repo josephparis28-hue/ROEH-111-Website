@@ -2556,6 +2556,7 @@ p {
   .primary-nav, .button, .nav-toggle span,
   .nav-more > summary, .nav-more > summary span, .nav-more-links a,
   .roeh-reveal, .roeh-reveal.is-motion-pending {
+    opacity: 1 !important;
     animation: none !important;
     transition: none !important;
     transform: none !important;
