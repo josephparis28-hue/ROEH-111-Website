@@ -182,8 +182,9 @@
       if (count) {
         count.textContent = `Showing ${shown} of ${cards.length} questions`;
       }
-      if ($('#faq-empty')) {
-        $('#faq-empty').hidden = shown !== 0;
+      const empty = $('#faq-empty');
+      if (empty) {
+        empty.hidden = shown !== 0;
       }
     };
 
@@ -512,9 +513,7 @@
       'This demo is not connected to an inbox. Your request has NOT been sent. ' +
       'Copy it below and use the business contact method once configured.';
     preparedArea.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'instant'
-        : 'smooth',
+      behavior: prefersReducedMotion.matches ? 'instant' : 'smooth',
       block: 'nearest'
     });
   });
