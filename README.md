@@ -32,8 +32,8 @@ Start with `index.html`, or open these pages directly:
 
 The project also has `styles.css` for the design, `script.js` for interactive features, `config.js` for public configuration, and `assets/` for logos and images.
 
-- Existing website: <https://josephparis28-hue.github.io/Roeh-111/>
-- GitHub repository: <https://github.com/josephparis28-hue/Roeh-111>
+- Existing website: <https://josephparis28-hue.github.io/ROEH-111-Website/>
+- GitHub repository: <https://github.com/josephparis28-hue/ROEH-111-Website>
 
 ## What the website can do right now
 
@@ -65,3 +65,7 @@ ROEH 111 uses the **Ocean Depth** look: navy and blue, teal accents, and a clean
 I wanted people to be able to find the same information whether they use the menu at the top or the links at the bottom. The header now gives quick access to Digital, Restore, Life, and Pricing, with a **More** menu for the other footer pages. Contact also has a visible **Get started** button. On phones, those links appear inside the mobile menu.
 
 I also standardized button sizing, interaction feedback, and transition timing across the pages. The motion stays subtle, and people who prefer reduced motion can use the site without those effects. These are presentation changes.
+
+## GitHub Pages paths
+
+The production website uses `/ROEH-111-Website/` as its project-site prefix. Internal page and asset links are rooted at that path so navigation remains correct after the repository rename. When migrating to another repository or a custom domain, update those paths and the site checker together.
