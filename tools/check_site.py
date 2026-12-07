@@ -67,10 +67,8 @@ def check():
             reference_count += 1
             parsed = urlsplit(value)
             location = unquote(parsed.path)
-            if location.startswith("/ROEH-111-Website/"):
-                location = location[len("/ROEH-111-Website/"):]
-            elif location.startswith("/"):
-                issues.append(f"{page.name}: unexpected root path {value}")
+            if location.startswith("/"):
+                issues.append(f"{page.name}: root-absolute {value}")
                 continue
             destination = page.parent / location if location else page
             if not destination.is_file():
