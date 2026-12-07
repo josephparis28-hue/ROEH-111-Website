@@ -100,74 +100,8 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // Subtle scroll reveals; content remains visible without animation support.
-  // ---------------------------------------------------------------------------
+  // Motion preference is used for short interactive feedback only.
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
-    const revealSelectors = [
-      '.section-heading',
-      '.split-feature',
-      '.section > .container > .eyebrow',
-      '.division-card',
-      '.service-tile',
-      '.package',
-      '.care-grid > *',
-      '.price-preview-grid article',
-      '.value-grid article',
-      '.process-grid > *',
-      '.resource-card',
-      '.case-study',
-      '.calc-card',
-      '.faq-tools',
-      '.faq-card',
-      '.contact-layout',
-      '.cta-grid'
-    ];
-
-    const targets = $$(revealSelectors.join(','));
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-
-        // Remove the initial hidden state after the reveal completes.
-        entry.target.addEventListener('transitionend', () => {
-          entry.target.classList.remove('is-motion-pending');
-        }, { once: true });
-      });
-    }, {
-      threshold: 0.08,
-      rootMargin: '0px 0px -24px 0px'
-    });
-
-    targets.forEach((element, index) => {
-      const rect = element.getBoundingClientRect();
-
-      // Never hide content that the visitor has already seen.
-      if (rect.top < window.innerHeight * 0.96 || rect.height === 0) {
-        return;
-      }
-
-      element.style.setProperty('--reveal-delay', `${(index % 3) * 65}ms`);
-      element.classList.add('roeh-reveal', 'is-motion-pending');
-      revealObserver.observe(element);
-    });
-
-    prefersReducedMotion.addEventListener?.('change', (event) => {
-      if (event.matches) {
-        revealObserver.disconnect();
-        targets.forEach((element) => {
-          element.classList.remove('is-motion-pending');
-        });
-      }
-    });
-  }
 
   // ---------------------------------------------------------------------------
   // Feedback when a visitor changes a pricing calculator field
