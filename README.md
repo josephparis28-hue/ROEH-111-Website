@@ -106,3 +106,7 @@ Clone or download the repository and serve its root with a local static web serv
 Keep public configuration in `config.js`; never put private credentials in client-side files. Before publishing changes, check navigation, Scripture links (NKJV, Blue Letter Bible, new tabs), calculators, form behavior, keyboard access, reduced motion, mobile layouts and browser console errors. Verify the GitHub Pages build after merging to `main`.
 
 The latest full browser and unused-code audits are outstanding. The successful GitHub merge does not independently establish that the live Pages build has completed or that the website meets accessibility or performance targets.
+
+## Far Above 5.0 development preview
+
+This branch begins the wording and study-layout refinement across seven Bible studies. Scripture link destinations are retained. Shared study styling and defensive reading-plan checks are updated. Full-site redesign, browser testing and deployment verification remain outstanding.
