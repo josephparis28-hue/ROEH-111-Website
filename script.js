@@ -253,14 +253,14 @@
     const copyPages = Math.max(0, Math.min(20, Number($('#copy-pages')?.value) || 0));
     const care = Boolean($('#care-add')?.checked);
     const total = (Number(digitalTier?.value) || 0) +
-      pages * 199 + copyPages * 175 + (care ? 59 : 0);
+      pages * rates.extraPage + copyPages * rates.copyPage + (care ? rates.essential : 0);
     return { pages, copyPages, care, total };
   };
 
   const restoreEstimate = () => {
     const hours = Math.max(0, Math.min(100, Number($('#restore-hours')?.value) || 0));
     const supplierCost = Math.max(0, Math.min(100000, Number($('#restore-material')?.value) || 0));
-    const total = Math.max(149, 85 * hours) + supplierCost * 1.15;
+    const total = Math.max(rates.restoreMinimum, rates.restoreHourly * hours) + supplierCost * rates.materialMultiplier;
     return { hours, supplierCost, total };
   };
 
@@ -358,10 +358,11 @@
   // ---------------------------------------------------------------------------
   const digitalEstimateLink = $('#digital-estimate-link');
   const restoreEstimateLink = $('#restore-estimate-link');
+  const rates = window.ROEH_CONFIG.pricing;
   const tierLabels = {
-    '300': 'Launch',
-    '1000': 'Establish',
-    '2000': 'Elevate'
+    [rates.launch]: 'Launch',
+    [rates.establish]: 'Establish',
+    [rates.elevate]: 'Elevate'
   };
 
   const estimateHref = (divisionName, summary, packageName = '') => {
@@ -400,7 +401,7 @@
       if (totalOutput) totalOutput.textContent = money(total);
 
       if (restoreEstimateLink) {
-        const notes = `${hours} estimated labor hours at $85/hr with $149 minimum; ` +
+        const notes = `${hours} estimated labor hours at ${money(rates.restoreHourly)}/hr with ${money(rates.restoreMinimum)} minimum; ` +
           `${money(supplierCost)} supplier material cost plus 15%; ` +
           `illustrative job estimate ${money(total)} before tax and approved extras.`;
         restoreEstimateLink.href = estimateHref('Restore', notes);
