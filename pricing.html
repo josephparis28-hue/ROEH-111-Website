@@ -14,9 +14,9 @@
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700;800&amp;display=optional" rel="stylesheet"/>
     <link href="styles.css?v=40136f9da9af" rel="stylesheet"/>
-    <script defer="" src="config.js">
+    <script defer="" src="config.js?v=far-above-5-2">
     </script>
-    <script defer="" src="script.js?v=far-above-5-pricing">
+    <script defer="" src="script.js?v=far-above-5-2">
     </script>
       <link rel="canonical" href="https://josephparis28-hue.github.io/ROEH-111-Website/pricing.html"/>
     <meta property="og:url" content="https://josephparis28-hue.github.io/ROEH-111-Website/pricing.html"/>
@@ -108,16 +108,16 @@
                 <tr>
                   <th scope="row">Launch</th>
                   <td>
-                    <strong>$350</strong>
+                    <strong data-rate="launch">$350</strong>
                     one time
                   </td>
                   <td>1 page using a reusable design layout; 1 revision round</td>
                   <td>New business or one clear offer</td>
                 </tr>
                 <tr>
-                  <th scope="row">Personal</th><td><strong>$500</strong> one time</td><td>Scope confirmed in writing</td><td>Personal website</td></tr><tr><th scope="row">Establish</th>
+                  <th scope="row">Personal</th><td><strong data-rate="personal">$500</strong> one time</td><td>Scope confirmed in writing</td><td>Personal website</td></tr><tr><th scope="row">Establish</th>
                   <td>
-                    <strong>$750</strong>
+                    <strong data-rate="establish">$750</strong>
                     one time
                   </td>
                   <td>Up to 5 standard pages; 2 revision rounds; standard inquiry form setup</td>
@@ -126,7 +126,7 @@
                 <tr>
                   <th scope="row">Elevate</th>
                   <td>
-                    <strong>$1,500</strong>
+                    <strong data-rate="elevate">$1,500</strong>
                     one time
                   </td>
                   <td>Up to 10 standard pages; 3 revision rounds; conversion and analytics plan</td>
@@ -152,21 +152,21 @@
             <article>
               <h3>Essential care</h3>
               <p>
-                <strong>$49 / mo</strong>
+                <strong data-rate="essential" data-suffix=" / mo">$49 / mo</strong>
               </p>
               <span>Monthly link/form check and brief health summary; changes priced separately</span>
             </article>
             <article>
               <h3>Advanced care</h3>
               <p>
-                <strong>$99 / mo</strong>
+                <strong data-rate="advanced" data-suffix=" / mo">$99 / mo</strong>
               </p>
               <span>Checks + up to 60 minutes of standard content edits per month</span>
             </article>
             <article>
               <h3>Complete care</h3>
               <p>
-                <strong>$199 / mo</strong>
+                <strong data-rate="complete" data-suffix=" / mo">$199 / mo</strong>
               </p>
               <span>Checks + up to 120 minutes of standard content edits per month</span>
             </article>
@@ -186,10 +186,10 @@
             <div class="calc-fields">
               <label for="digital-tier">Project package</label>
               <select id="digital-tier">
-                <option value="350">Launch &mdash; $350</option>
-                <option value="500">Personal &mdash; $500</option>
-                <option selected="" value="750">Establish &mdash; $750</option>
-                <option value="1500">Elevate &mdash; $1,500</option>
+                <option value="350" data-rate="launch" data-prefix="Launch — ">Launch &mdash; $350</option>
+                <option value="500" data-rate="personal" data-prefix="Personal — ">Personal &mdash; $500</option>
+                <option selected="" value="750" data-rate="establish" data-prefix="Establish — ">Establish &mdash; $750</option>
+                <option value="1500" data-rate="elevate" data-prefix="Elevate — ">Elevate &mdash; $1,500</option>
               </select>
               <label for="extra-pages">Additional standard pages (client provides content; $199 each)</label>
               <input id="extra-pages" max="20" min="0" step="1" type="number" value="0"/>
