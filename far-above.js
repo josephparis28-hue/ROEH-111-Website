@@ -9,6 +9,28 @@
     const heading = section.querySelector('h2');
     if (heading) heading.classList.add('fa-section-title');
   });
+  const branch = document.body.dataset.branch;
+  if (branch === 'digital' || branch === 'restore') {
+    const hero = main.querySelector('.subhero');
+    if (hero) {
+      const figure = document.createElement('figure');
+      figure.className = 'fa-demo';
+      const label = document.createElement('label');
+      label.textContent = branch === 'digital' ? 'Preview responsive layout width' : 'Explore concept to finish';
+      const range = document.createElement('input');
+      range.type = 'range'; range.min = '0'; range.max = '100'; range.value = '50';
+      label.append(range);
+      const visual = document.createElement('div');
+      visual.className = 'fa-demo-visual';
+      visual.setAttribute('aria-hidden','true');
+      visual.innerHTML = branch === 'digital' ? '<div class="fa-device"><i></i><b></b><span></span><span></span></div>' : '<div class="fa-house"><i></i><b></b></div>';
+      const caption = document.createElement('figcaption');
+      caption.textContent = 'Illustrative concept, not a completed client project.';
+      const update = () => visual.style.setProperty('--demo', range.value + '%');
+      range.addEventListener('input', update); update();
+      figure.append(visual,label,caption); hero.after(figure);
+    }
+  }
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
