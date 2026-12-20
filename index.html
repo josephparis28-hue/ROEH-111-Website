@@ -13,10 +13,17 @@
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700;800&amp;display=optional" rel="stylesheet"/>
-    <link href="styles.css" rel="stylesheet"/>
+    <!-- Keep the service preview legible if only older shared styles load. -->
+    <style>
+      :where(.service-showcase) { background: #0a2540; color: #fff; }
+      :where(.service-showcase) a { color: inherit; }
+      :where(.service-showcase) :is(h2, h3, p) { color: #fff; }
+      :where(.service-showcase) .showcase-link { background: #8ff0d8; color: #092f31; }
+    </style>
+    <link href="styles.css?v=06b39e421d4a" rel="stylesheet"/>
     <script defer="" src="config.js">
     </script>
-    <script defer="" src="script.js">
+    <script defer="" src="script.js?v=bb10ff7787d2">
     </script>
       <link rel="canonical" href="https://josephparis28-hue.github.io/ROEH-111-Website/index.html"/>
     <meta property="og:url" content="https://josephparis28-hue.github.io/ROEH-111-Website/index.html"/>
