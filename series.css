@@ -1,0 +1,53 @@
+
+.series-links,.study-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.8rem;margin:1.5rem 0}
+.series-links a,.study-directory a{padding:1rem;background:var(--mist);border-radius:12px;color:#006557;font-weight:600;line-height:1.45;border:1px solid var(--border)}
+.series-links a:hover,.study-directory a:hover{background:var(--life-soft);text-decoration:underline}
+.study-directory small{display:block;margin-top:.5rem;font-weight:400;font-size:.93rem;color:var(--deep)}
+#bible-studies{scroll-margin-top:105px;padding-block:2.2rem}
+#bible-studies h2{margin-bottom:.6rem}
+@media print{.series-links,#bible-studies{display:none}}
+
+
+.guide{max-width:880px;padding-block:3rem;line-height:1.65}
+.guide h2{font-size:clamp(1.65rem,4vw,2.35rem);margin:.5em 0}
+.guide h3{font-size:1.12rem;margin:1.4rem 0 .5rem}
+.guide a{color:#006557;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.guide article,#plan{padding:2rem 0;border-top:1px solid var(--border);margin-top:2rem}
+.guide [id]{scroll-margin-top:108px}
+.trail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:10px;margin:1rem 0}
+.trail a{background:var(--mist);border-radius:12px;padding:1rem;display:flex;gap:.65rem;align-items:baseline;text-decoration:none}
+.trail a:hover,.guide :target.reading{background:var(--life-soft)}
+.trail b{color:#825915}
+.guide details,.guide blockquote{padding:1rem;background:var(--life-soft);border-radius:12px;margin:1rem 0}
+.guide blockquote{font:italic 1.24rem/1.55 Georgia,serif}
+.guide details{background:var(--mist)}
+.guide summary{cursor:pointer;font-weight:700}
+.guide textarea{width:100%;display:block;margin:1rem 0}
+.guide :is(select,button,textarea){font:inherit;padding:.55rem;border:1px solid var(--teal-dark);border-radius:8px;max-width:100%}
+.guide button{background:var(--navy);color:white;cursor:pointer}
+.guide [role=status]{display:block;margin-top:.6rem}
+.reading,#days details{padding:.85rem;border-left:3px solid var(--teal-dark);margin:.8rem 0;background:var(--mist)}
+.guide p{margin:.5em 0}
+.guide .next{padding:1em;background:var(--navy);color:white;border-radius:12px}
+@media print{.guide details,.guide nav,#plan,.guide article>a{display:none}.guide article{break-before:page}}
+
+.guide nav a,.guide article a{overflow-wrap:anywhere}
+.guide .reading strong{display:block}
+.guide article footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.guide #days ol{padding-left:1.3rem}
+.guide #days li{margin-block:.7rem}
+.guide progress{width:100%;accent-color:var(--teal-dark)}
+.guide :target{scroll-margin-top:8rem}
+@media print{.guide article footer,.guide button,.guide .previous{display:none}.reading,blockquote{break-inside:avoid}}
+
+.guide .series-links a{display:flex;align-items:center;min-height:48px}
+.guide article:target h2{color:#006557}
+.guide h2,.guide h3,.guide summary,.guide label{overflow-wrap:anywhere}
+.guide article label{display:block}
+.guide article button{margin:.4rem 0}
+.guide article footer{margin:1.5rem 0}
+.guide textarea{box-sizing:border-box}
+.guide summary{padding:.35rem 0}
+.guide #days label{display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+.guide #days input{width:1.15rem;height:1.15rem;accent-color:var(--teal-dark)}
+@media print{.guide article footer,.guide article details,.series-links{display:none!important}}
