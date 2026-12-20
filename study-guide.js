@@ -12,13 +12,18 @@ function studyReadingPlans(pieces) {
 
 (() => {
   const root = document.querySelector('.guide');
+  if (!root) return;
   const articles = Array.from(root.querySelectorAll('article'));
+  if (articles.length !== 12 || articles.some(article => !article.querySelector('.reading'))) return;
   const paths = studyReadingPlans(articles.map(article => Array.from(article.querySelectorAll('.reading'))));
   const select = root.querySelector('#duration');
   const days = root.querySelector('#days');
   const meter = root.querySelector('progress');
   const status = root.querySelector('#count');
+  if (!select || !days || !meter || !status || !root.querySelector('#plan')) return;
+  if (Object.entries(paths).some(([n, plan]) => plan.length !== Number(n) || plan.some(day => !day.length || day.some(reading => !reading || !reading.querySelector('strong') || !reading.querySelector('p'))))) return;
   const study = document.body.dataset.study;
+  if (!study) return;
   const prefix = 'roeh.life.' + study + '.';
   function get(key) {
     try { return localStorage.getItem(key); } catch { return null; }
@@ -74,7 +79,7 @@ function studyReadingPlans(pieces) {
         update(save(key, check.checked ? 'yes' : null));
       };
       readings.forEach(reading => list.append(agendaItem(reading)));
-      label.append(check, ' Day ' + (i+1) + ' complete');
+      label.append(check, ' Mark day ' + (i+1) + ' as read');
       row.append(summary, list, label);
       days.append(row);
     });
@@ -91,6 +96,7 @@ function studyReadingPlans(pieces) {
     const key = study === 'tongues' && i === 0 ? 'roeh.life.notes.piece-13' : prefix + 'notes.' + article.id;
     const field = article.querySelector('textarea');
     const message = article.querySelector('[role=status]');
+    if (!field || !message || !article.querySelector('[data-save]') || !article.querySelector('[data-clear]') || !article.querySelector('details')) return;
     const readNotes = () => { field.value = get(key) || ''; };
     readNotes();
     let dirty = false;
