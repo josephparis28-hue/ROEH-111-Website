@@ -1,7 +1,9 @@
-# ROEH 111 — Project 02 Website
+# ROEH 111 — Website
 
 **CMPA 4304 Senior Capstone | Project 02 | November 2026**
 Built with HTML, CSS, and JavaScript.
+
+**Current code release:** Far Above 4.0 — initial interaction improvements (December 20, 2026).
 
 ## What this project is about
 
@@ -77,3 +79,30 @@ A Digital/Launch Formspree inquiry reached the verified receiving email on Decem
 ## Interactive page journey
 
 This revision retains the Ocean Depth color palette, the existing three divisions, service and pricing content, and all inquiry functionality. The homepage now introduces the services through a manual, keyboard-operable service showcase, followed by a scroll-guided service journey with direct chapter links. Digital, Restore, Life, Pricing, and About have in-page chapter menus that highlight the current section; the header includes a lightweight reading progress indicator. Animations are non-blocking and respect reduced-motion settings. No new external scripts, fonts, trackers, or framework dependencies are required.
+
+## Far Above 4.0 — December 20, 2026
+
+I am continuing to develop ROEH 111 beyond the original capstone design while keeping the three divisions connected through one purpose. The initial Far Above 4.0 changes were merged into the main branch in [pull request #3](https://github.com/josephparis28-hue/ROEH-111-Website/pull/3).
+
+This update adds service-journey highlighting, subtle graphic lighting, button interaction feedback, and additional keyboard-focus styling. It also corrects the homepage Scripture link to open in a new tab. The original branding, graphics and Twelve Pillars remain in place. Motion enhancements respect reduced-motion preferences.
+
+## Far Above 5.0 — Kingdom in Motion (planned)
+
+My next goal is to give each section its own visual and motion identity without making the website harder to use. The planned work includes:
+
+- Cinematic section transitions, purposeful lighting and a shared motion system.
+- Responsive website demonstrations for Digital and architectural comparisons for Restore.
+- Scripture-centered Kingdom transformation graphics, expanded Bible studies, reading plans and aligned short reflections for Life.
+- Enhancements to the Seven Standards while preserving the Twelve Pillars unchanged.
+- A single verified pricing configuration, improved estimates and guided inquiries.
+- Consolidation of styles and scripts, removal of verified unused code, and comprehensive browser, accessibility and performance testing.
+
+These are planned enhancements, not features already delivered. The pricing figures documented above remain proposed and need reconciliation before a commercial launch.
+
+## Running and maintaining the website
+
+Clone or download the repository and serve its root with a local static web server, such as VS Code Live Server or `python -m http.server 8000`. Open the local server in a browser. No package installation or build step is required for the existing static pages.
+
+Keep public configuration in `config.js`; never put private credentials in client-side files. Before publishing changes, check navigation, Scripture links (NKJV, Blue Letter Bible, new tabs), calculators, form behavior, keyboard access, reduced motion, mobile layouts and browser console errors. Verify the GitHub Pages build after merging to `main`.
+
+The latest full browser and unused-code audits are outstanding. The successful GitHub merge does not independently establish that the live Pages build has completed or that the website meets accessibility or performance targets.
