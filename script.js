@@ -361,6 +361,7 @@
   const rates = window.ROEH_CONFIG.pricing;
   const tierLabels = {
     [rates.launch]: 'Launch',
+    [rates.personal]: 'Personal',
     [rates.establish]: 'Establish',
     [rates.elevate]: 'Elevate'
   };
