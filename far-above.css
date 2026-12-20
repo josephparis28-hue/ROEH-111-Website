@@ -1,0 +1,14 @@
+/* Far Above 5 — shared visual rhythm and progressive motion */
+:root{--fa-ink:#071d2b;--fa-gold:#c3a66e;--fa-teal:#123d49;--fa-ivory:#f3f1eb;--fa-space:clamp(3rem,7vw,7rem)}
+main .section{padding-block:var(--fa-space)}
+main .section h2,main .subhero h1{letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+main .subhero{position:relative;isolation:isolate}
+main .subhero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 85% 20%,rgba(195,166,110,.13),transparent 55%)}
+main .section p{max-inline-size:75ch}
+main .cta-band{padding-block:clamp(2.5rem,5vw,5rem)}
+main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.fa-chapter-line{height:2px;background:linear-gradient(90deg,transparent,var(--fa-gold),transparent);margin:0 auto;width:min(85%,70rem);pointer-events:none}
+.fa-section-title{transform-origin:left center}
+@media(prefers-reduced-motion:no-preference){.fa-section-title.fa-arrived{animation:fa-arrive .65s cubic-bezier(.2,.75,.25,1) both}@keyframes fa-arrive{from{transform:translateY(9px)}to{transform:translateY(0)}}}
+@media(max-width:600px){:root{--fa-space:3rem}main .section h2{letter-spacing:-.02em}}
+@media print{.fa-chapter-line{display:none}main .section{padding-block:1rem}}
