@@ -130,6 +130,7 @@
         if (!prefersReducedMotion.matches) {
           panels[index].classList.add('is-entering');
         }
+        showcase.dataset.scene = panels[index].id.replace('preview-', '');
         if (moveFocus) buttons[index].focus();
       };
 
@@ -168,6 +169,7 @@
     scrollFrame = 0;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const progress = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+    header?.classList.toggle('scrolled', window.scrollY > 24);
     header?.style.setProperty('--reading-progress', String(progress));
 
     chapterGroups.forEach(({ nav, links }) => {
