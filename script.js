@@ -104,6 +104,119 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // ---------------------------------------------------------------------------
+  // Service showcase: manual selection, no autoplay or scroll trapping.
+  // The selector links go straight to the service pages without JavaScript.
+  // ---------------------------------------------------------------------------
+  const showcase = $('[data-showcase]');
+  if (showcase) {
+    const switcher = $('.showcase-switcher', showcase);
+    const links = $$('a[data-preview]', switcher);
+    const panels = links.map((link) => document.getElementById(link.dataset.preview));
+    if (links.length && panels.every(Boolean)) {
+      const buttons = links.map((link) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = link.textContent;
+        button.setAttribute('aria-controls', link.dataset.preview);
+        link.replaceWith(button);
+        return button;
+      });
+      const selectPanel = (index, moveFocus = false) => {
+        buttons.forEach((button, i) => {
+          button.setAttribute('aria-pressed', String(i === index));
+          panels[i].hidden = i !== index;
+          panels[i].classList.remove('is-entering');
+        });
+        if (!prefersReducedMotion.matches) {
+          panels[index].classList.add('is-entering');
+        }
+        if (moveFocus) buttons[index].focus();
+      };
+
+      selectPanel(0);
+      buttons.forEach((button, index) => {
+        button.addEventListener('click', () => selectPanel(index));
+        button.addEventListener('keydown', (event) => {
+          let next;
+          if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+          if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = buttons.length - 1;
+          if (next === undefined) return;
+          event.preventDefault();
+          selectPanel(next, true);
+        });
+      });
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Chapter navigation and reading progress. A single passive scroll listener
+  // tracks the current service/section without overriding normal browser scroll.
+  // ---------------------------------------------------------------------------
+  const header = $('.site-header');
+  const chapterGroups = $$('[data-section-nav]').map((nav) => ({
+    nav,
+    links: $$('a[href^="#"]', nav).map((link) => ({
+      link,
+      section: document.getElementById(link.hash.slice(1))
+    })).filter((item) => item.section)
+  }));
+
+  let scrollFrame = 0;
+  const updateReadingPosition = () => {
+    scrollFrame = 0;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+    header?.style.setProperty('--reading-progress', String(progress));
+
+    chapterGroups.forEach(({ nav, links }) => {
+      if (!links.length) return;
+      const headerHeight = header?.getBoundingClientRect().height || 0;
+      const chapterHeight = getComputedStyle(nav).position === 'sticky' ?
+        nav.getBoundingClientRect().height : 0;
+      const activationLine = headerHeight + chapterHeight + 40;
+      let active = links[0];
+      for (const item of links) {
+        if (item.section.getBoundingClientRect().top <= activationLine) active = item;
+      }
+      if (progress >= .995) active = links[links.length - 1];
+      links.forEach(({ link, section }) => {
+        const selected = link === active.link;
+        if (selected) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+        if (section.classList.contains('journey-card')) {
+          section.dataset.active = String(selected);
+        }
+      });
+    });
+  };
+
+  const queueReadingUpdate = () => {
+    if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateReadingPosition);
+  };
+  window.addEventListener('scroll', queueReadingUpdate, { passive: true });
+  window.addEventListener('resize', queueReadingUpdate);
+  window.addEventListener('load', queueReadingUpdate, { once: true });
+  queueReadingUpdate();
+
+  // Animate headings/cards once as they enter the viewport. Content never
+  // starts hidden, even if an observer is unavailable or motion is disabled.
+  if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: .13 });
+    $$('.section-heading, .journey-card').forEach((element) => observer.observe(element));
+    prefersReducedMotion.addEventListener('change', (event) => {
+      if (event.matches) observer.disconnect();
+    });
+  }
+
+  // ---------------------------------------------------------------------------
   // Feedback when a visitor changes a pricing calculator field
   // ---------------------------------------------------------------------------
   const highlightEstimate = (output) => {
