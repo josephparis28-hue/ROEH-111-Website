@@ -110,3 +110,6 @@ The latest full browser and unused-code audits are outstanding. The successful G
 ## Far Above 5.0 development preview
 
 This branch begins the wording and study-layout refinement across seven Bible studies. Scripture link destinations are retained. Shared study styling and defensive reading-plan checks are updated. Full-site redesign, browser testing and deployment verification remain outstanding.
+
+### Far Above 5 development update
+Core catalog rates and calculator formulas have been revised; package options bind to public configuration with static fallbacks. Digital and Restore now include illustrative interactive concepts. These are not client portfolio examples. Full browser, accessibility, pricing policy and performance validation remain release gates. Twelve Pillars content is retained.
