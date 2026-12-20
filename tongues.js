@@ -1,0 +1,119 @@
+// Each number selects a reading on the page. Keep the passages and questions in one place.
+function tongueReadingPlans(pieces) {
+  const first = pieces.map(piece => piece[0]);
+  return {
+    7: [first.slice(0,2), first.slice(2,4), first.slice(4,6),
+        first.slice(6,8), first.slice(8,10), [first[10]], [first[11]]],
+    21: pieces.flatMap((piece, index) =>
+      piece.slice(0, [2, 6, 11].includes(index) ? 1 : 2).map(reading => [reading])),
+    40: pieces.flat().map(reading => [reading])
+  };
+}
+
+(() => {
+  const root = document.querySelector('.guide');
+  const articles = Array.from(root.querySelectorAll('article'));
+  const paths = tongueReadingPlans(articles.map(article => Array.from(article.querySelectorAll('.reading'))));
+  const select = root.querySelector('#duration');
+  const days = root.querySelector('#days');
+  const meter = root.querySelector('progress');
+  const status = root.querySelector('#count');
+  const prefix = 'roeh.life.tongues.';
+  function get(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function save(key, value) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+      return true;
+    } catch { return false; }
+  }
+  function update(stored) {
+    meter.max = Number(select.value);
+    meter.value = days.querySelectorAll('input:checked').length;
+    status.textContent = meter.value + ' of ' + meter.max + ' days complete.' +
+      (stored ? ' Progress stays in this browser.' : ' Storage unavailable. Changes may be lost.');
+  }
+  function agendaItem(reading) {
+    const item = document.createElement('li');
+    const article = reading.closest('article');
+    const link = document.createElement('a');
+    link.href = '#' + article.id;
+    link.textContent = article.querySelector('h2').textContent;
+    item.append(link, document.createElement('br'));
+    reading.querySelectorAll('a').forEach((a, i) => {
+      if (i) item.append(' · ');
+      item.append(a.cloneNode(true));
+    });
+    item.append(reading.querySelector('p').cloneNode(true));
+    return item;
+  }
+  function draw() {
+    const n = select.value;
+    days.replaceChildren();
+    let next;
+    paths[n].forEach((readings, i) => {
+      const key = prefix + n + '.day.' + (i+1);
+      const row = document.createElement('details');
+      const summary = document.createElement('summary');
+      const list = document.createElement('ol');
+      const label = document.createElement('label');
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.checked = get(key) === 'yes';
+      if (!next && !check.checked) next = row;
+      function mark() {
+        summary.textContent = 'Day ' + (i+1) + ' · ' + readings[0].querySelector('strong').textContent.slice(5)
+          + (check.checked ? ' ✓ Complete' : '');
+      }
+      mark();
+      check.onchange = () => {
+        mark();
+        update(save(key, check.checked ? 'yes' : null));
+      };
+      readings.forEach(reading => list.append(agendaItem(reading)));
+      label.append(check, ' Day ' + (i+1) + ' complete');
+      row.append(summary, list, label);
+      days.append(row);
+    });
+    (next || days.firstElementChild).open = true;
+    update(save(prefix+'duration', n));
+  }
+  const previous = get(prefix+'duration');
+  if (['7','21','40'].includes(previous)) select.value = previous;
+  select.onchange = draw;
+  draw();
+  root.querySelector('#plan').hidden = false;
+  articles.forEach((article, i) => {
+    // The original introduction on studies.html shares the first journal.
+    const key = i === 0 ? 'roeh.life.notes.piece-13' : prefix + 'notes.' + article.id;
+    const field = article.querySelector('textarea');
+    const message = article.querySelector('[role=status]');
+    const readNotes = () => { field.value = get(key) || ''; };
+    readNotes();
+    let dirty = false;
+    field.oninput = () => {
+      dirty = true;
+      message.textContent = 'Unsaved changes';
+    };
+    article.querySelector('[data-save]').onclick = () => {
+      dirty = !save(key, field.value);
+      message.textContent = dirty ? 'Could not save. Copy your notes before leaving.' : 'Saved in this browser.';
+    };
+    article.querySelector('[data-clear]').onclick = () => {
+      if (!confirm('Delete the saved notes and current draft for this piece?')) return;
+      if (save(key, null)) {
+        field.value = '';
+        dirty = false;
+        message.textContent = 'Notes deleted.';
+      } else message.textContent = 'Could not delete saved notes.';
+    };
+    window.addEventListener('storage', event => {
+      if (event.key !== key) return;
+      if (!dirty) readNotes();
+      message.textContent = dirty ? 'Notes changed in another tab. Saving here will replace them.' : 'Updated from another tab.';
+    });
+    article.querySelector('details').hidden = false;
+  });
+})();
