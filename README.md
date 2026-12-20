@@ -73,3 +73,7 @@ The owner-supplied PageSpeed reports recorded Lighthouse mobile/desktop Performa
 This release retains relative navigation; adds canonical URLs, sitemap and robots metadata; improves reduced-motion visibility, and corrects Life's “mediation” to “meditation.” WAVE reports flagged contrast issues on section labels and fresh audits are still needed. Lighthouse ARIA/list findings also need element-level verification.
 
 A Digital/Launch Formspree inquiry reached the verified receiving email on December 7, 2026 at 2:03 PM CST. Restore and Life inquiry delivery are not yet individually verified. No automated audit proves WCAG compliance.
+
+## Interactive page journey
+
+This revision retains the Ocean Depth color palette, the existing three divisions, service and pricing content, and all inquiry functionality. The homepage now introduces the services through a manual, keyboard-operable service showcase, followed by a scroll-guided service journey with direct chapter links. Digital, Restore, Life, Pricing, and About have in-page chapter menus that highlight the current section; the header includes a lightweight reading progress indicator. Animations are non-blocking and respect reduced-motion settings. No new external scripts, fonts, trackers, or framework dependencies are required.
