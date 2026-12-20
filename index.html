@@ -13,17 +13,11 @@
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700;800&amp;display=optional" rel="stylesheet"/>
-    <!-- Keep the service preview legible if only older shared styles load. -->
-    <style>
-      :where(.service-showcase) { background: #0a2540; color: #fff; }
-      :where(.service-showcase) a { color: inherit; }
-      :where(.service-showcase) :is(h2, h3, p) { color: #fff; }
-      :where(.service-showcase) .showcase-link { background: #8ff0d8; color: #092f31; }
-    </style>
-    <link href="styles.css?v=06b39e421d4a" rel="stylesheet"/>
+
+    <link href="styles.css?v=40136f9da9af" rel="stylesheet"/>
     <script defer="" src="config.js">
     </script>
-    <script defer="" src="script.js?v=bb10ff7787d2">
+    <script defer="" src="script.js?v=cefb4e4f3bce">
     </script>
       <link rel="canonical" href="https://josephparis28-hue.github.io/ROEH-111-Website/index.html"/>
     <meta property="og:url" content="https://josephparis28-hue.github.io/ROEH-111-Website/index.html"/>
@@ -67,60 +61,43 @@
       </div>
     </header>
     <main id="main">
-      <section class="hero">
-        <div class="container hero-layout">
-          <div>
-            <span class="eyebrow">
-              <i></i> THREE AREAS OF SERVICE. ONE CLEAR PLACE TO START.
-            </span>
-            <h1>Websites, property care, and <em>faith-centered resources.</em></h1>
-            <p class="hero-lead">Need a website, help with property upkeep, or a place to grow in God’s Word? 
-              ROEH 111 brings those three services together in one place.</p>
-            <div class="hero-actions">
-              <a class="button button-teal" href="#divisions">Scroll to explore services <span aria-hidden="true">↓</span></a>
-              <a class="button button-ghost" href="contact.html">Contact ROEH 111</a>
-            </div>
+      <section class="stage" data-showcase data-scene="digital" aria-label="Explore ROEH 111">
+        <div class="container stage-inner">
+          <h1 class="sr-only">ROEH 111 — Websites, property care and faith-centered resources</h1>
+          <div aria-live="polite" aria-atomic="true">
+            <article class="showcase-panel" id="preview-digital">
+              <span class="eyebrow"><i></i>ROEH Digital</span>
+              <h2>Websites built <em>with purpose.</em></h2>
+              <p>From your first page to ongoing care, we build websites that help people find your business and get in touch.</p>
+              <div class="stage-actions">
+                <a class="button" href="digital.html">Explore Digital</a>
+                <a href="#divisions">All services</a>
+              </div>
+            </article>
+            <article class="showcase-panel" id="preview-restore" hidden>
+              <span class="eyebrow"><i></i>ROEH Restore</span>
+              <h2>Care for the place <em>you call home.</em></h2>
+              <p>Start with a photo of the repair or update you have in mind. We’ll review the work and confirm availability.</p>
+              <div class="stage-actions">
+                <a class="button" href="restore.html">Explore Restore</a>
+                <a href="#divisions">All services</a>
+              </div>
+            </article>
+            <article class="showcase-panel" id="preview-life" hidden>
+              <span class="eyebrow"><i></i>ROEH Life</span>
+              <h2>Grow through <em>God’s Word.</em></h2>
+              <p>Read Scripture, bring your questions to God in prayer, and put His Word into practice with six free NKJV reflections.</p>
+              <div class="stage-actions">
+                <a class="button" href="life.html">Explore Life</a>
+                <a href="#divisions">All services</a>
+              </div>
+            </article>
           </div>
-          <section class="service-showcase" aria-labelledby="showcase-title" data-showcase>
-            <div class="showcase-heading">
-              <h2 id="showcase-title">Explore ROEH 111</h2>
-              <img alt="" width="43" height="43" src="assets/roeh-mark-light.svg"/>
-            </div>
-            <div class="showcase-switcher" role="group" aria-label="Select a service">
-              <a href="digital.html" data-preview="preview-digital">Digital</a>
-              <a href="restore.html" data-preview="preview-restore">Restore</a>
-              <a href="life.html" data-preview="preview-life">Life</a>
-            </div>
-            <div class="showcase-panels">
-              <article class="showcase-panel showcase-digital" id="preview-digital">
-                <div class="showcase-symbol" aria-hidden="true"><span>⌘</span></div>
-                <div class="showcase-copy">
-                  <p class="showcase-branch">ROEH / DIGITAL</p>
-                  <h3>Build your digital presence.</h3>
-                  <p>Website design, development and ongoing website support.</p>
-                  <a class="button showcase-link" href="digital.html">Explore Digital</a>
-                </div>
-              </article>
-              <article class="showcase-panel showcase-restore" id="preview-restore" hidden>
-                <div class="showcase-symbol" aria-hidden="true"><span>⌂</span></div>
-                <div class="showcase-copy">
-                  <p class="showcase-branch">ROEH / RESTORE</p>
-                  <h3>Care for your property.</h3>
-                  <p>Small repairs, property upkeep and project planning, subject to availability.</p>
-                  <a class="button showcase-link" href="restore.html">Explore Restore</a>
-                </div>
-              </article>
-              <article class="showcase-panel showcase-life" id="preview-life" hidden>
-                <div class="showcase-symbol" aria-hidden="true"><span>✺</span></div>
-                <div class="showcase-copy">
-                  <p class="showcase-branch">ROEH / LIFE</p>
-                  <h3>Grow through God's Word.</h3>
-                  <p>Free Scripture-centered resources for reflection and Kingdom growth.</p>
-                  <a class="button showcase-link" href="life.html">Explore Life</a>
-                </div>
-              </article>
-            </div>
-          </section>
+          <div class="showcase-switcher" role="group" aria-label="Select a service">
+            <a href="digital.html" data-preview="preview-digital">Digital</a>
+            <a href="restore.html" data-preview="preview-restore">Restore</a>
+            <a href="life.html" data-preview="preview-life">Life</a>
+          </div>
         </div>
       </section>
       <section class="section" id="divisions">
@@ -142,7 +119,7 @@
             </aside>
             <div class="journey-stops">
               <article class="division-card digital-card journey-card" id="journey-digital">
-                <div class="journey-visual" aria-hidden="true"><span>⌘</span></div>
+                <div class="journey-visual" aria-hidden="true"></div>
                 <div class="journey-content">
                   <p class="journey-branch">ROEH / DIGITAL</p>
                   <h3>Websites &amp; Digital Support</h3>
@@ -152,7 +129,7 @@
                 </div>
               </article>
               <article class="division-card restore-card journey-card" id="journey-restore">
-                <div class="journey-visual" aria-hidden="true"><span>⌂</span></div>
+                <div class="journey-visual" aria-hidden="true"></div>
                 <div class="journey-content">
                   <p class="journey-branch">ROEH / RESTORE</p>
                   <h3>Property Maintenance &amp; Repairs</h3>
@@ -162,7 +139,7 @@
                 </div>
               </article>
               <article class="division-card life-card journey-card" id="journey-life">
-                <div class="journey-visual" aria-hidden="true"><span>✺</span></div>
+                <div class="journey-visual" aria-hidden="true"></div>
                 <div class="journey-content">
                   <p class="journey-branch">ROEH / LIFE</p>
                   <h3>Faith &amp; Kingdom Growth</h3>
