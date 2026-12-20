@@ -51,3 +51,16 @@
 .guide #days label{display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
 .guide #days input{width:1.15rem;height:1.15rem;accent-color:var(--teal-dark)}
 @media print{.guide article footer,.guide article details,.series-links{display:none!important}}
+
+/* Far Above 5: readable study rhythm, keyboard access and restrained motion. */
+.guide{max-width:920px;line-height:1.75}
+.guide article{padding-block:clamp(2rem,5vw,4rem)}
+.guide h2{line-height:1.2;text-wrap:balance}
+.guide .reading{border-radius:0 12px 12px 0;padding:clamp(1rem,3vw,1.5rem)}
+.guide .trail a,.guide .series-links a{transition:background-color .2s,transform .2s}
+.guide :is(a,button,summary,input,select,textarea):focus-visible{outline:3px solid var(--teal-dark);outline-offset:4px}
+.guide textarea{min-height:8rem;resize:vertical}
+.guide button{min-height:44px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.guide .trail a:hover,.guide .series-links a:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.guide *{transition:none!important;animation:none!important}}
+@media print{.guide article{padding-block:1rem}}
