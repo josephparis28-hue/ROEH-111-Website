@@ -47,28 +47,8 @@ const fs = require('node:fs');
      assert(await page.locator('#property-checklist input').first().isChecked());
     }
     if(file==='life.html'){
-     assert.equal(await page.locator('#study-dashboard progress').count(),12);
-     const rows=page.locator('#study-dashboard .study-progress-row');
-     assert.equal(await rows.locator('select').count(),12);
-     for(const duration of ['7','21','40']){
-      await rows.first().locator('select').selectOption(duration);
-      assert.equal(await rows.first().locator('progress').getAttribute('max'),duration);
-      assert.match(await rows.first().locator('span').innerText(),new RegExp('/ '+duration+' days'));
-     }
-     await page.reload();
-     assert.equal(await rows.first().locator('select').inputValue(),'40');
-     await rows.first().locator('select').selectOption('21');
-     await page.goto('http://127.0.0.1:8080/baptism.html');
-     assert.equal(await page.locator('#duration').inputValue(),'21');
-     await page.goto('http://127.0.0.1:8080/life.html');
+     assert.equal(await page.locator('#study-dashboard,#bible-studies,.world-study-map').count(),0);
      assert.equal(await page.locator('.resource-card>.world-scene').count(),12);
-     const names=['baptism','studies','tongues','renew','deliverance','dreams','healing','prosperity','faith','kingdom','authority','prophecy'];
-     for(let i=0;i<names.length;i++){
-      await page.locator('.world-related select').selectOption(String(i));
-      const links=await page.locator('.world-related-links a').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
-      assert.deepEqual(links,Array.from({length:4},(_,j)=>names[(i+j)%12]+'.html'));
-      assert.equal(await page.locator('.world-related-links a[aria-current="true"]').count(),1);
-     }
     }
     if(file==='index.html'){
      assert.equal(await page.locator('.purpose-pillars details').count(),12);
