@@ -46,6 +46,19 @@ const fs = require('node:fs');
     }
     if(file==='life.html'){
      assert.equal(await page.locator('#study-dashboard progress').count(),12);
+     const rows=page.locator('#study-dashboard .study-progress-row');
+     assert.equal(await rows.locator('select').count(),12);
+     for(const duration of ['7','21','40']){
+      await rows.first().locator('select').selectOption(duration);
+      assert.equal(await rows.first().locator('progress').getAttribute('max'),duration);
+      assert.match(await rows.first().locator('span').innerText(),new RegExp('/ '+duration+' days'));
+     }
+     await page.reload();
+     assert.equal(await rows.first().locator('select').inputValue(),'40');
+     await rows.first().locator('select').selectOption('21');
+     await page.goto('http://127.0.0.1:8080/baptism.html');
+     assert.equal(await page.locator('#duration').inputValue(),'21');
+     await page.goto('http://127.0.0.1:8080/life.html');
      assert.equal(await page.locator('.resource-card>.world-scene').count(),12);
      const names=['baptism','studies','tongues','renew','deliverance','dreams','healing','prosperity','faith','kingdom','authority','prophecy'];
      for(let i=0;i<names.length;i++){
