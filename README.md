@@ -38,7 +38,6 @@ Pricing is proposed for planning purposes. Final scope, costs and service availa
 | `digital.html`, `restore.html`, `life.html` | Division pages |
 | `pricing.html`, `contact.html` | Estimates and inquiries |
 | `about.html` | Organization and purpose |
-| `resources.html` | Life resource library |
 | `studies.html`, `baptism.html`, `tongues.html`, `renew.html`, `deliverance.html`, `dreams.html`, `healing.html`, `prosperity.html`, `faith.html`, `kingdom.html`, `authority.html`, `prophecy.html` | Bible studies |
 | `privacy.html`, `404.html` | Privacy and missing-page information |
 | `styles.css`, `far-above.css`, `world.css`, `series.css`, `life-verses.css` | Shared design, motion and study styles |
@@ -48,7 +47,7 @@ Pricing is proposed for planning purposes. Final scope, costs and service availa
 | `sitemap.xml`, `robots.txt` | Search engine discovery |
 | `tests/`, `.github/workflows/` | Automated release checks |
 
-Legacy `work.html` and `faq.html` URLs redirect to consolidated content.
+Legacy `work.html`, `faq.html` and `resources.html` URLs redirect to consolidated content. All Life resources are on `life.html`.
 
 ## Local development
 
