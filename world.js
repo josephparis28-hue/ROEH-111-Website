@@ -34,8 +34,8 @@ const init=()=>{
   const path=(d,i=0)=>make('path',{d,class:'world-trace',style:'--i:'+i},art);
   const circle=(x,y,r,i=0)=>make('circle',{cx:x,cy:y,r,class:'world-node',style:'--i:'+i},art);
   if(kind==='digital'){for(let i=0;i<3;i++){make('rect',{x:245+i*100,y:90+i*25,width:180-i*50,height:115-i*15,rx:8,class:'world-solid',style:'--i:'+i,fill:'url(#'+uid+'-metal)'},art);path('M '+(260+i*100)+' '+(115+i*25)+' h '+(120-i*35),i);}}
-  else if(kind==='restore'||kind.startsWith('property-')){
-   const stage=kind==='restore'?3:Number(kind.slice(-1));
+  else if(kind==='restore'){
+   const stage=3;
    const poly=(d,fill)=>make('path',{d,fill,stroke:'#c3a66e','stroke-width':1.5},art);
    const wall=stage===0?'#123d49':stage===1?'#806744':'url(#'+uid+'-stone)';
    poly('M 250 143 L 420 185 V 266 L 250 224 Z',wall);
@@ -67,11 +67,6 @@ const init=()=>{
   else {for(let i=0;i<12;i++){const a=i*Math.PI/6,x=400+190*Math.cos(a),y=160+105*Math.sin(a);path('M 400 160 L '+x+' '+y,i);circle(x,y,9,i);}circle(400,160,35);}
   return box;
  };
- // Reuse the dimensional scene renderer for interactive concept stages.
- document.addEventListener('roeh:concept',event=>{
- const {visual,kind}=event.detail;visual.replaceChildren(scene(kind));
- });
- main.querySelectorAll('[data-concept]').forEach(visual=>visual.replaceChildren(scene(visual.dataset.concept)));
  const hero=main.querySelector('.stage,.subhero');
  if(hero){const graphic=scene(page==='index'?'digital':page);hero.append(graphic);hero.classList.add('world-hero');if(page==='index'&&'MutationObserver'in window)new MutationObserver(()=>{const kind=hero.dataset.scene;if(kind&&graphic.dataset.worldScene!==kind){const next=scene(kind);graphic.replaceChildren(...next.childNodes);graphic.dataset.worldScene=kind;}}).observe(hero,{attributes:true,attributeFilter:['data-scene']});}
  if(page==='life'){
