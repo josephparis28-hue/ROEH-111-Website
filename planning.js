@@ -17,19 +17,7 @@ const init=()=>{
  }
  const checklist=document.querySelector('#property-checklist');
  if(checklist){const fields=[...checklist.querySelectorAll('input')],out=checklist.querySelector('output');let saved=[];try{saved=JSON.parse(read('roeh.restore.checklist')||'[]')}catch{}if(!Array.isArray(saved))saved=[];fields.forEach(f=>f.checked=saved.includes(f.value));const update=()=>{const checked=fields.filter(f=>f.checked).map(f=>f.value);const ok=write('roeh.restore.checklist',JSON.stringify(checked));out.textContent=checked.length+' of '+fields.length+' reviewed.'+(ok?' Saved in this browser.':' Browser storage unavailable.');};fields.forEach(f=>f.addEventListener('change',update));update();}
- const dashboard=document.querySelector('#study-dashboard');
- if(dashboard){
- const rows=dashboard.querySelectorAll('[data-progress-study]');
- rows.forEach(row=>{
- const id=row.dataset.progressStudy,legacy=id==='studies',prefix='roeh.life.'+(legacy?'':id+'.');
- const select=row.querySelector('select'),progress=row.querySelector('progress'),status=row.querySelector('span');
- const saved=Number(read(prefix+'duration'));
- select.value=String([7,21,40].includes(saved)?saved:7);
- const render=()=>{const duration=Number(select.value);let count=0;for(let i=0;i<duration;i++){const key=legacy?prefix+'plan.'+duration+'.'+i:prefix+duration+'.day.'+(i+1);if(read(key)==='yes')count++;}progress.max=duration;progress.value=count;status.textContent=count+' / '+duration+' days';};
- select.addEventListener('change',()=>{const ok=write(prefix+'duration',select.value);render();if(!ok)status.textContent+=' — unable to save';});
- render();
- });
- }
+
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
