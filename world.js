@@ -34,17 +34,16 @@ const init=()=>{
   const circle=(x,y,r,i=0)=>make('circle',{cx:x,cy:y,r,class:'world-node',style:'--i:'+i},art);
   if(kind==='digital'){for(let i=0;i<3;i++){make('rect',{x:245+i*100,y:90+i*25,width:180-i*50,height:115-i*15,rx:8,class:'world-solid',style:'--i:'+i,fill:'url(#'+uid+'-metal)'},art);path('M '+(260+i*100)+' '+(115+i*25)+' h '+(120-i*35),i);}}
   else if(kind==='restore'){
-   const stage=3;
-   const poly=(d,fill)=>make('path',{d,fill,stroke:'#c3a66e','stroke-width':1.5},art);
-   const wall=stage===0?'#123d49':stage===1?'#806744':'url(#'+uid+'-stone)';
-   poly('M 250 143 L 420 185 V 266 L 250 224 Z',wall);
-   poly('M 420 185 L 555 112 V 193 L 420 266 Z',stage<2?'#123d49':'#a99b80');
-   poly('M 230 143 L 330 62 L 500 104 L 420 185 Z',stage<2?'#123d49':'url(#'+uid+'-metal)');
-   poly('M 330 62 L 465 30 L 575 112 L 500 104 Z',stage<2?'#123d49':'#527e85');
+   const poly=(d,fill,zone=1)=>make('path',{d,fill,stroke:'#c3a66e','stroke-width':1.5,'data-zone':zone},art);
+   const wall='url(#'+uid+'-stone)';
+   poly('M 250 143 L 420 185 V 266 L 250 224 Z',wall,0);
+   poly('M 420 185 L 555 112 V 193 L 420 266 Z','#a99b80');
+   poly('M 230 143 L 330 62 L 500 104 L 420 185 Z','url(#'+uid+'-metal)');
+   poly('M 330 62 L 465 30 L 575 112 L 500 104 Z','#527e85');
    poly('M 500 104 L 575 112 L 420 185 Z','#806744');
    for(let i=0;i<4;i++)path('M '+(270+i*40)+' '+(148+i*10)+' v 81',i);
-   if(stage>=2){poly('M 305 190 L 345 200 V 248 L 305 238 Z','#123d49');poly('M 365 186 L 402 195 V 218 L 365 209 Z','#164c52');poly('M 450 185 L 490 163 V 188 L 450 210 Z','#164c52');}
-   if(stage===3){for(const [cx,cy] of [[205,220],[590,205],[550,250]]){make('path',{d:'M '+cx+' '+cy+' v 35',stroke:'#806744','stroke-width':5},art);make('ellipse',{cx,cy:cy-12,rx:22,ry:32,fill:'#527e85',stroke:'#c3a66e'},art);}}
+   {poly('M 305 190 L 345 200 V 248 L 305 238 Z','#123d49',0);poly('M 365 186 L 402 195 V 218 L 365 209 Z','#164c52',0);poly('M 450 185 L 490 163 V 188 L 450 210 Z','#164c52');}
+   {for(const [cx,cy] of [[205,220],[590,205],[550,250]]){make('path',{d:'M '+cx+' '+cy+' v 35',stroke:'#806744','stroke-width':5},art);make('ellipse',{cx,cy:cy-12,rx:22,ry:32,fill:'#527e85',stroke:'#c3a66e','data-zone':2},art);}}
   }
   else if(kind==='repair'){path('M 275 70 L 525 260 M 275 260 L 525 70');circle(400,165,35);}
   else if(kind==='interior'){path('M 220 270 V 65 H 580 V 270 Z M 400 65 V 270 M 240 145 H 380 M 420 205 H 560');}
@@ -90,6 +89,7 @@ const init=()=>{
  }
  const explorer=main.querySelector('.restore-explorer');
  if(explorer){
+ const old=explorer.querySelector(':scope > svg');if(old)old.replaceWith(scene('restore'));
  const buttons=[...explorer.querySelectorAll('button[data-area]')];
  const descriptions=['Minor drywall, painting preparation, shelving, caulking, doors and cabinets.','Eligible fence and gate repairs and exterior upkeep.','Lawn assessments, seasonal plans, seeding and landscape improvements.','Maintenance walkthroughs, general repairs and improvement planning.'];
  const choose=i=>{buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));explorer.querySelectorAll('[data-zone]').forEach(e=>e.classList.toggle('active',Number(e.dataset.zone)===i||i===3));explorer.querySelector('[data-area-title]').textContent=buttons[i].textContent;explorer.querySelector('[data-area-description]').textContent=descriptions[i];};
