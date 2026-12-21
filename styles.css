@@ -1981,7 +1981,7 @@ p {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   gap: 18px;
-  align-items: center;
+  align-items: start;
   padding-top: 22px;
   padding-bottom: 22px;
 }
@@ -2007,6 +2007,8 @@ p {
 }
 
 .snapshot-button {
+  align-self: center;
+  justify-self: end;
   text-align: center;
   white-space: nowrap;
 }
