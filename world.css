@@ -17,7 +17,7 @@
 @media(prefers-reduced-motion:no-preference){
 .world-arrived .world-trace,.world-arrived .world-arch{stroke-dasharray:1200;animation:world-draw 1.8s ease-out both;animation-delay:calc(var(--i,0)*65ms)}
 .world-arrived .world-node,.world-arrived .world-solid{animation:world-form .8s ease-out both;animation-delay:calc(var(--i,0)*65ms);transform-box:fill-box;transform-origin:center}
-.world-arrived:is(.guide article,.resource-card,.journey-card){animation:world-chapter .6s ease-out both}
+ .world-arrived:is(.resource-card,.journey-card){animation:world-chapter .6s ease-out both}
 @keyframes world-draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
 @keyframes world-form{from{transform:scale(.8);opacity:.3}to{transform:scale(1);opacity:1}}
 @keyframes world-chapter{from{transform:translateY(8px)}to{transform:translateY(0)}}
@@ -25,3 +25,6 @@
 @media(max-width:600px){.world-hero>.world-scene{opacity:.3;mask-image:none}.world-study-map{padding:.65rem}}
 @media(prefers-reduced-motion:reduce){.world-scene *{animation:none!important;transform:none!important}}
 @media print{.world-scene,.world-study-map{display:none}}
+
+.world-related{display:grid;gap:.75rem;margin-block:1rem}.world-related select{width:100%;min-height:44px;padding:.65rem;background:#123d49;color:#f3f1eb;border:1px solid #c3a66e;border-radius:8px}.world-related-links{display:flex;flex-wrap:wrap;gap:.65rem}.world-related-links a{color:#f3f1eb;text-decoration:underline;padding:.5rem}.world-related :focus-visible{outline:3px solid #e8d3a2;outline-offset:3px}.world-object{filter:drop-shadow(0 0 5px #e8d3a255)}
+@media(prefers-reduced-motion:no-preference){@supports(view-transition-name:root){@view-transition{navigation:auto}}}
