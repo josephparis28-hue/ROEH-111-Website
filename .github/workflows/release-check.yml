@@ -1,7 +1,7 @@
 name: Release checks
 on:
   push:
-    branches: [far-above-5-development, main]
+    branches: [seated-far-above, main]
   pull_request:
     branches: [main]
 permissions:
