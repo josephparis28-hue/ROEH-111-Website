@@ -260,7 +260,7 @@
     const copyPages = Math.max(0, Math.min(20, Number($('#copy-pages')?.value) || 0));
     const care = Boolean($('#care-add')?.checked);
     const total = (Number(digitalTier?.value) || 0) +
-      pages * rates.extraPage + copyPages * rates.copyPage + (care ? rates.essential : 0);
+      pages * rates.extraPage + copyPages * rates.copyPage;
     return { pages, copyPages, care, total };
   };
 
@@ -343,23 +343,29 @@
 
   // Update the visible totals and estimate links using one calculation per
   // division. Keeping them together prevents mismatched quoted amounts.
+  const breakdown = (id, rows) => {
+    const node = $(id); if (!node) return;
+    node.replaceChildren(...rows.map(([label,value])=>{const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;row.append(dt,dd);return row;}));
+  };
   const refreshEstimates = () => {
     if (digitalTier) {
       const pkg = tierLabels[digitalTier.value] || 'Custom project';
       const { pages, copyPages, care, total } = digitalEstimate();
+      breakdown('#digital-breakdown', [['Package',money(Number(digitalTier.value))],['Additional pages',money(pages*rates.extraPage)],['Copywriting',money(copyPages*rates.copyPage)],['Monthly care',money(care?rates.essential:0)+'/month']]);
       const totalOutput = $('#digital-total');
       if (totalOutput) totalOutput.textContent = money(total);
 
       if (digitalEstimateLink) {
         const notes = `${pkg} starting package; ${pages} extra standard pages; ` +
-          `${copyPages} optional copywriting pages; optional first month Essential Care: ` +
-          `${care ? 'yes' : 'no'}; illustrative total ${money(total)} before taxes and third-party fees.`;
+          `${copyPages} optional copywriting pages; optional monthly Essential Care: ` +
+          `${care ? money(rates.essential)+'/month' : 'no'}; one-time illustrative total ${money(total)} before taxes and third-party fees.`;
         digitalEstimateLink.href = estimateHref('Digital', notes, pkg);
       }
     }
 
     if ($('#restore-hours')) {
       const { hours, supplierCost, total } = restoreEstimate();
+      breakdown('#restore-breakdown',[['Labor',money(Math.max(rates.restoreMinimum,hours*rates.restoreHourly))],['Materials including handling',money(supplierCost*rates.materialMultiplier)]]);
       const totalOutput = $('#restore-total');
       if (totalOutput) totalOutput.textContent = money(total);
 
@@ -390,6 +396,16 @@
     $('#restore-total')
   );
   refreshEstimates();
+  const estimateFields={digital:['digital-tier','extra-pages','copy-pages','care-add'],restore:['restore-hours','restore-material']};
+  ['digital','restore'].forEach(kind=>{
+    const fields=estimateFields[kind].map(id=>document.getElementById(id)).filter(Boolean);
+    const status=document.getElementById(kind+'-estimate-status');
+    if(!fields.length||!status)return;
+    const key='roeh-estimate-'+kind;
+    document.querySelector('[data-save-estimate="'+kind+'"]')?.addEventListener('click',()=>{try{localStorage.setItem(key,JSON.stringify(fields.map(el=>el.type==='checkbox'?el.checked:el.value)));status.textContent='Estimate saved on this device.';}catch{status.textContent='Unable to save on this device.';}});
+    document.querySelector('[data-load-estimate="'+kind+'"]')?.addEventListener('click',()=>{try{const saved=JSON.parse(localStorage.getItem(key));if(!Array.isArray(saved)){status.textContent='No saved estimate.';return;}fields.forEach((el,i)=>{if(el.type==='checkbox')el.checked=Boolean(saved[i]);else if(saved[i]!=null)el.value=saved[i];});refreshEstimates();status.textContent='Saved selections restored at current rates.';}catch{status.textContent='Unable to restore estimate.';}});
+    document.querySelector('[data-print-estimate="'+kind+'"]')?.addEventListener('click',()=>window.print());
+  });
 
   // ---------------------------------------------------------------------------
   // Branch-specific contact inquiries and Formspree submissions
