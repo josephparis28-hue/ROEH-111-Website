@@ -12,6 +12,31 @@
     const intro = section.querySelector('.section-heading');
     if (intro) intro.classList.add('fa-intro');
   });
+  const architecture = main.querySelector('.purpose-architecture');
+  if (architecture) {
+    const pillars = [...architecture.querySelectorAll('.purpose-pillars details')];
+    const columns = [...architecture.querySelectorAll('.purpose-columns span')];
+    const sync = () => pillars.forEach((detail, i) => {
+      columns[i]?.classList.toggle('is-lit', detail.open || detail.matches(':focus-within'));
+    });
+    pillars.forEach(detail => {
+      detail.addEventListener('toggle', sync);
+      detail.addEventListener('focusin', sync);
+      detail.addEventListener('focusout', () => requestAnimationFrame(sync));
+    });
+    sync();
+    const descriptions = ['Operate with truth.','Apply understanding.','Pursue excellence.','Honor commitments.','Care for what is entrusted.','Continually develop.','Serve with purpose.'];
+    const standards = [...architecture.querySelectorAll('.purpose-standards li')];
+    standards.forEach((item, i) => {
+      const detail = document.createElement('details');
+      const summary = document.createElement('summary');
+      while (item.firstChild) summary.append(item.firstChild);
+      const description = document.createElement('p');
+      description.textContent = descriptions[i];
+      detail.append(summary, description);
+      item.append(detail);
+    });
+  }
   const branch = document.body.dataset.branch;
   if (branch === 'digital' || branch === 'restore') {
     const hero = main.querySelector('.subhero');
@@ -42,5 +67,5 @@
       observer.unobserve(entry.target);
     });
   }, {threshold: 0, rootMargin: '0px 0px -10% 0px'});
-  main.querySelectorAll('.fa-section-title, .fa-chapter, .fa-intro').forEach(element => observer.observe(element));
+  main.querySelectorAll('.fa-section-title, .fa-chapter, .fa-intro, .purpose-temple, .purpose-standards, .fa-demo, .fa-kingdom-art').forEach(element => observer.observe(element));
 })();
