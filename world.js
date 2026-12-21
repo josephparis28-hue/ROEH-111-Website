@@ -56,6 +56,14 @@ const init=()=>{
  const guide=main.querySelector('.guide');const lessons=guide?[...guide.querySelectorAll('article[id^="piece-"]')].filter(a=>a.querySelector('h2')):[];
  if(lessons.length){const nav=document.createElement('nav');nav.className='world-lesson-nav';nav.setAttribute('aria-label','Study lesson navigation');const title=document.createElement('strong');title.textContent='Journey Through the Word';const links=document.createElement('div');lessons.forEach((article,i)=>{const a=document.createElement('a');a.href='#'+article.id;a.textContent=String(i+1).padStart(2,'0');a.setAttribute('aria-label',article.querySelector('h2').textContent);links.append(a);});nav.append(title,links);guide.prepend(nav);}
  }
+
+ const explorer=main.querySelector('.restore-explorer');
+ if(explorer){
+ const buttons=[...explorer.querySelectorAll('button[data-area]')];
+ const descriptions=['Minor drywall, painting preparation, shelving, caulking, doors and cabinets.','Eligible fence and gate repairs and exterior upkeep.','Lawn assessments, seasonal plans, seeding and landscape improvements.','Maintenance walkthroughs, general repairs and improvement planning.'];
+ const choose=i=>{buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));explorer.querySelectorAll('[data-zone]').forEach(e=>e.classList.toggle('active',Number(e.dataset.zone)===i||i===3));explorer.querySelector('[data-area-title]').textContent=buttons[i].textContent;explorer.querySelector('[data-area-description]').textContent=descriptions[i];};
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));choose(0);
+ }
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  if('IntersectionObserver'in window&&!motion.matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('world-arrived');observer.unobserve(e.target);}}),{threshold:.08});main.querySelectorAll('.world-scene,.resource-card,.journey-card').forEach(e=>observer.observe(e));}
  if(!motion.matches&&hero){let pending=false;const update=()=>{pending=false;const rect=hero.getBoundingClientRect();if(!motion.matches&&rect.bottom>0&&rect.top<innerHeight)hero.style.setProperty('--world-scroll',Math.min(1,Math.max(0,-rect.top/Math.max(1,rect.height))));};addEventListener('scroll',()=>{if(!motion.matches&&!pending){pending=true;requestAnimationFrame(update);}}, {passive:true});update();}
