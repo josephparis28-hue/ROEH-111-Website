@@ -113,3 +113,7 @@ This branch begins the wording and study-layout refinement across seven Bible st
 
 ### Far Above 5 development update
 Core catalog rates and calculator formulas have been revised; package options bind to public configuration with static fallbacks. Digital and Restore now include illustrative interactive concepts. These are not client portfolio examples. Full browser, accessibility, pricing policy and performance validation remain release gates. Twelve Pillars content is retained.
+
+## Far Above 5.0 release verification
+
+Development includes revised pricing, shared chapter transitions, interactive division concepts, Scripture-linked studies and reading controls. Twelve Pillars are excluded from the new chapter effects. Run the release checks in GitHub Actions before merging. Browser checks are automated smoke tests, not a substitute for manual keyboard, screen-reader and visual review. Verify actual Formspree delivery separately without submitting real customer data in CI. Confirm pricing policies and service availability before commercial launch. Deploy by merging the reviewed branch to main; verify GitHub Pages afterward. Roll back by reverting the merge if necessary.
