@@ -24,7 +24,7 @@
 }
 @media(max-width:600px){.world-hero>.world-scene{opacity:.3;mask-image:none}}
 @media(prefers-reduced-motion:reduce){.world-scene *{animation:none!important;transform:none!important}}
-@media print{.world-scene,}
+@media print{.world-scene{display:none}}
 
 .world-object{filter:drop-shadow(0 0 5px #e8d3a255)}
 @media(prefers-reduced-motion:no-preference){@supports(view-transition-name:root){@view-transition{navigation:auto}}}
@@ -59,3 +59,12 @@
 
 .world-foundation{filter:drop-shadow(0 5px 6px #061923)}.world-scene:not(.world-hero>.world-scene){border:1px solid #c3a66e}.world-solid{fill:var(--world-material,#123d49)}
 @media(prefers-reduced-motion:no-preference){.world-arrived .world-foundation{animation:world-depth-arrive .65s ease-out both}}
+
+/* Restore: keep the model beside the copy, not behind it. */
+.restore-hero.world-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,3rem);padding-inline:var(--page-gutter,2rem)}
+.restore-hero.world-hero>.container{width:100%;max-width:100%;min-width:0;padding-inline:0;margin:0}
+.restore-hero.world-hero>.world-scene{position:relative;inset:auto;z-index:1;opacity:1;mask-image:none;aspect-ratio:5/2;width:100%;background:transparent}
+.restore-explorer>.world-scene{aspect-ratio:5/2;background:transparent;border:0;border-radius:0}
+.restore-explorer .world-depth{transform:none}
+.restore-explorer [aria-live]{margin-top:1rem}
+@media(max-width:720px){.restore-hero.world-hero{grid-template-columns:minmax(0,1fr)}.restore-hero.world-hero>.world-scene{max-width:600px;justify-self:center}}
