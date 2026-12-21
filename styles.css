@@ -2618,3 +2618,14 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
 .estimate-tools button{min-height:44px;border:1px solid #123d49;border-radius:8px;background:white;color:#123d49;padding:.6rem 1rem}
 }
 @media print{.estimate-tools{display:none}}
+
+/* Shared section finish across service, study and supporting pages. */
+@media screen {
+.site-header{border-bottom:1px solid #c3a66e55;box-shadow:0 6px 22px #0619230d}
+.site-footer{background:radial-gradient(ellipse at 70% 0%,#123d49,#061923 75%);border-top:2px solid #c3a66e}
+.subhero{border-bottom:1px solid #c3a66e}
+.journey-card,.resource-card,.care-grid article,.price-preview-grid article{border-radius:14px;box-shadow:0 12px 32px #06192312}
+.guide article{border-top:1px solid #c3a66e80;padding-top:clamp(1rem,3vw,2rem)}
+.guide .reading{border-inline-start:2px solid #c3a66e;padding-inline-start:1rem}
+.guide textarea{max-width:100%;width:100%}
+}
