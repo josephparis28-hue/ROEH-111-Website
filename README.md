@@ -95,3 +95,9 @@ Automated checks supplement manual testing; they do not establish full accessibi
 ### Visual experience
 
 `world.js` and `world.css` provide shared procedural SVG scenes, scroll-responsive architectural layers and study pathways. The artwork is symbolic, not verified imagery of Heaven. Content remains available without JavaScript; reduced-motion preferences disable decorative motion. Keep new scenes lightweight and test contrast, navigation and responsive layouts before publishing.
+
+### Inquiry delivery checks
+
+Test Digital, Restore and Life separately using nonsensitive test details. Confirm submissions in Formspree and the notification inbox, both locally and on the published website. A Digital/Launch inquiry was recorded as delivered on December 7, 2026; Restore and Life delivery still require confirmation. Review service area, privacy practices and operational readiness before accepting customer information.
+
+Run `python tools/check_site.py` with Beautiful Soup and Node.js installed for local source checks. Review Lighthouse and accessibility results on desktop and mobile.
