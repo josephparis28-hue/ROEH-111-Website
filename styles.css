@@ -17,6 +17,8 @@
   --radius-sm: 8px;
   --radius: 16px;
   --container: 1200px;
+  --section-space: clamp(3rem, 7vw, 7rem);
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
   --focus: #B17B10;
   --ui-motion-fast: 160ms;
   --ui-motion: 220ms;
@@ -111,7 +113,7 @@ p {
 }
 
 .container {
-  width: min(calc(100% - 48px),var(--container));
+  width: min(calc(100% - 2 * var(--page-gutter)),var(--container));
   margin-inline: auto;
 }
 
@@ -144,7 +146,7 @@ p {
 }
 
 .section {
-  padding: clamp(4.25rem,8vw,6rem) 0;
+  padding: var(--section-space) 0;
 }
 
 .section-mist {
@@ -2563,7 +2565,7 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
 
 /* Shared page rhythm: one visual journey across service and supporting pages. */
 @media screen {
-  main > .section:not([aria-labelledby="far-above"]) { padding-block:clamp(2.75rem,6vw,6rem); }
+  main > .section:not([aria-labelledby="far-above"]) { padding-block:var(--section-space); }
   main > .section:not([aria-labelledby="far-above"]) .section-heading { gap:clamp(1rem,3vw,3rem); margin-bottom:clamp(1.5rem,3vw,3rem); }
   main > .section:not([aria-labelledby="far-above"]) .section-heading h2 { text-wrap:balance; line-height:1.15; }
   main > .section:not([aria-labelledby="far-above"]) .section-heading p { max-width:52ch; }
@@ -2605,7 +2607,6 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
 @media print{.stage-backgrounds{display:none}}
 
 @media screen {
-.section{padding-block:clamp(3.5rem,7vw,7rem)}
 .section-heading{gap:clamp(1rem,4vw,3rem)}
 .section-heading h2{letter-spacing:-.035em}
 .section[aria-labelledby="kingdom-purpose"]{background:linear-gradient(120deg,#f3f1eb,#fff);border-block:1px solid #d8c9a9}
