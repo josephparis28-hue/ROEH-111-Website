@@ -1,0 +1,32 @@
+name: Performance audit
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-save lighthouse
+      - run: |
+          python3 -m http.server 8080 > /tmp/roeh-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://localhost:8080/ > /dev/null
+          mkdir -p reports
+          for page in index digital restore life pricing about contact baptism studies tongues renew deliverance dreams healing prosperity faith kingdom authority prophecy privacy; do
+            npx lighthouse "http://localhost:8080/$page.html" --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path="reports/$page.json"
+          done
+      - if: always()
+        run: |
+          node -e 'const fs=require("fs");for(const f of fs.readdirSync("reports")){const r=JSON.parse(fs.readFileSync("reports/"+f));console.log(f,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)]))),"LCP",r.audits["largest-contentful-paint"].displayValue,"CLS",r.audits["cumulative-layout-shift"].displayValue)}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: reports/
