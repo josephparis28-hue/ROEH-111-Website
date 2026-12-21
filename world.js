@@ -50,7 +50,7 @@ const init=()=>{
  const select=document.createElement('select');select.setAttribute('aria-label','Explore related Bible studies');
  titles.forEach((title,i)=>{const option=document.createElement('option');option.value=i;option.textContent=title;select.append(option);});
  const results=document.createElement('div');results.className='world-related-links';
- const update=()=>{const i=Number(select.value);const next=scene(studies[i]);visual.replaceChildren(...next.childNodes);visual.dataset.worldScene=studies[i];results.replaceChildren();related[i].forEach(j=>{const a=document.createElement('a');a.href=studies[j]+'.html';a.textContent=titles[j];results.append(a);});};
+ const update=()=>{const i=Number(select.value);const next=scene(studies[i]);visual.replaceChildren(...next.childNodes);visual.dataset.worldScene=studies[i];results.replaceChildren();[i,...related[i]].forEach(j=>{const a=document.createElement('a');a.href=studies[j]+'.html';a.textContent=titles[j];if(j===i)a.className='world-selected-study';results.append(a);});};
  select.addEventListener('change',update);panel.append(select,results);map.append(panel);directory.append(map);update();}}
  if(studies.includes(page)){
  const guide=main.querySelector('.guide');const lessons=guide?[...guide.querySelectorAll('article[id^="piece-"]')].filter(a=>a.querySelector('h2')):[];
