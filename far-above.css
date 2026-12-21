@@ -96,3 +96,13 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
  .fa-device,.fa-house{transition:width .25s ease,background .25s ease}
  @keyframes fa-graphic-arrive{from{transform:translateY(12px);opacity:.7}to{transform:translateY(0);opacity:1}}
 }
+
+/* Dimensional purpose architecture */
+.purpose-core{max-width:320px;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 12px 22px #0006)}
+.standard-arm{opacity:.68}.standard-arm.is-lit{opacity:1;filter:drop-shadow(0 0 7px #f8e6ad)}
+.standard-arm.is-lit path:first-child{fill:#fff1bc}
+.purpose-columns span{border-radius:3px;box-shadow:inset 3px 0 4px #fff3,inset -3px 0 4px #0004}
+.purpose-roof{filter:drop-shadow(0 5px 4px #0005)}
+.purpose-standards li{align-self:start}
+@media(prefers-reduced-motion:no-preference){.standard-arm{transition:opacity .35s,filter .35s}.purpose-standards.fa-arrived .purpose-core{animation:fa-graphic-arrive .85s both}}
+@media(max-width:700px){.purpose-core{max-width:240px}}
