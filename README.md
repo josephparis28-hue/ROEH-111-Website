@@ -24,7 +24,7 @@ Our Twelve Pillars of Purpose and Seven Standards of Excellence guide how we wor
 - Service packages, pricing comparisons and planning calculators.
 - Division-specific inquiry forms connected to Formspree.
 - Searchable common questions and Scripture-centered resources.
-- Seven introductory Scripture resources paired with seven Bible studies, with 7-, 21- and 40-day reading plans, progress tracking, personal notes, reading-size controls and print support.
+- Twelve introductory Scripture resources paired with twelve Bible studies, with 7-, 21- and 40-day reading plans, progress tracking, personal notes, reading-size controls and print support.
 - NKJV Scripture references linked to Blue Letter Bible.
 - Keyboard focus styles, skip links, reduced-motion support and responsive layouts.
 
