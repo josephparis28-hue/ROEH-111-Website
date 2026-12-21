@@ -8,7 +8,7 @@ const fs = require('node:fs');
  try {
  for (const [width, reducedMotion] of [[320,'reduce'],[390,'reduce'],[768,'reduce'],[1440,'reduce'],[1440,'no-preference']]) {
   const context = await browser.newContext({viewport:{width,height:900},reducedMotion});
-  const redirects = {'faq.html':'pricing.html#common-questions','work.html':'digital.html#our-work'};
+  const redirects = {'resources.html':'life.html#life-reflection','faq.html':'pricing.html#common-questions','work.html':'digital.html#our-work'};
   for (const file of fs.readdirSync('.').filter(f=>f.endsWith('.html'))) {
    const page = await context.newPage();
    const errors = [];
