@@ -36,8 +36,6 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 @media(max-width:760px){.fa-chapter .section-heading{grid-template-columns:1fr;align-items:start}}
 @media(prefers-reduced-motion:no-preference){.fa-intro.fa-arrived>p{animation:fa-intro-arrive .8s cubic-bezier(.2,.75,.25,1) both}@keyframes fa-intro-arrive{from{transform:translateY(12px)}to{transform:translateY(0)}}}
 
-/* Explicit foregrounds for the dark Kingdom chapter. */
-.fa-kingdom #kingdom-journey,.fa-kingdom p{color:var(--fa-ivory)}
 
 /* Connect the hero, chapters and closing action without replacing hero artwork. */
 @media screen {
@@ -76,11 +74,9 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 @media(max-width:700px){.purpose-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.purpose-standards{grid-template-columns:1fr;gap:1rem}.purpose-core{max-width:125px}}
 @media(max-width:380px){.purpose-pillars,.purpose-standards ul{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){
- .purpose-columns span{animation:purpose-rise .8s both;animation-delay:calc(var(--pillar-order)*55ms)}
  .purpose-standards li{transition:border-color .25s,background-color .25s}
  .purpose-standards li:hover{border-color:#efd7a0;background:#164c52}
  @keyframes purpose-rise{from{transform:scaleY(.15);opacity:.5}to{transform:scaleY(1);opacity:1}}
- @supports(animation-timeline:view()){.purpose-columns span{animation:purpose-rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}
 }
 @media print{.purpose-architecture{background:white;color:black}.purpose-architecture :is(h2,h3,p,a,summary){color:black}.purpose-pillars li,.purpose-standards li{background:white;color:black}.purpose-temple,.purpose-core{display:none}}
 
