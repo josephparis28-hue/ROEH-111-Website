@@ -71,6 +71,7 @@ const init=()=>{
  document.addEventListener('roeh:concept',event=>{
  const {visual,kind}=event.detail;visual.replaceChildren(scene(kind));
  });
+ main.querySelectorAll('[data-concept]').forEach(visual=>visual.replaceChildren(scene(visual.dataset.concept)));
  const hero=main.querySelector('.stage,.subhero');
  if(hero){const graphic=scene(page==='index'?'digital':page);hero.append(graphic);hero.classList.add('world-hero');if(page==='index'&&'MutationObserver'in window)new MutationObserver(()=>{const kind=hero.dataset.scene;if(kind&&graphic.dataset.worldScene!==kind){const next=scene(kind);graphic.replaceChildren(...next.childNodes);graphic.dataset.worldScene=kind;}}).observe(hero,{attributes:true,attributeFilter:['data-scene']});}
  if(page==='life'){
