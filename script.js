@@ -272,50 +272,6 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Searchable FAQ and category filter
-  // ---------------------------------------------------------------------------
-  const faqSearch = $('#faq-search');
-  const faqFilter = $('#faq-filter');
-
-  if (faqSearch && faqFilter) {
-    const cards = $$('.faq-card');
-
-    const refreshFAQ = () => {
-      const term = faqSearch.value.trim().toLowerCase();
-      const category = faqFilter.value;
-      let shown = 0;
-
-      cards.forEach((card) => {
-        const matchesCategory = category === 'all' ||
-          card.dataset.faqCategory === category;
-        const matchesSearch = !term || (card.dataset.faqText || '').includes(term);
-        const match = matchesCategory && matchesSearch;
-
-        card.hidden = !match;
-        if (!match) {
-          card.open = false;
-        }
-        if (match) {
-          shown++;
-        }
-      });
-
-      const count = $('#faq-count');
-      if (count) {
-        count.textContent = `Showing ${shown} of ${cards.length} questions`;
-      }
-      const empty = $('#faq-empty');
-      if (empty) {
-        empty.hidden = shown !== 0;
-      }
-    };
-
-    faqSearch.addEventListener('input', refreshFAQ);
-    faqFilter.addEventListener('change', refreshFAQ);
-    refreshFAQ();
-  }
-
-  // ---------------------------------------------------------------------------
   // ROEH Life resource filters and print action
   // ---------------------------------------------------------------------------
   const resourceCards = $$('.resource-card');
