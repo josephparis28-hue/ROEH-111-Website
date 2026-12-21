@@ -3,7 +3,7 @@
 main .section:not([aria-labelledby="far-above"]){padding-block:var(--fa-space)}
 main .section:not([aria-labelledby="far-above"]) h2,main .subhero h1{letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
 main .subhero{position:relative;isolation:isolate}
-main .subhero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 85% 20%,rgba(195,166,110,.13),transparent 55%)}
+main .subhero .container{position:relative}
 main .section:not([aria-labelledby="far-above"]) p{max-inline-size:75ch}
 main .cta-band{padding-block:clamp(2.5rem,5vw,5rem)}
 main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid currentColor;outline-offset:4px}
@@ -38,3 +38,14 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 
 /* Explicit foregrounds for the dark Kingdom chapter. */
 .fa-kingdom #kingdom-journey,.fa-kingdom p{color:var(--fa-ivory)}
+
+/* Connect the hero, chapters and closing action without replacing hero artwork. */
+@media screen {
+ .fa-chapter::after{margin:clamp(1rem,3vw,2rem) auto 0}
+ .fa-demo{margin-block:clamp(1.5rem,4vw,3rem);width:min(68rem,calc(100% - 2rem))}
+ .fa-kingdom{background:#071d2b;color:#f3f1eb}
+ .fa-kingdom .eyebrow{color:#e8d3a2}
+ .fa-kingdom #kingdom-journey,.fa-kingdom p{color:#f3f1eb}
+ .fa-chapter .section-heading{align-items:center}
+}
+@media(max-width:760px){.fa-chapter .section-heading{align-items:start}}
