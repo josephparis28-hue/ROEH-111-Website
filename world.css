@@ -52,3 +52,5 @@
 .restore-explorer a{color:#e8d8b0}
 @media(max-width:720px){.restore-explorer{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.restore-explorer [data-zone]{transition:none}}
+
+.resource-card>.world-scene,.service-tile>.world-scene{aspect-ratio: 16/7;margin-bottom:1rem;border-radius:10px}.resource-card>.world-scene svg,.service-tile>.world-scene svg{object-fit:contain}.service-tile:has(>.world-scene)>.service-symbol{display:none}
