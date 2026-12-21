@@ -21,3 +21,9 @@ jobs:
           for file in *.js; do node --check "$file"; done
           python3 -m http.server 8080 > /tmp/roeh-server.log 2>&1 &
           node tests/release-check.cjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rendered-preview
+          path: preview-screenshots/
