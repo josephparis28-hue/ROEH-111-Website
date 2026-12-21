@@ -25,17 +25,11 @@
       detail.addEventListener('focusout', () => requestAnimationFrame(sync));
     });
     sync();
-    const descriptions = ['Operate with truth.','Apply understanding.','Pursue excellence.','Honor commitments.','Care for what is entrusted.','Continually develop.','Serve with purpose.'];
-    const standards = [...architecture.querySelectorAll('.purpose-standards li')];
-    standards.forEach((item, i) => {
-      const detail = document.createElement('details');
-      const summary = document.createElement('summary');
-      while (item.firstChild) summary.append(item.firstChild);
-      const description = document.createElement('p');
-      description.textContent = descriptions[i];
-      detail.append(summary, description);
-      item.append(detail);
-    });
+    const standards = [...architecture.querySelectorAll('.purpose-standards details')];
+    const arms = [...architecture.querySelectorAll('.standard-arm')];
+    const syncStandards = () => standards.forEach((detail,i)=>arms[i]?.classList.toggle('is-lit',detail.open || detail.matches(':focus-within')));
+    standards.forEach(detail=>{detail.addEventListener('toggle',syncStandards);detail.addEventListener('focusin',syncStandards);detail.addEventListener('focusout',()=>requestAnimationFrame(syncStandards));});
+    syncStandards();
   }
   const branch = document.body.dataset.branch;
   if (branch === 'digital' || branch === 'restore') {
