@@ -1,0 +1,23 @@
+name: Release checks
+on:
+  push:
+    branches: [far-above-5-development, main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright @axe-core/playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          for file in *.js; do node --check "$file"; done
+          python3 -m http.server 8080 > /tmp/roeh-server.log 2>&1 &
+          node tests/release-check.cjs

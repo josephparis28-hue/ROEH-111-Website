@@ -6,8 +6,11 @@
   const sections = Array.from(main.querySelectorAll(':scope > section.section'));
   sections.forEach(section => {
     if (section.querySelector('#far-above') || section.id === 'far-above') return;
+    section.classList.add('fa-chapter');
     const heading = section.querySelector('h2');
     if (heading) heading.classList.add('fa-section-title');
+    const intro = section.querySelector('.section-heading');
+    if (intro) intro.classList.add('fa-intro');
   });
   const branch = document.body.dataset.branch;
   if (branch === 'digital' || branch === 'restore') {
@@ -38,6 +41,6 @@
       entry.target.classList.add('fa-arrived');
       observer.unobserve(entry.target);
     });
-  }, {threshold: 0.2});
-  main.querySelectorAll('.fa-section-title').forEach(heading => observer.observe(heading));
+  }, {threshold: 0, rootMargin: '0px 0px -10% 0px'});
+  main.querySelectorAll('.fa-section-title, .fa-chapter, .fa-intro').forEach(element => observer.observe(element));
 })();

@@ -86,6 +86,19 @@ function studyReadingPlans(pieces) {
     (next || days.firstElementChild).open = true;
     update(save(prefix+'duration', n));
   }
+  const controls = document.createElement('div');
+  controls.className = 'study-tools';
+  const label = document.createElement('label');
+  label.textContent = 'Reading size ';
+  const size = document.createElement('select');
+  [['1','Standard'],['1.12','Large'],['1.25','Extra large']].forEach(([v,t]) => { const option = new Option(t,v); size.add(option); });
+  const storedSize = get('roeh.life.readingSize');
+  if (['1','1.12','1.25'].includes(storedSize)) size.value = storedSize;
+  const applySize = () => { root.style.fontSize = size.value + 'rem'; save('roeh.life.readingSize',size.value); };
+  size.addEventListener('change',applySize); applySize();
+  label.append(size); controls.append(label);
+  const print = document.createElement('button'); print.type = 'button'; print.textContent = 'Print study'; print.onclick = () => window.print(); controls.append(print);
+  root.prepend(controls);
   const previous = get(prefix+'duration');
   if (['7','21','40'].includes(previous)) select.value = previous;
   select.onchange = draw;
@@ -109,7 +122,7 @@ function studyReadingPlans(pieces) {
       message.textContent = dirty ? 'Could not save. Copy your notes before leaving.' : 'Saved in this browser.';
     };
     article.querySelector('[data-clear]').onclick = () => {
-      if (!confirm('Delete the saved notes and current draft for this piece?')) return;
+      if (!confirm('Delete the saved notes and current draft for this study?')) return;
       if (save(key, null)) {
         field.value = '';
         dirty = false;
