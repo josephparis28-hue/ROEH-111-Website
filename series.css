@@ -8,7 +8,7 @@
 @media print{.series-links,#bible-studies{display:none}}
 
 
-.guide{max-width:880px;padding-block:3rem;line-height:1.65}
+.guide{max-width:920px;padding-block:3rem;line-height:1.75}
 .guide h2{font-size:clamp(1.65rem,4vw,2.35rem);margin:.5em 0}
 .guide h3{font-size:1.12rem;margin:1.4rem 0 .5rem}
 .guide a{color:#006557;text-decoration:underline;text-underline-offset:3px;font-weight:600}
@@ -22,9 +22,9 @@
 .guide blockquote{font:italic 1.24rem/1.55 Georgia,serif}
 .guide details{background:var(--mist)}
 .guide summary{cursor:pointer;font-weight:700}
-.guide textarea{width:100%;display:block;margin:1rem 0}
+.guide textarea{width:100%;display:block;margin:1rem 0;box-sizing:border-box;min-height:8rem;resize:vertical}
 .guide :is(select,button,textarea){font:inherit;padding:.55rem;border:1px solid var(--teal-dark);border-radius:8px;max-width:100%}
-.guide button{background:var(--navy);color:white;cursor:pointer}
+.guide button{background:var(--navy);color:white;cursor:pointer;min-height:44px}
 .guide [role=status]{display:block;margin-top:.6rem}
 .reading,#days details{padding:.85rem;border-left:3px solid var(--teal-dark);margin:.8rem 0;background:var(--mist)}
 .guide p{margin:.5em 0}
@@ -33,7 +33,7 @@
 
 .guide nav a,.guide article a{overflow-wrap:anywhere}
 .guide .reading strong{display:block}
-.guide article footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.guide article footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;margin:1.5rem 0}
 .guide #days ol{padding-left:1.3rem}
 .guide #days li{margin-block:.7rem}
 .guide progress{width:100%;accent-color:var(--teal-dark)}
@@ -45,22 +45,17 @@
 .guide h2,.guide h3,.guide summary,.guide label{overflow-wrap:anywhere}
 .guide article label{display:block}
 .guide article button{margin:.4rem 0}
-.guide article footer{margin:1.5rem 0}
-.guide textarea{box-sizing:border-box}
 .guide summary{padding:.35rem 0}
 .guide #days label{display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
 .guide #days input{width:1.15rem;height:1.15rem;accent-color:var(--teal-dark)}
 
 
 /* Far Above 5: readable study rhythm, keyboard access and restrained motion. */
-.guide{max-width:920px;line-height:1.75}
 .guide article{padding-block:clamp(2rem,5vw,4rem)}
 .guide h2{line-height:1.2;text-wrap:balance}
 .guide .reading{border-radius:0 12px 12px 0;padding:clamp(1rem,3vw,1.5rem)}
 .guide .trail a,.guide .series-links a{transition:background-color .2s,transform .2s}
 .guide :is(a,button,summary,input,select,textarea):focus-visible{outline:3px solid var(--teal-dark);outline-offset:4px}
-.guide textarea{min-height:8rem;resize:vertical}
-.guide button{min-height:44px}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.guide .trail a:hover,.guide .series-links a:hover{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.guide *{transition:none!important;animation:none!important}}
 @media print{.guide article{padding-block:1rem}}
