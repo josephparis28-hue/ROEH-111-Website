@@ -14,12 +14,14 @@
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700;800&amp;display=optional" rel="stylesheet"/>
     <link href="styles.css?v=40136f9da9af" rel="stylesheet"/>
-    <script defer="" src="config.js">
+    <script defer="" src="config.js?v=far-above-5-2">
     </script>
-    <script defer="" src="script.js?v=cefb4e4f3bce">
+    <script defer="" src="script.js?v=far-above-5-2">
     </script>
       <link rel="canonical" href="https://josephparis28-hue.github.io/ROEH-111-Website/pricing.html"/>
     <meta property="og:url" content="https://josephparis28-hue.github.io/ROEH-111-Website/pricing.html"/>
+      <link rel="stylesheet" href="far-above.css?v=1"/>
+    <script defer src="far-above.js?v=1"></script>
   </head>
   <body data-branch="all">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -67,7 +69,7 @@
             </i>
             PRICING &amp; PLANNING
           </span>
-          <h1>Starting <em>prices and estimates.</em></h1>
+          <h1>Invest With Purpose</h1>
           <p>Compare our proposed starting prices and use the calculators to get a rough idea of the cost. All prices are in US dollars.</p>
         </div>
       </section>
@@ -87,7 +89,7 @@
           <div class="section-heading">
             <div>
               <span class="eyebrow dark">ROEH DIGITAL</span>
-              <h2>Website <em>packages and pricing.</em></h2>
+              <h2>Website Packages</h2>
             </div>
             <p>We'll talk through your project and provide a proposal at no charge. Monthly website care is optional.</p>
           </div>
@@ -106,16 +108,16 @@
                 <tr>
                   <th scope="row">Launch</th>
                   <td>
-                    <strong>$300</strong>
+                    <strong data-rate="launch">$350</strong>
                     one time
                   </td>
                   <td>1 page using a reusable design layout; 1 revision round</td>
                   <td>New business or one clear offer</td>
                 </tr>
                 <tr>
-                  <th scope="row">Establish</th>
+                  <th scope="row">Personal</th><td><strong data-rate="personal">$500</strong> one time</td><td>Scope confirmed in writing</td><td>Personal website</td></tr><tr><th scope="row">Establish</th>
                   <td>
-                    <strong>$1,000</strong>
+                    <strong data-rate="establish">$750</strong>
                     one time
                   </td>
                   <td>Up to 5 standard pages; 2 revision rounds; standard inquiry form setup</td>
@@ -124,7 +126,7 @@
                 <tr>
                   <th scope="row">Elevate</th>
                   <td>
-                    <strong>$2,000</strong>
+                    <strong data-rate="elevate">$1,500</strong>
                     one time
                   </td>
                   <td>Up to 10 standard pages; 3 revision rounds; conversion and analytics plan</td>
@@ -150,21 +152,21 @@
             <article>
               <h3>Essential care</h3>
               <p>
-                <strong>$59 / mo</strong>
+                <strong data-rate="essential" data-suffix=" / mo">$49 / mo</strong>
               </p>
               <span>Monthly link/form check and brief health summary; changes priced separately</span>
             </article>
             <article>
-              <h3>Business care</h3>
+              <h3>Advanced care</h3>
               <p>
-                <strong>$129 / mo</strong>
+                <strong data-rate="advanced" data-suffix=" / mo">$99 / mo</strong>
               </p>
               <span>Checks + up to 60 minutes of standard content edits per month</span>
             </article>
             <article>
-              <h3>Growth care</h3>
+              <h3>Complete care</h3>
               <p>
-                <strong>$249 / mo</strong>
+                <strong data-rate="complete" data-suffix=" / mo">$199 / mo</strong>
               </p>
               <span>Checks + up to 120 minutes of standard content edits per month</span>
             </article>
@@ -174,6 +176,7 @@
             Redesigns, new integrations, emergency support and repairs outside the agreed scope require an approved quote. 
             Cancellation can take effect before the next billing cycle. Care services are not active until ROEH 111 is ready to fulfill them.
           </p>
+          <div class="pricing-table-wrap"><table class="pricing-table"><caption>Additional Digital services — starting rates</caption><tbody><tr><th scope="row">Initial consultation</th><td>Free</td></tr><tr><th scope="row">Website assessment</th><td>$75</td></tr><tr><th scope="row">Website redesign</th><td>$500</td></tr><tr><th scope="row">Website updates</th><td>$50/hr</td></tr><tr><th scope="row">Troubleshooting</th><td>$65/hr</td></tr><tr><th scope="row">Custom development</th><td>$75/hr</td></tr><tr><th scope="row">Domain and hosting setup</th><td>$100</td></tr><tr><th scope="row">SEO and performance assessment</th><td>$150</td></tr><tr><th scope="row">Automation and integration</th><td>Custom quote</td></tr></tbody></table></div>
           <div class="calc-card">
             <div>
               <span class="eyebrow dark">BUDGET EXPLORER</span>
@@ -183,9 +186,10 @@
             <div class="calc-fields">
               <label for="digital-tier">Project package</label>
               <select id="digital-tier">
-                <option value="300">Launch &mdash; $300</option>
-                <option selected="" value="1000">Establish &mdash; $1,000</option>
-                <option value="2000">Elevate &mdash; $2,000</option>
+                <option value="350" data-rate="launch" data-prefix="Launch — ">Launch &mdash; $350</option>
+                <option value="500" data-rate="personal" data-prefix="Personal — ">Personal &mdash; $500</option>
+                <option selected="" value="750" data-rate="establish" data-prefix="Establish — ">Establish &mdash; $750</option>
+                <option value="1500" data-rate="elevate" data-prefix="Elevate — ">Elevate &mdash; $1,500</option>
               </select>
               <label for="extra-pages">Additional standard pages (client provides content; $199 each)</label>
               <input id="extra-pages" max="20" min="0" step="1" type="number" value="0"/>
@@ -193,11 +197,11 @@
               <input id="copy-pages" max="20" min="0" step="1" type="number" value="0"/>
               <label class="check-option">
                 <input id="care-add" type="checkbox"/>
-                Add first month of optional Essential care (+$59)
+                Add first month of optional Essential care (+$49)
               </label>
               <div aria-live="polite" class="calculator-result" role="status">
                 <span>Illustrative total (before applicable taxes or third-party fees)</span>
-                <output id="digital-total">$1,000</output>
+                <output id="digital-total">$750</output>
               </div>
               <a class="button button-outline estimate-action" href="contact.html?division=Digital&amp;package=Establish" id="digital-estimate-link">
                 Include this estimate in an inquiry &nearrow;
@@ -213,7 +217,7 @@
           <div class="section-heading">
             <div>
               <span class="eyebrow dark">ROEH RESTORE</span>
-              <h2>Property service <em>rates and estimates.</em></h2>
+              <h2>Property Rates and Estimates</h2>
             </div>
             <p>
               Start with a free photo-based request.
@@ -227,15 +231,15 @@
             </div>
             <div>
               <span>On-site assessment</span>
-              <strong>$49*</strong>
+              <strong>$75*</strong>
             </div>
             <div>
               <span>Small-job minimum</span>
-              <strong>$149</strong>
+              <strong>$75</strong>
             </div>
             <div>
               <span>Standard single-technician labor estimate</span>
-              <strong>$85/hour</strong>
+              <strong>$50/hour</strong>
             </div>
             <div>
               <span>Purchased materials</span>
@@ -243,8 +247,8 @@
             </div>
           </div>
           <p class="fine-print">
-            * Proposed visit credit: the $49 assessment fee is credited in full toward an approved job of $149 or more booked within 30 days. 
-            The $149 minimum applies to approved small jobs, not automatically on top of an hourly charge. 
+            * Proposed visit credit: the $75 assessment fee is credited in full toward an approved job of $75 or more booked within 30 days. 
+            The $75 minimum applies to approved small jobs, not automatically on top of an hourly charge. 
             Core-area travel is included where explicitly stated in the final quote. 
             Longer travel, permits, disposal, subcontractors, and applicable tax must be itemized first. 
             An onsite assessment is not required for every job.
@@ -262,7 +266,7 @@
               <input id="restore-material" max="100000" min="0" step="25" type="number" value="175"/>
               <div aria-live="polite" class="calculator-result" role="status">
                 <span>Illustrative job estimate</span>
-                <output id="restore-total">$456</output>
+                <output id="restore-total">$351</output>
               </div>
               <a class="button button-outline estimate-action" href="contact.html?division=Restore" id="restore-estimate-link">
                 Ask about this Restore estimate &nearrow;
@@ -276,10 +280,11 @@
           </div>
         </div>
       </section>
+      <section class="section" id="restore-care"><div class="container"><h2>Restore Services and Care</h2><div class="pricing-table-wrap"><table class="pricing-table"><caption>Starting rates; scope confirmed in writing</caption><tbody><tr><th scope="row">General repairs, maintenance and assembly</th><td>$50/hr</td></tr><tr><th scope="row">Minor drywall repairs</th><td>$75</td></tr><tr><th scope="row">Door and cabinet adjustments</th><td>$50</td></tr><tr><th scope="row">Caulking and shelving</th><td>$75</td></tr><tr><th scope="row">Fence and gate repairs</th><td>$100</td></tr><tr><th scope="row">Maintenance walkthrough</th><td>$125</td></tr><tr><th scope="row">Improvement planning</th><td>$150</td></tr><tr><th scope="row">Lawn assessment</th><td>$50</td></tr><tr><th scope="row">Seasonal lawn plan</th><td>$75</td></tr><tr><th scope="row">Seeding, fertilizer and weed-control labor</th><td>$50/hr</td></tr><tr><th scope="row">Restoration and landscape improvements</th><td>Custom quote</td></tr><tr><th scope="row">Essential care</th><td>$39/mo</td></tr><tr><th scope="row">Preventive care</th><td>$79/mo</td></tr><tr><th scope="row">Complete care</th><td>$149/mo</td></tr></tbody></table></div><p>Care plans require a written scope and confirmed service availability.</p></div></section>
       <section class="section" id="pricing-standards">
         <div class="container">
           <span class="eyebrow dark">OUR CUSTOMER PROMISE</span>
-          <h2>Know what you're paying for.</h2>
+          <h2>Pricing Standards</h2>
           <div class="value-grid">
             <article>
               <h3>Written price before work</h3>
@@ -311,7 +316,7 @@
       <section class="section section-mist" id="life-pricing">
         <div class="container">
           <span class="eyebrow dark">ROEH LIFE</span>
-          <h2>Free resources first.</h2>
+          <h2>Free Life Resources</h2>
           <p class="narrow">
             Introductory reading and reflection resources are free, with no subscription.
             Any future paid programs will be listed with their exact scope, qualifications, cancellation terms and prices before registration.
@@ -323,7 +328,7 @@
         <div class="container quick-answer">
           <div>
             <span class="eyebrow dark">QUESTIONS BEFORE YOU COMMIT?</span>
-            <h2>Know what is included.</h2>
+            <h2>What's Included</h2>
             <p>
               Read clear explanations of package scope, estimate policies, optional care, and what happens after you inquire.
             </p>
@@ -334,7 +339,7 @@
       <section class="cta-band" id="pricing-inquiry">
         <div class="container cta-grid">
           <div>
-            <h2>Need a quote based on your project?</h2>
+            <h2>Request a Quote</h2>
             <p>Tell us about your project. We'll confirm the work, timing, total cost, and anything not included before you agree.</p>
           </div>
           <a class="button button-white" href="contact.html">Request a proposal &nearrow;</a>
