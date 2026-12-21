@@ -48,11 +48,11 @@
       visual.innerHTML = branch === 'digital' ? '<div class="fa-device"><i></i><b></b><span></span><span></span></div>' : '<div class="fa-house"><i></i><b></b></div>';
       const caption = document.createElement('figcaption');
       caption.textContent = 'Illustrative concept, not a completed client project.';
-      const stages=branch==='digital'?['Mobile layout','Tablet layout','Desktop layout']:['Assessment','Preparation','Finished concept'];
+      const stages=branch==='digital'?['Mobile layout','Tablet layout','Desktop layout']:['Assessment','Preparation','Restoration','Completion'];
       const status=document.createElement('output');status.className='fa-demo-status';status.setAttribute('aria-live','polite');
-      const update = () => {visual.style.setProperty('--demo', range.value + '%');const step=Math.min(2,Math.floor(Number(range.value)/34));status.textContent=stages[step];range.setAttribute('aria-valuetext',stages[step]);};
+      const update = () => {visual.style.setProperty('--demo', range.value + '%');const step=Math.round(Number(range.value)*(stages.length-1)/100);status.textContent=stages[step];range.setAttribute('aria-valuetext',stages[step]);if(branch==='restore'){visual.dataset.concept='property-'+step;document.dispatchEvent(new CustomEvent('roeh:concept',{detail:{visual,kind:visual.dataset.concept}}));}controls.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===step)));};
       const controls=document.createElement('div');controls.className='fa-demo-controls';
-      stages.forEach((stage,i)=>{const button=document.createElement('button');button.type='button';button.textContent=stage;button.addEventListener('click',()=>{range.value=String(i*50);update();});controls.append(button);});
+      stages.forEach((stage,i)=>{const button=document.createElement('button');button.type='button';button.textContent=stage;button.addEventListener('click',()=>{range.value=String(Math.round(i*100/(stages.length-1)));update();});controls.append(button);});
       range.addEventListener('input', update); update();
       figure.append(visual,label,controls,status,caption); hero.after(figure);
     }
