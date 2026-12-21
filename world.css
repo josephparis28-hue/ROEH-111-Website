@@ -56,3 +56,6 @@
 .resource-card>.world-scene,.service-tile>.world-scene{aspect-ratio: 16/7;margin-bottom:1rem;border-radius:10px}.resource-card>.world-scene svg,.service-tile>.world-scene svg{object-fit:contain}.service-tile:has(>.world-scene)>.service-symbol{display:none}
 
 @media(prefers-reduced-motion:no-preference){.world-arrived:is(.service-tile,.planning-panel){animation:world-chapter .65s var(--ui-easing) both}.world-arrived .world-object{animation:world-depth-arrive .9s ease-out both}@keyframes world-depth-arrive{from{transform:translateY(10px)}to{transform:translateY(0)}}}
+
+.world-foundation{filter:drop-shadow(0 5px 6px #061923)}.fa-demo-visual[data-concept]{display:block;height:auto;min-height:0;padding:0}.fa-demo-visual[data-concept]>.world-scene{width:100%;aspect-ratio:5/2}.fa-demo-controls button[aria-pressed=true]{background:#e8d8b0;color:#061923}.world-scene:not(.world-hero>.world-scene){border:1px solid #c3a66e}.world-solid{fill:revert-layer}
+@media(prefers-reduced-motion:no-preference){.world-arrived .world-foundation{animation:world-depth-arrive .65s ease-out both}}
