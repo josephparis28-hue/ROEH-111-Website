@@ -20,7 +20,7 @@
  .world-arrived:is(.resource-card,.journey-card){animation:world-chapter .6s var(--ui-easing) both}
 @keyframes world-draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
 @keyframes world-form{from{transform:scale(.8);opacity:.3}to{transform:scale(1);opacity:1}}
-@keyframes world-chapter{from{transform:translateY(8px);opacity:.85}to{transform:translateY(0);opacity:1}}
+@keyframes world-chapter{from{transform:translateY(8px);opacity:1}to{transform:translateY(0);opacity:1}}
 }
 @media(max-width:600px){.world-hero>.world-scene{opacity:.3;mask-image:none}.world-study-map{padding:.65rem}}
 @media(prefers-reduced-motion:reduce){.world-scene *{animation:none!important;transform:none!important}}
