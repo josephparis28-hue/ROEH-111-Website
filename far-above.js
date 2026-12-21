@@ -48,9 +48,14 @@
       visual.innerHTML = branch === 'digital' ? '<div class="fa-device"><i></i><b></b><span></span><span></span></div>' : '<div class="fa-house"><i></i><b></b></div>';
       const caption = document.createElement('figcaption');
       caption.textContent = 'Illustrative concept, not a completed client project.';
-      const update = () => visual.style.setProperty('--demo', range.value + '%');
+      const stages=branch==='digital'?['Mobile layout','Tablet layout','Desktop layout']:['Assessment','Preparation','Finished concept'];
+      const status=document.createElement('output');status.className='fa-demo-status';status.setAttribute('aria-live','polite');
+      const update = () => {visual.style.setProperty('--demo', range.value + '%');const step=Math.min(2,Math.floor(Number(range.value)/34));status.textContent=stages[step];range.setAttribute('aria-valuetext',stages[step]);};
+      const controls=document.createElement('div');controls.className='fa-demo-controls';
+      stages.forEach((stage,i)=>{const button=document.createElement('button');button.type='button';button.textContent=stage;button.addEventListener('click',()=>{range.value=String(i*50);update();});controls.append(button);});
+      label.after(status);
       range.addEventListener('input', update); update();
-      figure.append(visual,label,caption); hero.after(figure);
+      figure.append(visual,label,controls,status,caption); hero.after(figure);
     }
   }
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
