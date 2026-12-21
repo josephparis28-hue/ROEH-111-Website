@@ -22,11 +22,31 @@ const init=()=>{
   const group=make('g',{class:'world-depth'},svg);
   for(let i=0;i<7;i++){const x=365-i*43,y=38+i*18;make('path',{d:'M '+x+' 275 V '+(y+35)+' Q 400 '+(y-65)+' '+(800-x)+' '+(y+35)+' V 275',class:'world-arch',style:'--i:'+i},group);}
   for(let i=0;i<9;i++)make('path',{d:'M 400 155 L '+(i*100)+' 320',class:'world-ray',style:'--i:'+i},group);
+  const metal=make('linearGradient',{id:uid+'-metal',x1:'0%',y1:'0%',x2:'100%',y2:'100%'},defs);
+  ['#fff4ce','#c3a66e','#806744','#e8d8b0'].forEach((c,i)=>make('stop',{offset:i/3,'stop-color':c},metal));
+  const stone=make('linearGradient',{id:uid+'-stone',x1:'0%',y1:'0%',x2:'0%',y2:'100%'},defs);
+  make('stop',{offset:0,'stop-color':'#f3f1eb'},stone);make('stop',{offset:1,'stop-color':'#a99b80'},stone);
+  const base=make('g',{class:'world-foundation'},svg);
+  make('ellipse',{cx:400,cy:286,rx:245,ry:25,fill:'#061923',opacity:'.65'},base);
+  make('path',{d:'M 165 264 L 400 225 L 635 264 V 279 L 400 318 L 165 279 Z',fill:'url(#'+uid+'-metal)'},base);
+  make('path',{d:'M 165 264 L 400 225 L 635 264 L 400 303 Z',fill:'url(#'+uid+'-stone)',stroke:'#e8d8b0'},base);
   const art=make('g',{class:'world-object'},svg);
   const path=(d,i=0)=>make('path',{d,class:'world-trace',style:'--i:'+i},art);
   const circle=(x,y,r,i=0)=>make('circle',{cx:x,cy:y,r,class:'world-node',style:'--i:'+i},art);
-  if(kind==='digital'){for(let i=0;i<3;i++){make('rect',{x:245+i*100,y:90+i*25,width:180-i*50,height:115-i*15,rx:8,class:'world-solid',style:'--i:'+i},art);path('M '+(260+i*100)+' '+(115+i*25)+' h '+(120-i*35),i);}}
-  else if(kind==='restore'){path('M 230 145 L 400 45 L 570 145 V 260 H 230 Z');for(let i=0;i<4;i++)path('M '+(265+i*90)+' 145 V 260',i);path('M 230 145 H 570 M 230 200 H 570');}
+  if(kind==='digital'){for(let i=0;i<3;i++){make('rect',{x:245+i*100,y:90+i*25,width:180-i*50,height:115-i*15,rx:8,class:'world-solid',style:'--i:'+i,fill:'url(#'+uid+'-metal)'},art);path('M '+(260+i*100)+' '+(115+i*25)+' h '+(120-i*35),i);}}
+  else if(kind==='restore'||kind.startsWith('property-')){
+   const stage=kind==='restore'?3:Number(kind.slice(-1));
+   const poly=(d,fill)=>make('path',{d,fill,stroke:'#c3a66e','stroke-width':1.5},art);
+   const wall=stage===0?'#123d49':stage===1?'#806744':'url(#'+uid+'-stone)';
+   poly('M 250 143 L 420 185 V 266 L 250 224 Z',wall);
+   poly('M 420 185 L 555 112 V 193 L 420 266 Z',stage<2?'#123d49':'#a99b80');
+   poly('M 230 143 L 330 62 L 500 104 L 420 185 Z',stage<2?'#123d49':'url(#'+uid+'-metal)');
+   poly('M 330 62 L 465 30 L 575 112 L 500 104 Z',stage<2?'#123d49':'#527e85');
+   poly('M 500 104 L 575 112 L 420 185 Z','#806744');
+   for(let i=0;i<4;i++)path('M '+(270+i*40)+' '+(148+i*10)+' v 81',i);
+   if(stage>=2){poly('M 305 190 L 345 200 V 248 L 305 238 Z','#123d49');poly('M 365 186 L 402 195 V 218 L 365 209 Z','#164c52');poly('M 450 185 L 490 163 V 188 L 450 210 Z','#164c52');}
+   if(stage===3){for(const [cx,cy] of [[205,220],[590,205],[550,250]]){make('path',{d:'M '+cx+' '+cy+' v 35',stroke:'#806744','stroke-width':5},art);make('ellipse',{cx,cy:cy-12,rx:22,ry:32,fill:'#527e85',stroke:'#c3a66e'},art);}}
+  }
   else if(kind==='repair'){path('M 275 70 L 525 260 M 275 260 L 525 70');circle(400,165,35);}
   else if(kind==='interior'){path('M 220 270 V 65 H 580 V 270 Z M 400 65 V 270 M 240 145 H 380 M 420 205 H 560');}
   else if(kind==='exterior'){for(let i=0;i<7;i++)path('M '+(190+i*70)+' 270 V 100 l 12 -18 l 12 18 V 270',i);path('M 190 155 H 635 M 190 225 H 635');}
@@ -47,6 +67,10 @@ const init=()=>{
   else {for(let i=0;i<12;i++){const a=i*Math.PI/6,x=400+190*Math.cos(a),y=160+105*Math.sin(a);path('M 400 160 L '+x+' '+y,i);circle(x,y,9,i);}circle(400,160,35);}
   return box;
  };
+ // Reuse the dimensional scene renderer for interactive concept stages.
+ document.addEventListener('roeh:concept',event=>{
+ const {visual,kind}=event.detail;visual.replaceChildren(scene(kind));
+ });
  const hero=main.querySelector('.stage,.subhero');
  if(hero){const graphic=scene(page==='index'?'digital':page);hero.append(graphic);hero.classList.add('world-hero');if(page==='index'&&'MutationObserver'in window)new MutationObserver(()=>{const kind=hero.dataset.scene;if(kind&&graphic.dataset.worldScene!==kind){const next=scene(kind);graphic.replaceChildren(...next.childNodes);graphic.dataset.worldScene=kind;}}).observe(hero,{attributes:true,attributeFilter:['data-scene']});}
  if(page==='life'){
@@ -72,6 +96,10 @@ const init=()=>{
  if(page==='restore'){
  const kinds=['repair','interior','exterior','landscape','assessment','restore'];
  main.querySelectorAll('#restore-services .service-tile').forEach((card,i)=>{if(kinds[i])card.prepend(scene(kinds[i]));});
+ }
+ if(page==='digital'){
+ const kinds=['digital','assessment','digital','repair','digital','authority'];
+ main.querySelectorAll('#digital-services .service-tile').forEach((card,i)=>{if(!card.querySelector('.world-scene'))card.prepend(scene(kinds[i%kinds.length]));});
  }
  const explorer=main.querySelector('.restore-explorer');
  if(explorer){
