@@ -117,3 +117,6 @@ Core catalog rates and calculator formulas have been revised; package options bi
 ## Far Above 5.0 release verification
 
 Development includes revised pricing, shared chapter transitions, interactive division concepts, Scripture-linked studies and reading controls. Twelve Pillars are excluded from the new chapter effects. Run the release checks in GitHub Actions before merging. Browser checks are automated smoke tests, not a substitute for manual keyboard, screen-reader and visual review. Verify actual Formspree delivery separately without submitting real customer data in CI. Confirm pricing policies and service availability before commercial launch. Deploy by merging the reviewed branch to main; verify GitHub Pages afterward. Roll back by reverting the merge if necessary.
+
+### Cleanup review
+Consolidated study container, textarea, button and footer declarations. Shared JavaScript received a preliminary lexical reference review; this is not runtime coverage or a complete asset audit. Retain dynamic selectors and assets until browser coverage and reference checks establish that removal is safe.
