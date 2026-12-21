@@ -83,3 +83,20 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
  @supports(animation-timeline:view()){.purpose-columns span{animation:purpose-rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}
 }
 @media print{.purpose-architecture{background:white;color:black}.purpose-architecture :is(h2,h3,p,a,summary){color:black}.purpose-pillars li,.purpose-standards li{background:white;color:black}.purpose-temple,.purpose-core{display:none}}
+
+/* Shared graphic choreography and purpose interaction */
+.purpose-columns span.is-lit{background:linear-gradient(90deg,#b58b42,#fff1bc 45%,#e5c67c);box-shadow:0 0 18px #e7d1a088}
+.purpose-standards details{width:100%;min-width:0}
+.purpose-standards summary{cursor:pointer;min-height:44px;align-content:center;font-weight:600}
+.purpose-standards summary span{margin-right:.65rem}
+.purpose-standards li:has(details[open]){border-color:#efd7a0;background:#164c52}
+.purpose-standards p{font-size:.95rem;margin:.5rem 0}
+.purpose-architecture :is(summary,a):focus-visible{outline:3px solid #efd7a0;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ .purpose-columns span{animation:none;transition:background .3s,box-shadow .3s}
+ .purpose-temple.fa-arrived .purpose-columns span{animation:purpose-rise .8s both;animation-delay:calc(var(--pillar-order)*55ms)}
+ .purpose-standards.fa-arrived li{animation:fa-graphic-arrive .65s both;animation-delay:calc(var(--standard-order)*65ms)}
+ .fa-demo.fa-arrived .fa-demo-visual,.fa-kingdom-art.fa-arrived{animation:fa-graphic-arrive .85s both}
+ .fa-device,.fa-house{transition:width .25s ease,background .25s ease}
+ @keyframes fa-graphic-arrive{from{transform:translateY(12px);opacity:.7}to{transform:translateY(0);opacity:1}}
+}
