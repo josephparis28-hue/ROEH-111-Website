@@ -6,8 +6,8 @@ const fs = require('node:fs');
  const browser = await chromium.launch();
  const failures = [];
  try {
- for (const width of [390, 1440]) {
-  const context = await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+ for (const [width, reducedMotion] of [[320,'reduce'],[390,'reduce'],[768,'reduce'],[1440,'reduce'],[1440,'no-preference']]) {
+  const context = await browser.newContext({viewport:{width,height:900},reducedMotion});
   const redirects = {'faq.html':'pricing.html#common-questions','work.html':'digital.html#our-work'};
   for (const file of fs.readdirSync('.').filter(f=>f.endsWith('.html'))) {
    const page = await context.newPage();
@@ -54,7 +54,7 @@ const fs = require('node:fs');
     }
     assert.equal(errors.length,0,errors.join('; '));
     console.log(file,width,await page.evaluate(()=>Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)),'ms DOM ready');
-   } catch(e) { failures.push(file+' '+width+': '+e.message); } finally { await page.close(); }
+   } catch(e) { failures.push(file+' '+width+' '+reducedMotion+': '+e.message); } finally { await page.close(); }
   }
   await context.close();
  }
