@@ -41,7 +41,7 @@
 .world-solid{fill:#123d49;stroke:#e8d8b0}
 .world-object{filter:drop-shadow(0 4px 7px #061923)}
 .restore-explorer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:center;margin-block:2rem;padding:clamp(1rem,3vw,2rem);background:#061923;color:#f3f1eb;border:1px solid #c3a66e;border-radius:20px}
-.restore-explorer h3,.restore-explorer p{color:#f3f1eb}
+.restore-explorer h3,.restore-explorer p,.restore-explorer [data-area-description]{color:#f3f1eb;opacity:1}
 .restore-explorer svg{display:block;width:100%;height:auto}
 .restore-explorer-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
 .restore-explorer button{min-height:44px;border:1px solid #c3a66e;border-radius:8px;background:#123d49;color:#f3f1eb;padding:.65rem;font:inherit;cursor:pointer}
@@ -57,5 +57,5 @@
 
 @media(prefers-reduced-motion:no-preference){.world-arrived:is(.service-tile,.planning-panel){animation:world-chapter .65s var(--ui-easing) both}.world-arrived .world-object{animation:world-depth-arrive .9s ease-out both}@keyframes world-depth-arrive{from{transform:translateY(10px)}to{transform:translateY(0)}}}
 
-.world-foundation{filter:drop-shadow(0 5px 6px #061923)}.fa-demo-visual[data-concept]{display:block;height:auto;min-height:0;padding:0}.fa-demo-visual[data-concept]>.world-scene{width:100%;aspect-ratio:5/2}.fa-demo-controls button[aria-pressed=true]{background:#e8d8b0;color:#061923}.world-scene:not(.world-hero>.world-scene){border:1px solid #c3a66e}.world-solid{fill:revert-layer}
+.world-foundation{filter:drop-shadow(0 5px 6px #061923)}.fa-demo-visual[data-concept]{display:block;height:auto;min-height:0;padding:0}.fa-demo-visual[data-concept]>.world-scene{width:100%;aspect-ratio:5/2}.fa-demo-controls button[aria-pressed=true]{background:#e8d8b0;color:#061923}.world-scene:not(.world-hero>.world-scene){border:1px solid #c3a66e}.world-solid{fill:var(--world-material,#123d49)}
 @media(prefers-reduced-motion:no-preference){.world-arrived .world-foundation{animation:world-depth-arrive .65s ease-out both}}
