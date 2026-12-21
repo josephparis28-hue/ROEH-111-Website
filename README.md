@@ -74,7 +74,7 @@ Study notes and reading progress are stored locally in the visitor's browser. Re
 
 ## Testing and publishing
 
-GitHub Actions runs JavaScript syntax checks and automated Chromium checks at mobile and desktop widths, including accessibility scans and pricing calculator checks.
+GitHub Actions runs JavaScript syntax checks and automated Chromium checks at small-phone, mobile, tablet and desktop widths, with normal and reduced motion, including accessibility scans and pricing calculator checks.
 
 Before publishing:
 
