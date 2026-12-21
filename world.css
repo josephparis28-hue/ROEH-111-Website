@@ -28,3 +28,5 @@
 
 .world-related{display:grid;gap:.75rem;margin-block:1rem}.world-related select{width:100%;min-height:44px;padding:.65rem;background:#123d49;color:#f3f1eb;border:1px solid #c3a66e;border-radius:8px}.world-related-links{display:flex;flex-wrap:wrap;gap:.65rem}.world-related-links a{color:#f3f1eb;text-decoration:underline;padding:.5rem}.world-related :focus-visible{outline:3px solid #e8d3a2;outline-offset:3px}.world-object{filter:drop-shadow(0 0 5px #e8d3a255)}
 @media(prefers-reduced-motion:no-preference){@supports(view-transition-name:root){@view-transition{navigation:auto}}}
+
+.world-lesson-nav{padding:1rem;border:1px solid #c3a66e;border-radius:12px;margin-block:1rem;background:#f3f1eb;color:#123d49}.world-lesson-nav div{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}.world-lesson-nav a{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #527e85;border-radius:6px;color:#123d49;text-decoration:none}.world-lesson-nav a:hover,.world-lesson-nav a:focus-visible{background:#123d49;color:#fff}@media print{.world-lesson-nav{display:none}}
