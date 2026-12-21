@@ -6,7 +6,6 @@ const init=()=>{
  main.dataset.worldReady='true';
  const page=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
  const studies=['baptism','studies','tongues','renew','deliverance','dreams','healing','prosperity','faith','kingdom','authority','prophecy'];
- const titles=['Water Baptism','Receiving the Holy Spirit','Speaking in Tongues','Renewing the Mind','Deliverance','Dreams','Divine Healing','Biblical Prosperity','Living by Faith','The Kingdom of Heaven','Spiritual Authority','End-Time Prophecy'];
  const ns='http://www.w3.org/2000/svg';
  const make=(tag,attrs={},parent)=>{const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(parent)parent.append(e);return e;};
  let sceneCount=0;
@@ -69,14 +68,6 @@ const init=()=>{
  };
  const hero=main.querySelector('.stage,.subhero');
  if(hero){const graphic=scene(page==='index'?'digital':page);hero.append(graphic);hero.classList.add('world-hero');if(page==='index'&&'MutationObserver'in window)new MutationObserver(()=>{const kind=hero.dataset.scene;if(kind&&graphic.dataset.worldScene!==kind){const next=scene(kind);graphic.replaceChildren(...next.childNodes);graphic.dataset.worldScene=kind;}}).observe(hero,{attributes:true,attributeFilter:['data-scene']});}
- if(page==='life'){
- const directory=main.querySelector('#bible-studies');if(directory){const map=document.createElement('div');map.className='world-study-map';const visual=scene('baptism');map.append(visual);
- const panel=document.createElement('div');panel.className='world-related';
- const select=document.createElement('select');select.setAttribute('aria-label','Explore related Bible studies');
- titles.forEach((title,i)=>{const option=document.createElement('option');option.value=i;option.textContent=title;select.append(option);});
- const results=document.createElement('div');results.className='world-related-links';
- const update=()=>{const i=Number(select.value);const next=scene(studies[i]);visual.replaceChildren(...next.childNodes);visual.dataset.worldScene=studies[i];results.replaceChildren();Array.from({length:4},(_,offset)=>(i+offset)%studies.length).forEach(j=>{const a=document.createElement('a');a.href=studies[j]+'.html';a.textContent=titles[j];if(j===i){a.className='world-selected-study';a.setAttribute('aria-current','true');}results.append(a);});};
- select.addEventListener('change',update);panel.append(select,results);map.append(panel);directory.append(map);update();}}
  if(studies.includes(page)){
  const guide=main.querySelector('.guide');const lessons=guide?[...guide.querySelectorAll('article[id^="piece-"]')].filter(a=>a.querySelector('h2')):[];
  if(lessons.length){const nav=document.createElement('nav');nav.className='world-lesson-nav';nav.setAttribute('aria-label','Study lesson navigation');const title=document.createElement('strong');title.textContent='Journey Through the Word';const links=document.createElement('div');lessons.forEach((article,i)=>{const a=document.createElement('a');a.href='#'+article.id;a.textContent=String(i+1).padStart(2,'0');a.setAttribute('aria-label',article.querySelector('h2').textContent);links.append(a);});nav.append(title,links);guide.prepend(nav);}
