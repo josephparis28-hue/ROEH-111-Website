@@ -6,6 +6,7 @@
   const sections = Array.from(main.querySelectorAll(':scope > section.section'));
   sections.forEach(section => {
     if (section.querySelector('#far-above') || section.id === 'far-above') return;
+    section.classList.add('fa-chapter');
     const heading = section.querySelector('h2');
     if (heading) heading.classList.add('fa-section-title');
   });
@@ -39,5 +40,5 @@
       observer.unobserve(entry.target);
     });
   }, {threshold: 0.2});
-  main.querySelectorAll('.fa-section-title').forEach(heading => observer.observe(heading));
+  main.querySelectorAll('.fa-section-title, .fa-chapter').forEach(element => observer.observe(element));
 })();
