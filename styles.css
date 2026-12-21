@@ -189,7 +189,7 @@ p {
   display: flex;
   justify-content: space-between;
   gap: 3rem;
-  align-items: end;
+  align-items: start;
   margin-bottom: 2.4rem;
 }
 
@@ -2355,7 +2355,7 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
     animation: journey-enter 420ms var(--ui-easing) both;
   }
   @keyframes journey-enter {
-    from { opacity: .68; transform: translateY(10px); }
+    from { opacity: 1; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
   .nav-more[open] .nav-more-links { animation: journey-enter 180ms var(--ui-easing) both; }
