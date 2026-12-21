@@ -20,7 +20,7 @@
  .world-arrived:is(.resource-card,.journey-card){animation:world-chapter .6s var(--ui-easing) both}
 @keyframes world-draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
 @keyframes world-form{from{transform:scale(.8);opacity:.3}to{transform:scale(1);opacity:1}}
-@keyframes world-chapter{from{transform:translateY(8px);opacity:1}to{transform:translateY(0);opacity:1}}
+@keyframes world-chapter{from{transform:translateY(8px)}to{transform:translateY(0)}}
 }
 @media(max-width:600px){.world-hero>.world-scene{opacity:.3;mask-image:none}.world-study-map{padding:.65rem}}
 @media(prefers-reduced-motion:reduce){.world-scene *{animation:none!important;transform:none!important}}
@@ -54,3 +54,5 @@
 @media(prefers-reduced-motion:reduce){.restore-explorer [data-zone]{transition:none}}
 
 .resource-card>.world-scene,.service-tile>.world-scene{aspect-ratio: 16/7;margin-bottom:1rem;border-radius:10px}.resource-card>.world-scene svg,.service-tile>.world-scene svg{object-fit:contain}.service-tile:has(>.world-scene)>.service-symbol{display:none}
+
+@media(prefers-reduced-motion:no-preference){.world-arrived:is(.service-tile,.planning-panel){animation:world-chapter .65s var(--ui-easing) both}.world-arrived .world-object{animation:world-depth-arrive .9s ease-out both}@keyframes world-depth-arrive{from{transform:translateY(10px)}to{transform:translateY(0)}}}
