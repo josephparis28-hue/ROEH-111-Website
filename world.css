@@ -9,9 +9,9 @@
 .world-depth{transform-origin:50% 50%;transform:scale(calc(1 + var(--world-scroll,0)*.12))}
 .world-study-map{margin:1.5rem 0;border:1px solid #527e85;border-radius:16px;overflow:hidden;background:#071d2b;padding:1rem}
 .world-study-map .world-scene{border-radius:10px}
-.world-study-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem;margin-top:1rem}
-.world-study-links a{display:flex;align-items:center;min-height:44px;padding:.6rem .8rem;color:#f3f1eb;background:#123d49;border:1px solid #527e85;border-radius:8px;text-decoration:none}
-.world-study-links a:hover,.world-study-links a:focus-visible{border-color:#e8d3a2;color:#fff4c9}
+
+
+
 .study-foundation{border:1px solid #527e85;border-radius:16px;padding:clamp(1rem,3vw,2rem);margin-block:1.5rem;background:#f3f1eb;color:#071d2b}
 .study-foundation a{color:#164c52}
 @media(prefers-reduced-motion:no-preference){
