@@ -44,7 +44,7 @@ const init=()=>{
  };
  const hero=main.querySelector('.stage,.subhero');
  if(hero){const graphic=scene(page==='index'?'digital':page);hero.append(graphic);hero.classList.add('world-hero');if(page==='index'&&'MutationObserver'in window)new MutationObserver(()=>{const kind=hero.dataset.scene;if(kind&&graphic.dataset.worldScene!==kind){const next=scene(kind);graphic.replaceChildren(...next.childNodes);graphic.dataset.worldScene=kind;}}).observe(hero,{attributes:true,attributeFilter:['data-scene']});}
- if(page==='life'||page==='resources'){
+ if(page==='life'){
  const directory=main.querySelector('#bible-studies');if(directory){const map=document.createElement('div');map.className='world-study-map';const visual=scene('baptism');map.append(visual);const related=[[1,4,9],[0,2,3],[1,8,10],[4,8,1],[0,3,10],[3,1,11],[8,1,10],[8,9,3],[7,6,10],[0,7,10],[9,4,8],[9,10,5]];
  const panel=document.createElement('div');panel.className='world-related';
  const select=document.createElement('select');select.setAttribute('aria-label','Explore related Bible studies');
