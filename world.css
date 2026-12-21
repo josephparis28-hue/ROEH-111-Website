@@ -30,3 +30,5 @@
 @media(prefers-reduced-motion:no-preference){@supports(view-transition-name:root){@view-transition{navigation:auto}}}
 
 .world-lesson-nav{padding:1rem;border:1px solid #c3a66e;border-radius:12px;margin-block:1rem;background:#f3f1eb;color:#123d49}.world-lesson-nav div{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}.world-lesson-nav a{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #527e85;border-radius:6px;color:#123d49;text-decoration:none}.world-lesson-nav a:hover,.world-lesson-nav a:focus-visible{background:#123d49;color:#fff}@media print{.world-lesson-nav{display:none}}
+
+.world-related-links .world-selected-study{font-weight:700;color:#f8e6ad;text-decoration-thickness:2px;text-underline-offset:3px}
