@@ -23,7 +23,7 @@ Our Twelve Pillars of Purpose and Seven Standards of Excellence guide how we wor
 - Responsive navigation, interactive service showcases and section-based page journeys.
 - Service packages, pricing comparisons and planning calculators.
 - Division-specific inquiry forms connected to Formspree.
-- Searchable common questions and Scripture-centered resources.
+- Division-specific common questions and Scripture-centered resources.
 - Twelve introductory Scripture resources paired with twelve Bible studies, with 7-, 21- and 40-day reading plans, progress tracking, personal notes, reading-size controls and print support.
 - NKJV Scripture references linked to Blue Letter Bible.
 - Keyboard focus styles, skip links, reduced-motion support and responsive layouts.
@@ -37,9 +37,9 @@ Pricing is proposed for planning purposes. Final scope, costs and service availa
 | `index.html` | Homepage |
 | `digital.html`, `restore.html`, `life.html` | Division pages |
 | `pricing.html`, `contact.html` | Estimates and inquiries |
-| `about.html`, `work.html`, `faq.html` | Organization, work and common questions |
+| `about.html` | Organization and purpose |
 | `resources.html` | Life resource library |
-| `studies.html`, `baptism.html`, `tongues.html`, `renew.html`, `deliverance.html`, `dreams.html`, `healing.html` | Bible studies |
+| `studies.html`, `baptism.html`, `tongues.html`, `renew.html`, `deliverance.html`, `dreams.html`, `healing.html`, `prosperity.html`, `faith.html`, `kingdom.html`, `authority.html`, `prophecy.html` | Bible studies |
 | `privacy.html`, `404.html` | Privacy and missing-page information |
 | `styles.css`, `far-above.css`, `series.css` | Shared design, motion and study styles |
 | `script.js`, `far-above.js`, `study-guide.js` | Navigation, interaction and study functionality |
@@ -47,6 +47,8 @@ Pricing is proposed for planning purposes. Final scope, costs and service availa
 | `assets/` | Branding and visual assets |
 | `sitemap.xml`, `robots.txt` | Search engine discovery |
 | `tests/`, `.github/workflows/` | Automated release checks |
+
+Legacy `work.html` and `faq.html` URLs redirect to consolidated content.
 
 ## Local development
 
