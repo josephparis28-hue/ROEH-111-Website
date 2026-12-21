@@ -30,11 +30,13 @@ const fs = require('node:fs');
      await page.screenshot({path:'preview-screenshots/'+file.replace('.html','')+'-'+width+'.png',fullPage:true,animations:'disabled'});
     }
     if(file==='digital.html'){
+     assert.equal(await page.locator('.fa-demo').count(),0);
      await page.locator('#digital-planner input').first().check();
      assert.match(await page.locator('#digital-planner output').innerText(),/New website/);
      assert.match(await page.locator('#digital-planner a').getAttribute('href'),/estimate=/);
     }
     if(file==='restore.html'){
+     assert.equal(await page.locator('.fa-demo').count(),0);
      await page.locator('.restore-explorer button[data-area="2"]').click();
      assert.equal(await page.locator('[data-area-title]').innerText(),'Landscape');
      assert.equal(await page.locator('#restore-services .service-tile>.world-scene').count(),6);
