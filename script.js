@@ -352,7 +352,6 @@
     if (digitalTier) {
       const pkg = tierLabels[digitalTier.value] || 'Custom project';
       const { pages, copyPages, care, monthly, total } = digitalEstimate();
-      $$('[data-package]').forEach(button=>button.setAttribute('aria-pressed',String(Number(digitalTier.value)===rates[button.dataset.package])));
       breakdown('#digital-breakdown', [['Package',money(Number(digitalTier.value))],['Additional pages',money(pages*rates.extraPage)],['Copywriting',money(copyPages*rates.copyPage)],['Monthly care',money(monthly)+'/month']]);
       const totalOutput = $('#digital-total');
       if (totalOutput) totalOutput.textContent = money(total);
@@ -398,7 +397,6 @@
     $('#restore-total')
   );
   refreshEstimates();
-  $$('[data-package]').forEach(button=>button.addEventListener('click',()=>{if(digitalTier){digitalTier.value=String(rates[button.dataset.package]);refreshEstimates();}}));
   const estimateFields={digital:['digital-tier','extra-pages','copy-pages','care-add','digital-care-plan'],restore:['restore-hours','restore-material','restore-care-plan']};
   ['digital','restore'].forEach(kind=>{
     const fields=estimateFields[kind].map(id=>document.getElementById(id)).filter(Boolean);
