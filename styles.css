@@ -2630,4 +2630,3 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
 .guide textarea{max-width:100%;width:100%}
 }
 
-.package-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-bottom:1rem}.package-picker button{display:grid;gap:.3rem;text-align:left;padding:.8rem;background:#fff;color:#123d49;border:1px solid #527e85;border-radius:10px;min-width:0}.package-picker button[aria-pressed=true]{border:2px solid #17645b;background:#f3f1eb}.package-device{display:block;width:75%;aspect-ratio:2/1;border:3px solid #123d49;border-radius:5px;background:linear-gradient(135deg,#123d49,#527e85);box-shadow:3px 4px 0 #c3a66e}.package-picker button:nth-child(2) .package-device{width:55%}.package-picker button:nth-child(3) .package-device{width:85%}.package-picker button:nth-child(4) .package-device{width:95%}@media(max-width:360px){.package-picker{grid-template-columns:1fr}}@media print{.package-picker{display:none}}
