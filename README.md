@@ -20,7 +20,7 @@ Our Twelve Pillars of Purpose and Seven Standards of Excellence guide how we wor
 
 ## Website features
 
-- Responsive navigation, interactive service showcases and section-based page journeys.
+- Responsive navigation, interactive project planners and property exploration and section-based page journeys.
 - Service packages, pricing comparisons, itemized planning calculators and locally saved estimates. One-time project costs are separated from optional monthly care.
 - Division-specific inquiry forms connected to Formspree.
 - Division-specific common questions and Scripture-centered resources.
