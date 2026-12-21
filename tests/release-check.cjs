@@ -5,8 +5,9 @@ const fs = require('node:fs');
 (async () => {
  const browser = await chromium.launch();
  const failures = [];
+ fs.mkdirSync('preview-screenshots',{recursive:true});
  try {
- for (const [width, reducedMotion] of [[320,'reduce'],[390,'reduce'],[768,'reduce'],[1440,'reduce'],[1440,'no-preference']]) {
+ for (const [width, reducedMotion] of [[320,'reduce'],[390,'reduce'],[768,'reduce'],[390,'no-preference'],[1440,'reduce'],[1440,'no-preference']]) {
   const context = await browser.newContext({viewport:{width,height:900},reducedMotion});
   const redirects = {'resources.html':'life.html#life-reflection','faq.html':'pricing.html#common-questions','work.html':'digital.html#our-work'};
   for (const file of fs.readdirSync('.').filter(f=>f.endsWith('.html'))) {
@@ -25,7 +26,27 @@ const fs = require('node:fs');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2), 'Horizontal overflow');
     const a11y = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     assert.equal(a11y.violations.length,0,a11y.violations.map(v=>v.id+': '+v.nodes.map(n=>n.target.join(' ')).join(', ')).join('; '));
+    if(!redirects[file] && reducedMotion==='reduce'){
+     await page.screenshot({path:'preview-screenshots/'+file.replace('.html','')+'-'+width+'.png',fullPage:true,animations:'disabled'});
+    }
+    if(file==='digital.html'){
+     await page.locator('#digital-planner input').first().check();
+     assert.match(await page.locator('#digital-planner output').innerText(),/New website/);
+     assert.match(await page.locator('#digital-planner a').getAttribute('href'),/estimate=/);
+    }
+    if(file==='restore.html'){
+     await page.locator('.restore-explorer button[data-area="2"]').click();
+     assert.equal(await page.locator('[data-area-title]').innerText(),'Landscape');
+     assert.equal(await page.locator('#restore-services .service-tile>.world-scene').count(),6);
+     await page.locator('#lawn-season').selectOption('winter');
+     assert.match(await page.locator('#lawn-planner output').innerText(),/drainage/);
+     await page.locator('#property-checklist input').first().check();
+     await page.reload();
+     assert(await page.locator('#property-checklist input').first().isChecked());
+    }
     if(file==='life.html'){
+     assert.equal(await page.locator('#study-dashboard progress').count(),12);
+     assert.equal(await page.locator('.resource-card>.world-scene').count(),12);
      const names=['baptism','studies','tongues','renew','deliverance','dreams','healing','prosperity','faith','kingdom','authority','prophecy'];
      for(let i=0;i<names.length;i++){
       await page.locator('.world-related select').selectOption(String(i));
