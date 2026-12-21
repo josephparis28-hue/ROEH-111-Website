@@ -8,14 +8,19 @@ const fs = require('node:fs');
  try {
  for (const width of [390, 1440]) {
   const context = await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
-  const page = await context.newPage();
-  let errors = [];
-  page.on('pageerror', e => errors.push(e.message));
+  const redirects = {'faq.html':'pricing.html#common-questions','work.html':'digital.html#our-work'};
   for (const file of fs.readdirSync('.').filter(f=>f.endsWith('.html'))) {
-   errors = [];
+   const page = await context.newPage();
+   const errors = [];
+   page.on('pageerror', e => errors.push(e.message));
    try {
     const response = await page.goto('http://127.0.0.1:8080/'+file);
     assert(response.ok(), 'HTTP error');
+    if (redirects[file]) {
+     await page.waitForURL('http://127.0.0.1:8080/'+redirects[file], {waitUntil:'load'});
+     assert.equal(await page.locator('#'+redirects[file].split('#')[1]).count(),1,'Missing redirect destination');
+    }
+    await page.locator('main').waitFor({state:'attached'});
     assert(await page.locator('main').count(), 'Missing main');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2), 'Horizontal overflow');
     const a11y = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
@@ -26,7 +31,7 @@ const fs = require('node:fs');
     }
     assert.equal(errors.length,0,errors.join('; '));
     console.log(file,width,await page.evaluate(()=>Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)),'ms DOM ready');
-   } catch(e) { failures.push(file+' '+width+': '+e.message); }
+   } catch(e) { failures.push(file+' '+width+': '+e.message); } finally { await page.close(); }
   }
   await context.close();
  }
