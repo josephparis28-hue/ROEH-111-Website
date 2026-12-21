@@ -1,5 +1,5 @@
-/* Far Above 5 — shared visual rhythm and progressive motion */
-:root{--fa-ink:#071d2b;--fa-gold:#c3a66e;--fa-teal:#123d49;--fa-ivory:#f3f1eb;--fa-space:clamp(3rem,7vw,7rem)}
+/* Far Above — shared visual rhythm and progressive motion */
+:root{--fa-ink:#071d2b;--fa-gold:#c3a66e;--fa-teal:#123d49;--fa-ivory:#f3f1eb;--fa-space:var(--section-space)}
 main .section:not([aria-labelledby="far-above"]){padding-block:var(--fa-space)}
 main .section:not([aria-labelledby="far-above"]) h2,main .subhero h1{letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
 main .subhero{position:relative;isolation:isolate}
@@ -8,7 +8,7 @@ main .section:not([aria-labelledby="far-above"]) p{max-inline-size:75ch}
 main .cta-band{padding-block:clamp(2.5rem,5vw,5rem)}
 main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid currentColor;outline-offset:4px}
 @media(prefers-reduced-motion:no-preference){.fa-section-title.fa-arrived{animation:fa-arrive .65s cubic-bezier(.2,.75,.25,1) both}@keyframes fa-arrive{from{transform:translateY(9px)}to{transform:translateY(0)}}}
-@media(max-width:600px){:root{--fa-space:3rem}main .section:not([aria-labelledby="far-above"]) h2{letter-spacing:-.02em}}
+@media(max-width:600px){main .section:not([aria-labelledby="far-above"]) h2{letter-spacing:-.02em}}
 @media print{main .section:not([aria-labelledby="far-above"]){padding-block:1rem}}
 
 .fa-demo{max-width:68rem;margin:2rem auto;padding:clamp(1rem,4vw,3rem);background:var(--fa-ink);color:var(--fa-ivory);border-radius:1rem}
@@ -24,7 +24,7 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 .fa-kingdom{padding:var(--fa-space) 0;background:#071d2b;color:#f3f1eb;text-align:center}.fa-kingdom a{color:#e8d3a2;text-decoration:underline}.fa-kingdom p{max-width:65ch;margin:1rem auto}.fa-kingdom-art{height:clamp(9rem,25vw,18rem);position:relative;overflow:hidden;border-radius:1rem;background:linear-gradient(105deg,#07131e 10%,#123d49 48%,#c3a66e 100%);margin:2rem 0}.fa-kingdom-art span{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,#fff4c9 0%,transparent 45%)}
 @media(prefers-reduced-motion:no-preference){.fa-kingdom-art span{animation:fa-light 1.8s ease-out both}@keyframes fa-light{from{opacity:.55}to{opacity:1}}}
 
-.fa-chapter{position:relative}.fa-chapter::after{content:"";display:block;width:min(80%,65rem);height:1px;margin:2rem auto 0;background:linear-gradient(90deg,transparent,var(--fa-gold),transparent);pointer-events:none}
+.fa-chapter{position:relative}.fa-chapter::after{content:"";display:block;width:min(80%,65rem);height:1px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--fa-gold),transparent);pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.fa-chapter.fa-arrived::after{animation:fa-line .9s ease-out both}@keyframes fa-line{from{transform:scaleX(.15);opacity:.25}to{transform:scaleX(1);opacity:1}}}
 @media print{.fa-chapter::after{display:none}}
 
