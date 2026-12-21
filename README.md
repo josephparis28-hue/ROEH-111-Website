@@ -21,7 +21,7 @@ Our Twelve Pillars of Purpose and Seven Standards of Excellence guide how we wor
 ## Website features
 
 - Responsive navigation, interactive service showcases and section-based page journeys.
-- Service packages, pricing comparisons and planning calculators.
+- Service packages, pricing comparisons, itemized planning calculators and locally saved estimates. One-time project costs are separated from optional monthly care.
 - Division-specific inquiry forms connected to Formspree.
 - Division-specific common questions and Scripture-centered resources.
 - Twelve introductory Scripture resources paired with twelve Bible studies, with 7-, 21- and 40-day reading plans, progress tracking, personal notes, reading-size controls and print support.
@@ -41,8 +41,8 @@ Pricing is proposed for planning purposes. Final scope, costs and service availa
 | `resources.html` | Life resource library |
 | `studies.html`, `baptism.html`, `tongues.html`, `renew.html`, `deliverance.html`, `dreams.html`, `healing.html`, `prosperity.html`, `faith.html`, `kingdom.html`, `authority.html`, `prophecy.html` | Bible studies |
 | `privacy.html`, `404.html` | Privacy and missing-page information |
-| `styles.css`, `far-above.css`, `series.css` | Shared design, motion and study styles |
-| `script.js`, `far-above.js`, `study-guide.js` | Navigation, interaction and study functionality |
+| `styles.css`, `far-above.css`, `world.css`, `series.css`, `life-verses.css` | Shared design, motion and study styles |
+| `script.js`, `far-above.js`, `world.js`, `study-guide.js` | Navigation, interaction and study functionality |
 | `config.js` | Public pricing and inquiry configuration |
 | `assets/` | Branding and visual assets |
 | `sitemap.xml`, `robots.txt` | Search engine discovery |
@@ -68,7 +68,7 @@ Open `http://localhost:8000` in a browser. VS Code Live Server is also suitable.
 
 Keep pricing and public inquiry settings in `config.js`. When changing prices, update the corresponding static HTML fallback values and service terms. Never store private credentials or account tokens in client-side code.
 
-Maintain consistent navigation, typography, Ocean Depth colors, spacing and accessible interactions across all pages. Preserve Scripture references, study content and the Twelve Pillars when making presentation changes.
+Maintain consistent navigation, typography, Ocean Depth colors, spacing and accessible interactions across all pages. Preserve Scripture references, study content, the Twelve Pillars and Seven Standards when making presentation changes.
 
 Study notes and reading progress are stored locally in the visitor's browser. Review the privacy page and verify inquiry delivery before accepting customer information.
 

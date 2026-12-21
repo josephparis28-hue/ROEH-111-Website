@@ -25,17 +25,11 @@
       detail.addEventListener('focusout', () => requestAnimationFrame(sync));
     });
     sync();
-    const descriptions = ['Operate with truth.','Apply understanding.','Pursue excellence.','Honor commitments.','Care for what is entrusted.','Continually develop.','Serve with purpose.'];
-    const standards = [...architecture.querySelectorAll('.purpose-standards li')];
-    standards.forEach((item, i) => {
-      const detail = document.createElement('details');
-      const summary = document.createElement('summary');
-      while (item.firstChild) summary.append(item.firstChild);
-      const description = document.createElement('p');
-      description.textContent = descriptions[i];
-      detail.append(summary, description);
-      item.append(detail);
-    });
+    const standards = [...architecture.querySelectorAll('.purpose-standards details')];
+    const arms = [...architecture.querySelectorAll('.standard-arm')];
+    const syncStandards = () => standards.forEach((detail,i)=>arms[i]?.classList.toggle('is-lit',detail.open || detail.matches(':focus-within')));
+    standards.forEach(detail=>{detail.addEventListener('toggle',syncStandards);detail.addEventListener('focusin',syncStandards);detail.addEventListener('focusout',()=>requestAnimationFrame(syncStandards));});
+    syncStandards();
   }
   const branch = document.body.dataset.branch;
   if (branch === 'digital' || branch === 'restore') {
@@ -54,9 +48,14 @@
       visual.innerHTML = branch === 'digital' ? '<div class="fa-device"><i></i><b></b><span></span><span></span></div>' : '<div class="fa-house"><i></i><b></b></div>';
       const caption = document.createElement('figcaption');
       caption.textContent = 'Illustrative concept, not a completed client project.';
-      const update = () => visual.style.setProperty('--demo', range.value + '%');
+      const stages=branch==='digital'?['Mobile layout','Tablet layout','Desktop layout']:['Assessment','Preparation','Finished concept'];
+      const status=document.createElement('output');status.className='fa-demo-status';status.setAttribute('aria-live','polite');
+      const update = () => {visual.style.setProperty('--demo', range.value + '%');const step=Math.min(2,Math.floor(Number(range.value)/34));status.textContent=stages[step];range.setAttribute('aria-valuetext',stages[step]);};
+      const controls=document.createElement('div');controls.className='fa-demo-controls';
+      stages.forEach((stage,i)=>{const button=document.createElement('button');button.type='button';button.textContent=stage;button.addEventListener('click',()=>{range.value=String(i*50);update();});controls.append(button);});
+      label.after(status);
       range.addEventListener('input', update); update();
-      figure.append(visual,label,caption); hero.after(figure);
+      figure.append(visual,label,controls,status,caption); hero.after(figure);
     }
   }
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

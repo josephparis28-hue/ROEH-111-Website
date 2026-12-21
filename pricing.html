@@ -178,7 +178,7 @@
               <p>Estimate your project. Final pricing depends on scope.</p>
             </div>
             <div class="calc-fields">
-              <label for="digital-tier">Project package</label>
+              <div class="package-picker" role="group" aria-label="Compare website packages"><button type="button" data-package="launch" aria-pressed="false"><span class="package-device" aria-hidden="true"></span><strong>Launch</strong><span data-rate="launch"></span><small>One-page presence</small></button><button type="button" data-package="personal" aria-pressed="false"><span class="package-device" aria-hidden="true"></span><strong>Personal</strong><span data-rate="personal"></span><small>Personal website</small></button><button type="button" data-package="establish" aria-pressed="false"><span class="package-device" aria-hidden="true"></span><strong>Establish</strong><span data-rate="establish"></span><small>Up to five standard pages</small></button><button type="button" data-package="elevate" aria-pressed="false"><span class="package-device" aria-hidden="true"></span><strong>Elevate</strong><span data-rate="elevate"></span><small>Up to ten standard pages</small></button></div><label for="digital-tier">Project package</label>
               <select id="digital-tier">
                 <option value="350" data-rate="launch" data-prefix="Launch — ">Launch &mdash; $350</option>
                 <option value="500" data-rate="personal" data-prefix="Personal — ">Personal &mdash; $500</option>
@@ -191,8 +191,8 @@
               <input id="copy-pages" max="20" min="0" step="1" type="number" value="0"/>
               <label class="check-option">
                 <input id="care-add" type="checkbox"/>
-                Add optional Essential care ($49/month)
-              </label>
+                Add optional monthly website care
+              </label><label for="digital-care-plan">Website care plan</label><select id="digital-care-plan"><option value="essential" data-rate="essential" data-prefix="Essential — " data-suffix="/month">$49/month</option><option value="advanced" data-rate="advanced" data-prefix="Advanced — " data-suffix="/month">$99/month</option><option value="complete" data-rate="complete" data-prefix="Complete — " data-suffix="/month">$199/month</option></select>
               <dl class="estimate-breakdown" id="digital-breakdown"></dl>
               <div aria-live="polite" class="calculator-result" role="status">
                 <span>One-time project estimate (before applicable taxes or third-party fees)</span>
@@ -253,7 +253,7 @@
               <input id="restore-hours" max="100" min="0.5" step="0.5" type="number" value="3"/>
               <label for="restore-material">Sourced materials at supplier cost ($)</label>
               <input id="restore-material" max="100000" min="0" step="25" type="number" value="175"/>
-              <dl class="estimate-breakdown" id="restore-breakdown"></dl>
+              <label for="restore-care-plan">Optional monthly Restore care</label><select id="restore-care-plan"><option value="none">None</option><option value="restoreEssential">Essential — $39/month</option><option value="restorePreventive">Preventive — $79/month</option><option value="restoreComplete">Complete — $149/month</option></select><dl class="estimate-breakdown" id="restore-breakdown"></dl>
               <div aria-live="polite" class="calculator-result" role="status">
                 <span>Illustrative job estimate</span>
                 <output id="restore-total">$351</output>

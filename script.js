@@ -250,7 +250,7 @@
   document.querySelectorAll('[data-rate]').forEach(el => {
     const value = rates[el.dataset.rate];
     if (typeof value !== 'number') return;
-    if (el.tagName === 'OPTION') el.value = String(value);
+    if (el.tagName === 'OPTION' && el.parentElement.id === 'digital-tier') el.value = String(value);
     el.textContent = (el.dataset.prefix || '') + money(value) + (el.dataset.suffix || '');
   });
 
@@ -259,16 +259,17 @@
     const pages = Math.max(0, Math.min(20, Number($('#extra-pages')?.value) || 0));
     const copyPages = Math.max(0, Math.min(20, Number($('#copy-pages')?.value) || 0));
     const care = Boolean($('#care-add')?.checked);
+    const monthly = care ? rates[$('#digital-care-plan')?.value || 'essential'] : 0;
     const total = (Number(digitalTier?.value) || 0) +
       pages * rates.extraPage + copyPages * rates.copyPage;
-    return { pages, copyPages, care, total };
+    return { pages, copyPages, care, monthly, total };
   };
 
   const restoreEstimate = () => {
     const hours = Math.max(0, Math.min(100, Number($('#restore-hours')?.value) || 0));
     const supplierCost = Math.max(0, Math.min(100000, Number($('#restore-material')?.value) || 0));
     const total = Math.max(rates.restoreMinimum, rates.restoreHourly * hours) + supplierCost * rates.materialMultiplier;
-    return { hours, supplierCost, total };
+    return { hours, supplierCost, total, monthly:rates[$('#restore-care-plan')?.value] || 0 };
   };
 
   // ---------------------------------------------------------------------------
@@ -350,29 +351,30 @@
   const refreshEstimates = () => {
     if (digitalTier) {
       const pkg = tierLabels[digitalTier.value] || 'Custom project';
-      const { pages, copyPages, care, total } = digitalEstimate();
-      breakdown('#digital-breakdown', [['Package',money(Number(digitalTier.value))],['Additional pages',money(pages*rates.extraPage)],['Copywriting',money(copyPages*rates.copyPage)],['Monthly care',money(care?rates.essential:0)+'/month']]);
+      const { pages, copyPages, care, monthly, total } = digitalEstimate();
+      $$('[data-package]').forEach(button=>button.setAttribute('aria-pressed',String(Number(digitalTier.value)===rates[button.dataset.package])));
+      breakdown('#digital-breakdown', [['Package',money(Number(digitalTier.value))],['Additional pages',money(pages*rates.extraPage)],['Copywriting',money(copyPages*rates.copyPage)],['Monthly care',money(monthly)+'/month']]);
       const totalOutput = $('#digital-total');
       if (totalOutput) totalOutput.textContent = money(total);
 
       if (digitalEstimateLink) {
         const notes = `${pkg} starting package; ${pages} extra standard pages; ` +
-          `${copyPages} optional copywriting pages; optional monthly Essential Care: ` +
-          `${care ? money(rates.essential)+'/month' : 'no'}; one-time illustrative total ${money(total)} before taxes and third-party fees.`;
+          `${copyPages} optional copywriting pages; optional monthly website care: ` +
+          `${care ? money(monthly)+'/month' : 'no'}; one-time illustrative total ${money(total)} before taxes and third-party fees.`;
         digitalEstimateLink.href = estimateHref('Digital', notes, pkg);
       }
     }
 
     if ($('#restore-hours')) {
-      const { hours, supplierCost, total } = restoreEstimate();
-      breakdown('#restore-breakdown',[['Labor',money(Math.max(rates.restoreMinimum,hours*rates.restoreHourly))],['Materials including handling',money(supplierCost*rates.materialMultiplier)]]);
+      const { hours, supplierCost, total, monthly } = restoreEstimate();
+      breakdown('#restore-breakdown',[['Labor',money(Math.max(rates.restoreMinimum,hours*rates.restoreHourly))],['Materials including handling',money(supplierCost*rates.materialMultiplier)],['Monthly care',money(monthly)+'/month']]);
       const totalOutput = $('#restore-total');
       if (totalOutput) totalOutput.textContent = money(total);
 
       if (restoreEstimateLink) {
         const notes = `${hours} estimated labor hours at ${money(rates.restoreHourly)}/hr with ${money(rates.restoreMinimum)} minimum; ` +
           `${money(supplierCost)} supplier material cost plus 15%; ` +
-          `illustrative job estimate ${money(total)} before tax and approved extras.`;
+          `illustrative job estimate ${money(total)} before tax and approved extras; optional monthly care ${money(monthly)}.`;
         restoreEstimateLink.href = estimateHref('Restore', notes);
       }
     }
@@ -388,15 +390,16 @@
   };
 
   watchCalculator(
-    [digitalTier, $('#extra-pages'), $('#copy-pages'), $('#care-add')],
+    [digitalTier, $('#extra-pages'), $('#copy-pages'), $('#care-add'), $('#digital-care-plan')],
     $('#digital-total')
   );
   watchCalculator(
-    [$('#restore-hours'), $('#restore-material')],
+    [$('#restore-hours'), $('#restore-material'), $('#restore-care-plan')],
     $('#restore-total')
   );
   refreshEstimates();
-  const estimateFields={digital:['digital-tier','extra-pages','copy-pages','care-add'],restore:['restore-hours','restore-material']};
+  $$('[data-package]').forEach(button=>button.addEventListener('click',()=>{if(digitalTier){digitalTier.value=String(rates[button.dataset.package]);refreshEstimates();}}));
+  const estimateFields={digital:['digital-tier','extra-pages','copy-pages','care-add','digital-care-plan'],restore:['restore-hours','restore-material','restore-care-plan']};
   ['digital','restore'].forEach(kind=>{
     const fields=estimateFields[kind].map(id=>document.getElementById(id)).filter(Boolean);
     const status=document.getElementById(kind+'-estimate-status');
