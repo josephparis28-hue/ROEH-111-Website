@@ -5,7 +5,7 @@
   if (!main) return;
   const sections = Array.from(main.querySelectorAll(':scope > section.section'));
   sections.forEach(section => {
-    if (section.querySelector('#far-above') || section.id === 'far-above') return;
+    if (section.querySelector('#far-above') || section.id === 'far-above' || section.getAttribute('aria-labelledby') === 'far-above') return;
     section.classList.add('fa-chapter');
     const heading = section.querySelector('h2');
     if (heading) heading.classList.add('fa-section-title');
@@ -53,7 +53,6 @@
       const update = () => {visual.style.setProperty('--demo', range.value + '%');const step=Math.min(2,Math.floor(Number(range.value)/34));status.textContent=stages[step];range.setAttribute('aria-valuetext',stages[step]);};
       const controls=document.createElement('div');controls.className='fa-demo-controls';
       stages.forEach((stage,i)=>{const button=document.createElement('button');button.type='button';button.textContent=stage;button.addEventListener('click',()=>{range.value=String(i*50);update();});controls.append(button);});
-      label.after(status);
       range.addEventListener('input', update); update();
       figure.append(visual,label,controls,status,caption); hero.after(figure);
     }
