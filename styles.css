@@ -2632,3 +2632,31 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
   .journey-visual::after { display:none; }
   .stage-actions .button { transition:none; transform:none; }
 }
+
+/* Shared page rhythm: one visual journey across service and supporting pages. */
+@media screen {
+  main > .section:not([aria-labelledby="far-above"]) { padding-block:clamp(2.75rem,6vw,6rem); }
+  main > .section:not([aria-labelledby="far-above"]) .section-heading { gap:clamp(1rem,3vw,3rem); margin-bottom:clamp(1.5rem,3vw,3rem); }
+  main > .section:not([aria-labelledby="far-above"]) .section-heading h2 { text-wrap:balance; line-height:1.15; }
+  main > .section:not([aria-labelledby="far-above"]) .section-heading p { max-width:52ch; }
+  main > .section + .section:not([aria-labelledby="far-above"]) { border-top:1px solid #d3dfe7; }
+  main > .section:not([aria-labelledby="far-above"]) .fine-print { max-width:76ch; line-height:1.65; }
+  .journey-card.division-card { border:1px solid #d3dfe7; border-radius:16px; padding:0; overflow:hidden; }
+  .journey-card .journey-content { padding:clamp(1.25rem,3vw,2.5rem); align-self:center; }
+  .journey-stops { gap:clamp(1rem,3vw,2rem); }
+  .journey-card .journey-visual { min-height:clamp(180px,22vw,300px); }
+  .page-chapters .chapter-inner { gap:.35rem; }
+  .cta-band .cta-grid { gap:clamp(1rem,4vw,3rem); }
+  .cta-band h2 { text-wrap:balance; }
+  .pricing-table-wrap:focus-visible { outline:3px solid var(--teal-dark); outline-offset:3px; }
+  @media(max-width:640px) {
+    .stage-inner { min-height: min(90svh,760px); }
+    .journey-card .journey-visual { min-height:180px; }
+    .chapter-inner { gap:.25rem; }
+    .page-chapters a { min-height:44px; }
+  }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .journey-card .journey-visual { transition:background-position .7s ease; }
+  .journey-card:hover .journey-visual { background-position:65% center; }
+}
