@@ -29,7 +29,7 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 @media print{.fa-chapter::after{display:none}}
 
 /* Chapter composition: readable introductions and consistent responsive spacing. */
-.fa-chapter .section-heading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;gap:clamp(1rem,4vw,4rem);margin-block-end:clamp(1.5rem,4vw,3.5rem)}
+.fa-chapter .section-heading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:clamp(1rem,4vw,4rem);margin-block-end:clamp(1.5rem,4vw,3.5rem)}
 .fa-chapter .section-heading > *{min-width:0;margin-block:0}
 .fa-chapter .section-heading p{max-inline-size:52ch}
 .fa-demo{width:calc(100% - 2rem);box-sizing:border-box}
@@ -44,7 +44,7 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
  .fa-kingdom{background:#071d2b;color:#f3f1eb}
  .fa-kingdom .eyebrow{color:#e8d3a2}
  .fa-kingdom #kingdom-journey,.fa-kingdom p{color:#f3f1eb}
- .fa-chapter .section-heading{align-items:center}
+ .fa-chapter .section-heading{align-items:start}
 }
 @media(max-width:760px){.fa-chapter .section-heading{align-items:start}}
 
