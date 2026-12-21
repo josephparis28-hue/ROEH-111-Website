@@ -25,6 +25,15 @@ const fs = require('node:fs');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2), 'Horizontal overflow');
     const a11y = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     assert.equal(a11y.violations.length,0,a11y.violations.map(v=>v.id+': '+v.nodes.map(n=>n.target.join(' ')).join(', ')).join('; '));
+    if(file==='life.html'){
+     const names=['baptism','studies','tongues','renew','deliverance','dreams','healing','prosperity','faith','kingdom','authority','prophecy'];
+     for(let i=0;i<names.length;i++){
+      await page.locator('.world-related select').selectOption(String(i));
+      const links=await page.locator('.world-related-links a').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
+      assert.deepEqual(links,Array.from({length:4},(_,j)=>names[(i+j)%12]+'.html'));
+      assert.equal(await page.locator('.world-related-links a[aria-current="true"]').count(),1);
+     }
+    }
     if(file==='index.html'){
      assert.equal(await page.locator('.purpose-pillars details').count(),12);
      assert.equal(await page.locator('.purpose-standards details').count(),7);
