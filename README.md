@@ -89,3 +89,7 @@ Automated checks supplement manual testing; they do not establish full accessibi
 ---
 
 **ROEH 111 — Practical. Dependable. Professional.**
+
+### Visual experience
+
+`world.js` and `world.css` provide shared procedural SVG scenes, scroll-responsive architectural layers and study pathways. The artwork is symbolic, not verified imagery of Heaven. Content remains available without JavaScript; reduced-motion preferences disable decorative motion. Keep new scenes lightweight and test contrast, navigation and responsive layouts before publishing.
