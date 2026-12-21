@@ -11,15 +11,6 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 @media(max-width:600px){main .section:not([aria-labelledby="far-above"]) h2{letter-spacing:-.02em}}
 @media print{main .section:not([aria-labelledby="far-above"]){padding-block:1rem}}
 
-.fa-demo{max-width:68rem;margin:2rem auto;padding:clamp(1rem,4vw,3rem);background:var(--fa-ink);color:var(--fa-ivory);border-radius:1rem}
-.fa-demo label{display:grid;gap:.75rem;margin-block:1rem}.fa-demo input{width:100%;accent-color:var(--fa-gold)}
-.fa-demo figcaption{font-size:.875rem}.fa-demo-visual{min-height:14rem;display:grid;place-items:center;background:radial-gradient(ellipse,var(--fa-teal),transparent 75%);overflow:hidden}
-.fa-device{width:clamp(8rem,var(--demo),90%);min-height:12rem;border:2px solid var(--fa-gold);border-radius:1rem;padding:1rem;display:grid;gap:.6rem;background:#123d49}
-.fa-device i,.fa-device b,.fa-device span{display:block;background:#c3a66e;border-radius:.25rem;min-height:1rem}.fa-device b{min-height:3rem;background:#478487}.fa-device span{opacity:.5}
-.fa-house{width:min(80%,20rem);height:10rem;position:relative;margin-top:3rem;background:linear-gradient(90deg,#eee6d9 var(--demo),#123d49 var(--demo));border:2px solid #c3a66e}
-.fa-house:before{content:"";position:absolute;left:0;right:0;bottom:100%;height:4rem;background:#c3a66e;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.fa-house i,.fa-house b{position:absolute;bottom:0;background:#478487;border:2px solid #c3a66e}.fa-house i{width:22%;height:65%;left:39%}.fa-house b{width:22%;height:35%;left:8%;bottom:35%}
-@media print{.fa-demo{display:none}}
 
 .fa-kingdom{padding:var(--fa-space) 0;background:#071d2b;color:#f3f1eb;text-align:center}.fa-kingdom a{color:#e8d3a2;text-decoration:underline}.fa-kingdom p{max-width:65ch;margin:1rem auto}.fa-kingdom-art{height:clamp(9rem,25vw,18rem);position:relative;overflow:hidden;border-radius:1rem;background:linear-gradient(105deg,#07131e 10%,#123d49 48%,#c3a66e 100%);margin:2rem 0}.fa-kingdom-art span{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,#fff4c9 0%,transparent 45%)}
 @media(prefers-reduced-motion:no-preference){.fa-kingdom-art span{animation:fa-light 1.8s ease-out both}@keyframes fa-light{from{opacity:.55}to{opacity:1}}}
@@ -32,7 +23,6 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 .fa-chapter .section-heading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:clamp(1rem,4vw,4rem);margin-block-end:clamp(1.5rem,4vw,3.5rem)}
 .fa-chapter .section-heading > *{min-width:0;margin-block:0}
 .fa-chapter .section-heading p{max-inline-size:52ch}
-.fa-demo{width:calc(100% - 2rem);box-sizing:border-box}
 @media(max-width:760px){.fa-chapter .section-heading{grid-template-columns:1fr;align-items:start}}
 @media(prefers-reduced-motion:no-preference){.fa-intro.fa-arrived>p{animation:fa-intro-arrive .8s cubic-bezier(.2,.75,.25,1) both}@keyframes fa-intro-arrive{from{transform:translateY(12px)}to{transform:translateY(0)}}}
 
@@ -40,7 +30,6 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 /* Connect the hero, chapters and closing action without replacing hero artwork. */
 @media screen {
  .fa-chapter::after{margin:clamp(1rem,3vw,2rem) auto 0}
- .fa-demo{margin-block:clamp(1.5rem,4vw,3rem);width:min(68rem,calc(100% - 2rem))}
  .fa-kingdom{background:#071d2b;color:#f3f1eb}
  .fa-kingdom .eyebrow{color:#e8d3a2}
  .fa-kingdom #kingdom-journey,.fa-kingdom p{color:#f3f1eb}
@@ -92,8 +81,7 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
  .purpose-columns span{animation:none;transition:background .3s,box-shadow .3s}
  .purpose-temple.fa-arrived .purpose-columns span{animation:purpose-rise .8s both;animation-delay:calc(var(--pillar-order)*55ms)}
  .purpose-standards.fa-arrived li{animation:fa-graphic-arrive .65s both;animation-delay:calc(var(--standard-order)*65ms)}
- .fa-demo.fa-arrived .fa-demo-visual,.fa-kingdom-art.fa-arrived{animation:fa-graphic-arrive .85s both}
- .fa-device,.fa-house{transition:width .25s ease,background .25s ease}
+ .fa-kingdom-art.fa-arrived{animation:fa-graphic-arrive .85s both}
  @keyframes fa-graphic-arrive{from{transform:translateY(12px);opacity:.7}to{transform:translateY(0);opacity:1}}
 }
 
@@ -107,7 +95,6 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 @media(prefers-reduced-motion:no-preference){.standard-arm{transition:opacity .35s,filter .35s}.purpose-standards.fa-arrived .purpose-core{animation:fa-graphic-arrive .85s both}}
 @media(max-width:700px){.purpose-core{max-width:240px}}
 
-.fa-demo-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem}.fa-demo-controls button{padding:.6rem 1rem;min-height:44px;border:1px solid #c3a66e;border-radius:8px;background:#123d49;color:#fff}.fa-demo-status{display:block;text-align:center;font-weight:700;color:inherit}
 
 /* Dimensional architectural materials */
 .purpose-columns span{background:linear-gradient(90deg,#8e8066,#f3f1eb 24%,#e8d8b0 55%,#a99b80 88%,#806744);box-shadow:3px 5px 8px #06192355,inset 0 3px #c3a66e,inset 0 -4px #c3a66e}.purpose-columns span.is-lit{background:linear-gradient(90deg,#c3a66e,#fff4ce,#e8d8b0);box-shadow:0 0 16px #e8d8b088}.standard-arm{filter:drop-shadow(2px 3px 2px #06192388)}.standard-arm.is-lit{filter:drop-shadow(0 0 6px #e8d8b0)}
