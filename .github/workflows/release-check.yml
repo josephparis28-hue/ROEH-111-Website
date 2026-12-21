@@ -1,9 +1,9 @@
 name: Release checks
 on:
   push:
-    branches: [seated-far-above, main]
+    branches: [seated-far-above, main, far-above-overhaul]
   pull_request:
-    branches: [main]
+    branches: [main, far-above-overhaul]
 permissions:
   contents: read
 jobs:
@@ -21,3 +21,9 @@ jobs:
           for file in *.js; do node --check "$file"; done
           python3 -m http.server 8080 > /tmp/roeh-server.log 2>&1 &
           node tests/release-check.cjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rendered-preview
+          path: preview-screenshots/

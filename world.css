@@ -20,7 +20,7 @@
  .world-arrived:is(.resource-card,.journey-card){animation:world-chapter .6s var(--ui-easing) both}
 @keyframes world-draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
 @keyframes world-form{from{transform:scale(.8);opacity:.3}to{transform:scale(1);opacity:1}}
-@keyframes world-chapter{from{transform:translateY(8px);opacity:1}to{transform:translateY(0);opacity:1}}
+@keyframes world-chapter{from{transform:translateY(8px)}to{transform:translateY(0)}}
 }
 @media(max-width:600px){.world-hero>.world-scene{opacity:.3;mask-image:none}.world-study-map{padding:.65rem}}
 @media(prefers-reduced-motion:reduce){.world-scene *{animation:none!important;transform:none!important}}
@@ -32,3 +32,27 @@
 .world-lesson-nav{padding:1rem;border:1px solid #c3a66e;border-radius:12px;margin-block:1rem;background:#f3f1eb;color:#123d49}.world-lesson-nav div{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}.world-lesson-nav a{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #527e85;border-radius:6px;color:#123d49;text-decoration:none}.world-lesson-nav a:hover,.world-lesson-nav a:focus-visible{background:#123d49;color:#fff}@media print{.world-lesson-nav{display:none}}
 
 .world-related-links .world-selected-study{font-weight:700;color:#f8e6ad;text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* Architectural visual foundation */
+.world-scene{background:radial-gradient(ellipse at 50% 32%,#426e70 0%,#123d49 38%,#061923 80%);border-radius:16px}
+.world-hero>.world-scene{border-radius:0}
+.world-arch{stroke:#c3a66e;opacity:.48}
+.world-ray{stroke:#e8d8b0;opacity:.25}
+.world-solid{fill:#123d49;stroke:#e8d8b0}
+.world-object{filter:drop-shadow(0 4px 7px #061923)}
+.restore-explorer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:center;margin-block:2rem;padding:clamp(1rem,3vw,2rem);background:#061923;color:#f3f1eb;border:1px solid #c3a66e;border-radius:20px}
+.restore-explorer h3{color:#f3f1eb}
+.restore-explorer svg{display:block;width:100%;height:auto}
+.restore-explorer-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.restore-explorer button{min-height:44px;border:1px solid #c3a66e;border-radius:8px;background:#123d49;color:#f3f1eb;padding:.65rem;font:inherit;cursor:pointer}
+.restore-explorer button[aria-pressed=true]{background:#e8d8b0;color:#061923}
+.restore-explorer button:focus-visible{outline:3px solid #e8d8b0;outline-offset:3px}
+.restore-explorer [data-zone]{transition:fill .3s ease,stroke .3s ease}
+.restore-explorer [data-zone].active{fill:#e8d8b0;stroke:#fff4ce}
+.restore-explorer a{color:#e8d8b0}
+@media(max-width:720px){.restore-explorer{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.restore-explorer [data-zone]{transition:none}}
+
+.resource-card>.world-scene,.service-tile>.world-scene{aspect-ratio: 16/7;margin-bottom:1rem;border-radius:10px}.resource-card>.world-scene svg,.service-tile>.world-scene svg{object-fit:contain}.service-tile:has(>.world-scene)>.service-symbol{display:none}
+
+@media(prefers-reduced-motion:no-preference){.world-arrived:is(.service-tile,.planning-panel){animation:world-chapter .65s var(--ui-easing) both}.world-arrived .world-object{animation:world-depth-arrive .9s ease-out both}@keyframes world-depth-arrive{from{transform:translateY(10px)}to{transform:translateY(0)}}}
