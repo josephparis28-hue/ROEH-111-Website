@@ -106,3 +106,5 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 .purpose-standards li{align-self:start}
 @media(prefers-reduced-motion:no-preference){.standard-arm{transition:opacity .35s,filter .35s}.purpose-standards.fa-arrived .purpose-core{animation:fa-graphic-arrive .85s both}}
 @media(max-width:700px){.purpose-core{max-width:240px}}
+
+.fa-demo-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem}.fa-demo-controls button{padding:.6rem 1rem;min-height:44px;border:1px solid #c3a66e;border-radius:8px;background:#123d49;color:#fff}.fa-demo-status{display:block;text-align:center;font-weight:700;color:inherit}
