@@ -61,3 +61,16 @@
 @media print{.guide article{padding-block:1rem}}
 
 .study-tools{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:1rem;background:var(--mist);border-radius:12px}.study-tools label{display:flex;align-items:center;gap:.5rem}.study-tools select{min-height:44px}@media print{.study-tools{display:none}}
+
+/* Study reading journey: consistent chapter spacing and readable supporting text. */
+@media screen {
+ .guide{padding-block:clamp(1.75rem,5vw,4rem)}
+ .guide article{margin-top:clamp(1.5rem,4vw,3rem);border-top:1px solid var(--border)}
+ .guide article p,.guide article li{max-inline-size:74ch}
+ .guide article h2{margin-block:0 1rem}
+ .guide article footer{gap:.75rem;align-items:center}
+ .guide .trail a,.guide .series-links a{min-height:48px;align-items:center}
+ .guide .reading,.guide blockquote{margin-block:1.25rem}
+ .guide details summary{min-height:44px;align-content:center}
+ .study-tools{margin-block:1.5rem}
+}
