@@ -45,12 +45,12 @@ const init=()=>{
  const hero=main.querySelector('.stage,.subhero');
  if(hero){const graphic=scene(page==='index'?'digital':page);hero.append(graphic);hero.classList.add('world-hero');if(page==='index'&&'MutationObserver'in window)new MutationObserver(()=>{const kind=hero.dataset.scene;if(kind&&graphic.dataset.worldScene!==kind){const next=scene(kind);graphic.replaceChildren(...next.childNodes);graphic.dataset.worldScene=kind;}}).observe(hero,{attributes:true,attributeFilter:['data-scene']});}
  if(page==='life'){
- const directory=main.querySelector('#bible-studies');if(directory){const map=document.createElement('div');map.className='world-study-map';const visual=scene('baptism');map.append(visual);const related=[[1,4,9],[0,2,3],[1,8,10],[4,8,1],[0,3,10],[3,1,11],[8,1,10],[8,9,3],[7,6,10],[0,7,10],[9,4,8],[9,10,5]];
+ const directory=main.querySelector('#bible-studies');if(directory){const map=document.createElement('div');map.className='world-study-map';const visual=scene('baptism');map.append(visual);
  const panel=document.createElement('div');panel.className='world-related';
  const select=document.createElement('select');select.setAttribute('aria-label','Explore related Bible studies');
  titles.forEach((title,i)=>{const option=document.createElement('option');option.value=i;option.textContent=title;select.append(option);});
  const results=document.createElement('div');results.className='world-related-links';
- const update=()=>{const i=Number(select.value);const next=scene(studies[i]);visual.replaceChildren(...next.childNodes);visual.dataset.worldScene=studies[i];results.replaceChildren();[i,...related[i]].forEach(j=>{const a=document.createElement('a');a.href=studies[j]+'.html';a.textContent=titles[j];if(j===i)a.className='world-selected-study';results.append(a);});};
+ const update=()=>{const i=Number(select.value);const next=scene(studies[i]);visual.replaceChildren(...next.childNodes);visual.dataset.worldScene=studies[i];results.replaceChildren();Array.from({length:4},(_,offset)=>(i+offset)%studies.length).forEach(j=>{const a=document.createElement('a');a.href=studies[j]+'.html';a.textContent=titles[j];if(j===i){a.className='world-selected-study';a.setAttribute('aria-current','true');}results.append(a);});};
  select.addEventListener('change',update);panel.append(select,results);map.append(panel);directory.append(map);update();}}
  if(studies.includes(page)){
  const guide=main.querySelector('.guide');const lessons=guide?[...guide.querySelectorAll('article[id^="piece-"]')].filter(a=>a.querySelector('h2')):[];
