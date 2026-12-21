@@ -25,9 +25,32 @@ const fs = require('node:fs');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2), 'Horizontal overflow');
     const a11y = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     assert.equal(a11y.violations.length,0,a11y.violations.map(v=>v.id+': '+v.nodes.map(n=>n.target.join(' ')).join(', ')).join('; '));
+    if(file==='index.html'){
+     assert.equal(await page.locator('.purpose-pillars details').count(),12);
+     assert.equal(await page.locator('.purpose-standards details').count(),7);
+     await page.locator('.purpose-standards summary').first().click();
+     assert(await page.locator('.standard-arm').first().evaluate(el=>el.classList.contains('is-lit')));
+    }
+    if(await page.locator('#duration').count()){
+     for(const n of ['7','21','40']){
+      await page.locator('#duration').selectOption(n);
+      assert.equal(await page.locator('#days > details').count(),Number(n),'Reading plan length');
+     }
+    }
     if(file==='pricing.html'){
      await page.locator('#digital-tier').selectOption('750');
      assert.match(await page.locator('#digital-total').innerText(), /750/);
+     await page.locator('#extra-pages').fill('1');
+     assert.match(await page.locator('#digital-total').innerText(), /949/);
+     await page.locator('#care-add').check();
+     assert.match(await page.locator('#digital-total').innerText(), /949/);
+     await page.locator('[data-save-estimate="digital"]').click();
+     await page.locator('#extra-pages').fill('0');
+     await page.locator('[data-load-estimate="digital"]').click();
+     assert.equal(await page.locator('#extra-pages').inputValue(),'1');
+     await page.locator('#restore-hours').fill('1');
+     await page.locator('#restore-material').fill('100');
+     assert.match(await page.locator('#restore-total').innerText(), /190/);
     }
     assert.equal(errors.length,0,errors.join('; '));
     console.log(file,width,await page.evaluate(()=>Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)),'ms DOM ready');
