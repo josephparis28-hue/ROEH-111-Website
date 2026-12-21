@@ -45,15 +45,15 @@ const init=()=>{
  const hero=main.querySelector('.stage,.subhero');
  if(hero){const graphic=scene(page==='index'?'digital':page);hero.append(graphic);hero.classList.add('world-hero');if(page==='index'&&'MutationObserver'in window)new MutationObserver(()=>{const kind=hero.dataset.scene;if(kind&&graphic.dataset.worldScene!==kind){const next=scene(kind);graphic.replaceChildren(...next.childNodes);graphic.dataset.worldScene=kind;}}).observe(hero,{attributes:true,attributeFilter:['data-scene']});}
  if(page==='life'||page==='resources'){
- const directory=main.querySelector('#bible-studies');if(directory){const map=document.createElement('div');map.className='world-study-map';const visual=scene('kingdom');map.append(visual);const links=document.createElement('nav');links.className='world-study-links';links.setAttribute('aria-label','Twelve Bible study pathways');studies.forEach((s,i)=>{const a=document.createElement('a');a.href=s+'.html';a.textContent=String(i+1).padStart(2,'0')+' · '+titles[i];links.append(a);});const related=[[1,4,9],[0,2,3],[1,8,10],[4,8,1],[0,3,10],[3,1,11],[8,1,10],[8,9,3],[7,6,10],[0,7,10],[9,4,8],[9,10,5]];
+ const directory=main.querySelector('#bible-studies');if(directory){const map=document.createElement('div');map.className='world-study-map';const visual=scene('baptism');map.append(visual);const related=[[1,4,9],[0,2,3],[1,8,10],[4,8,1],[0,3,10],[3,1,11],[8,1,10],[8,9,3],[7,6,10],[0,7,10],[9,4,8],[9,10,5]];
  const panel=document.createElement('div');panel.className='world-related';
  const select=document.createElement('select');select.setAttribute('aria-label','Explore related Bible studies');
  titles.forEach((title,i)=>{const option=document.createElement('option');option.value=i;option.textContent=title;select.append(option);});
  const results=document.createElement('div');results.className='world-related-links';
  const update=()=>{const i=Number(select.value);const next=scene(studies[i]);visual.replaceChildren(...next.childNodes);visual.dataset.worldScene=studies[i];results.replaceChildren();related[i].forEach(j=>{const a=document.createElement('a');a.href=studies[j]+'.html';a.textContent=titles[j];results.append(a);});};
- select.addEventListener('change',update);panel.append(select,results);map.append(panel,links);directory.append(map);update();}}
+ select.addEventListener('change',update);panel.append(select,results);map.append(panel);directory.append(map);update();}}
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- if('IntersectionObserver'in window&&!motion.matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('world-arrived');observer.unobserve(e.target);}}),{threshold:.08});main.querySelectorAll('.world-scene,.guide article,.resource-card,.journey-card,.purpose-architecture').forEach(e=>observer.observe(e));}
+ if('IntersectionObserver'in window&&!motion.matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('world-arrived');observer.unobserve(e.target);}}),{threshold:.08});main.querySelectorAll('.world-scene,.resource-card,.journey-card').forEach(e=>observer.observe(e));}
  if(!motion.matches&&hero){let pending=false;const update=()=>{pending=false;const rect=hero.getBoundingClientRect();if(rect.bottom>0&&rect.top<innerHeight)hero.style.setProperty('--world-scroll',Math.min(1,Math.max(0,-rect.top/Math.max(1,rect.height))));};addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update);}}, {passive:true});update();}
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
