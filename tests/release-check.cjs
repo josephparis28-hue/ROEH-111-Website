@@ -76,8 +76,8 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
     }
     if(file==='index.html'){
      assert.equal(await page.locator('.purpose-pillars details').count(),12);
-     assert.equal(await page.locator('.purpose-standards details').count(),12);
-     await page.locator('.purpose-standards summary').first().click();
+     assert.equal(await page.locator('.purpose-pairs details').count(),12);
+     await page.locator('.purpose-pairs summary').first().click();
      assert(await page.locator('.standard-arm').first().evaluate(el=>el.classList.contains('is-lit')));
     }
     if(await page.locator('#duration').count()){
