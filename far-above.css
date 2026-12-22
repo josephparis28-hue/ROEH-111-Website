@@ -110,3 +110,19 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 @media (max-width: 480px) { .purpose-architecture .purpose-pillars, .purpose-architecture .purpose-standards ul { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: no-preference) { .living-network.fa-arrived .standard-arm { animation: network-reveal .8s both; } @keyframes network-reveal { from { opacity: 0; } to { opacity: 1; } } }
 @media print { .living-network { display: none; } }
+
+/* Paired biblical principles and operational standards. */
+.purpose-architecture .purpose-pairs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.purpose-pairs summary { display: flex; align-items: center; gap: .75rem; list-style: none; }
+.purpose-pairs summary::-webkit-details-marker { display: none; }
+.purpose-pairs summary::before { content: none; }
+.pair-number { color: #efd7a0; flex: 0 0 2ch; }
+.pair-title { flex: 1; min-width: 0; }
+.pair-standard { display: block; font-size: .9rem; color: #efd7a0; font-weight: 500; }
+.purpose-pairs summary::after { content: "+"; color: #efd7a0; }
+.purpose-pairs details[open] summary::after { content: "−"; }
+.pair-content h4 { color: #efd7a0; font-size: .9rem; margin: 1rem 0 .35rem; }
+.pair-content p { margin: .4rem 0; }
+.pair-content p:has(> a) { display: block; width: 100%; }
+.pair-content p > a { display: inline-block; max-width: 100%; overflow-wrap: normal; }
+@media (max-width: 640px) { .purpose-architecture .purpose-pairs { grid-template-columns: 1fr; } }
