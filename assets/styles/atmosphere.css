@@ -34,10 +34,7 @@
 [data-study="prophecy"]{--fa-hero:url("../images/headers/hero-prophecy.webp");--fa-glow:#adbbcb;--fa-night:#172637;--fa-base:#f4f5f4;--fa-mist:#e6ebeb}
 @media screen{
  body[data-page]{background:var(--fa-base)}
- main{background:radial-gradient(ellipse at 85% 13%,color-mix(in srgb,var(--fa-glow) 22%,transparent),transparent 35%),linear-gradient(180deg,var(--fa-base),var(--fa-mist) 52%,var(--fa-base))}
- main .section:not(.purpose-architecture){padding-block:var(--fa-space);background:linear-gradient(145deg,#ffffff73,transparent 70%);border:0}
- main .section.section-mist{background:radial-gradient(ellipse at 80% 12%,#ffffff9e,transparent 60%),var(--fa-mist)}
- main .section[aria-labelledby="kingdom-purpose"]{background:linear-gradient(110deg,var(--fa-mist),var(--fa-base));border:0}
+ main .section:not(.purpose-architecture){padding-block:var(--fa-space)}
  main .section-heading h2{letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
  .fa-chapter .section-heading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:clamp(1rem,4vw,3rem);margin-block-end:clamp(1rem,3vw,2.5rem)}
  .fa-chapter .section-heading>*{min-width:0;margin-block:0}
@@ -171,7 +168,6 @@
  main .section{padding-block:1rem}
 }
 
-
 /* Shared branch photography — one source for each home and division feature. */
 @media screen and (min-width:921px){.journey-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
 .branch-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
@@ -194,11 +190,11 @@
   background:radial-gradient(ellipse at 90% 15%,color-mix(in srgb,var(--fa-glow) 22%,transparent),transparent 42%),radial-gradient(ellipse at 10% 65%,color-mix(in srgb,var(--fa-glow) 16%,transparent),transparent 45%),linear-gradient(180deg,var(--fa-base),var(--fa-mist) 50%,var(--fa-base));
  }
  main .section:not(.purpose-architecture):not(.cta-band):not(.fa-kingdom){
-  position:relative;isolation:isolate;border-block:0;
-  background:radial-gradient(ellipse at 80% 50%,color-mix(in srgb,var(--fa-glow) var(--flow-strength),transparent),transparent 70%);
+  border-block:0;
+  background:radial-gradient(ellipse at var(--flow-origin,80%) 50%,color-mix(in srgb,var(--fa-glow) var(--flow-strength),transparent),transparent 70%);
  }
  main .section:nth-of-type(even):not(.purpose-architecture):not(.cta-band):not(.fa-kingdom){
-  background:radial-gradient(ellipse at 20% 50%,color-mix(in srgb,var(--fa-glow) var(--flow-strength),transparent),transparent 70%);
+  --flow-origin:20%;
  }
  main > :is(.stage,.subhero) + .section:not(.purpose-architecture):not(.cta-band):not(.fa-kingdom){
   background:linear-gradient(to bottom,var(--fa-night),var(--fa-mist) var(--flow-depth),transparent);
@@ -208,7 +204,6 @@
   border-block:0;
   box-shadow:0 calc(-1 * var(--flow-depth)) var(--flow-depth) calc(-1 * var(--flow-depth) / 2) color-mix(in srgb,var(--fa-night) 22%,transparent);
  }
- .site-footer{border-block-start:0}
  main :is(.section,.pair-content,.study-foundation,.fa-kingdom) p{
   text-indent:1.5em;line-height:1.8;overflow-wrap:break-word;
  }
@@ -221,7 +216,7 @@
 @media screen and (prefers-reduced-motion:no-preference){
  main .section:not(.purpose-architecture):not(.cta-band):not(.fa-kingdom){
   background-size:110% 110%;
-  animation:fa-spiritual-flow 24s ease-in-out infinite alternate;
+  animation:fa-spiritual-flow 24s ease-in-out 1 alternate;
  }
  @keyframes fa-spiritual-flow{from{background-position:0 0}to{background-position:100% 100%}}
  main > :is(.stage,.subhero) + .section{animation:none;background-size:auto}
