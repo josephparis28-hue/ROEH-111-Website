@@ -15,15 +15,14 @@
   const architecture = main.querySelector('.purpose-architecture');
   if (architecture) {
     const pillars = [...architecture.querySelectorAll('.purpose-pillars details')];
-    const standards = [...architecture.querySelectorAll('.purpose-standards details')];
     const pairing = [0,2,5,10,1,11,8,6,4,9,7,3];
     const symbols = [...architecture.querySelectorAll('.living-network .standard-arm')];
     if (symbols.length === 12) {
       const sync = () => symbols.forEach((symbol, i) => {
-        const related = [standards[i], pillars[pairing.indexOf(i)]];
+        const related = [pillars[pairing.indexOf(i)]];
         symbol.classList.toggle('is-lit', related.some(detail => detail && (detail.open || detail.matches(':focus-within'))));
       });
-      [...pillars, ...standards].forEach(detail => {
+      pillars.forEach(detail => {
         detail.addEventListener('toggle', sync);
         detail.addEventListener('focusin', sync);
         detail.addEventListener('focusout', () => requestAnimationFrame(sync));
