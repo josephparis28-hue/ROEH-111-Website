@@ -116,9 +116,9 @@ const init=()=>{
   if(header && kind==='life'){
    const cross=make('g',{class:'world-object'},svg);
    make('path',{
-    d:'M-4 0 H4 V20 H24 V28 H4 V62 H-4 V28 H-24 V20 H-4 Z',
-    transform:'translate(400 58) scale(3.3)',
-    fill:'#d9be88',stroke:'#f4dfb1','stroke-width':1.5
+    // Use absolute geometry so the animation's transform origin cannot offset the cross.
+    d:'M386.8 58 H413.2 V124 H479.2 V150.4 H413.2 V262.6 H386.8 V150.4 H320.8 V124 H386.8 Z',
+    fill:'#d9be88',stroke:'#f4dfb1','stroke-width':4.95
    },cross);
    return box;
   }
@@ -217,7 +217,22 @@ const init=()=>{
  }
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  if('IntersectionObserver'in window&&!motion.matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('world-arrived');observer.unobserve(e.target);}}),{threshold:.08});main.querySelectorAll('.world-scene,.resource-card,.journey-card,.service-tile,.planning-panel,.package,.price-preview-grid article,.value-grid article').forEach(e=>observer.observe(e));}
- if(!motion.matches&&hero){let pending=false;const update=()=>{pending=false;const rect=hero.getBoundingClientRect();if(!motion.matches&&rect.bottom>0&&rect.top<innerHeight)hero.style.setProperty('--world-scroll',Math.min(1,Math.max(0,-rect.top/Math.max(1,rect.height))));};addEventListener('scroll',()=>{if(!motion.matches&&!pending){pending=true;requestAnimationFrame(update);}}, {passive:true});update();}
+ if(!motion.matches&&hero){
+  let pending=false,lastProgress=0;
+  const update=()=>{
+   pending=false;
+   if(motion.matches)return;
+   // The initial, unscrolled state is already supplied by the CSS default.
+   if(scrollY===0){if(lastProgress!==0){lastProgress=0;hero.style.setProperty('--world-scroll','0');}return;}
+   const rect=hero.getBoundingClientRect();
+   if(rect.bottom<=0||rect.top>=innerHeight)return;
+   const progress=Math.min(1,Math.max(0,-rect.top/Math.max(1,rect.height)));
+   if(progress!==lastProgress){lastProgress=progress;hero.style.setProperty('--world-scroll',String(progress));}
+  };
+  const queue=()=>{if(!motion.matches&&!pending){pending=true;requestAnimationFrame(update);}};
+  addEventListener('scroll',queue,{passive:true});
+  if(scrollY!==0)queue();
+ }
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
