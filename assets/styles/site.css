@@ -2185,9 +2185,9 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
 
 /* Ocean Depth 3.0 */
 :root {
-  --digital-photo: url("assets/digital.webp");
-  --restore-photo: url("assets/restore.webp");
-  --life-photo: url("assets/life.webp");
+  --digital-photo: url("../images/headers/hero-digital.webp");
+  --restore-photo: url("../images/headers/hero-restore.webp");
+  --life-photo: url("../images/headers/hero-life.webp");
   --accent: #54eed0;
   --ink: #006257;
   --shade: #06182b;
@@ -2216,7 +2216,7 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
   }
   .site-header:not(.scrolled) .brand { color: white; }
   .site-header:not(.scrolled) .brand strong { color: var(--accent); }
-  .site-header:not(.scrolled) .brand img { content: url("assets/roeh-mark-light.svg"); }
+  .site-header:not(.scrolled) .brand img { content: url("../brand/roeh-mark-light.svg"); }
   @media (min-width:1051px) {
     .site-header:not(.scrolled) :is(.primary-nav>a, .nav-more>summary) { color: white; }
     .site-header:not(.scrolled) .primary-nav>a:not(.nav-contact):hover { color: var(--accent); }
@@ -2308,10 +2308,7 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
 .eyebrow.dark,.section-heading h2 em,.section h2 em,.resource-card p a { color:var(--ink); }
 .resource-card p a { font-weight:600; text-underline-offset:3px; }
 .journey-card.division-card { background:white; border:0; border-top:1px solid #d3dfe7; border-radius:0; box-shadow:none; padding-top:1.2rem; }
-.journey-card .journey-visual { background:var(--photo) 72% center/cover; min-height:200px; }
-.digital-card { --photo:var(--digital-photo); }
-.restore-card { --photo:var(--restore-photo); }
-.life-card { --photo:var(--life-photo); }
+.journey-card .journey-visual { min-height:200px; background:var(--shade); }
 .journey-content { padding-right:0; }
 .price-preview-grid article,.service-tile,.resource-card,.value-grid article {
   border:0; border-top:2px solid var(--ink); border-radius:0; box-shadow:none;
@@ -2403,10 +2400,6 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
     .chapter-inner { gap:.25rem; }
     .page-chapters a { min-height:44px; }
   }
-}
-@media (prefers-reduced-motion:no-preference) and (hover:hover) {
-  .journey-card .journey-visual { transition:background-position .7s ease; }
-  .journey-card:hover .journey-visual { background-position:65% center; }
 }
 
 /* Full-bleed showcase: every photograph shares the stage bounds. */

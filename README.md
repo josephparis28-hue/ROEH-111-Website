@@ -40,14 +40,17 @@ Pricing is proposed for planning purposes. Final scope, costs and service availa
 | `about.html` | Organization, co-owners Joseph and Natalie Paris, and purpose |
 | `receiving-the-holy-spirit.html`, `water-baptism.html`, `speaking-in-tongues.html`, `renewing-the-mind.html`, `deliverance.html`, `dreams.html`, `divine-healing.html`, `biblical-prosperity.html`, `living-by-faith.html`, `kingdom-of-heaven.html`, `spiritual-authority.html`, `end-time-prophecy.html` | Bible studies |
 | `privacy.html`, `404.html` | Privacy and missing-page information |
-| `styles.css`, `far-above.css`, `world.css`, `series.css`, `life-verses.css` | Shared design, motion and study styles |
-| `script.js`, `far-above.js`, `world.js`, `study-guide.js`, `planning.js` | Navigation, interaction, study and planning functionality |
-| `config.js` | Public pricing and inquiry configuration |
-| `assets/` | Branding and visual assets |
+| `assets/styles/` | Site, atmospheric design, visual system and study styles |
+| `assets/scripts/` | Navigation, atmospheric and visual interactions, study and planning functionality |
+| `assets/scripts/config.js` | Public pricing and inquiry configuration |
+| `assets/brand/` | Brand marks and wordmark |
+| `assets/images/headers/` | Cinematic page heading backgrounds |
+| `assets/images/branches/` | Three shared branch photos used on the homepage and corresponding division pages |
+| `assets/images/portfolio/` | Actual portfolio screenshots, separate from illustrations |
 | `sitemap.xml`, `robots.txt` | Search engine discovery |
 | `tests/`, `.github/workflows/` | Automated release checks |
 
-Legacy `work.html`, `faq.html` and `resources.html` URLs redirect to consolidated content. Old study filenames redirect to the descriptive study URLs, preserving lesson anchors and query strings. Browser-saved progress continues to use the original study identifiers. All Life resources are on `life.html`.
+Public HTML routes intentionally remain at the repository root to preserve existing links, SEO and saved reading-plan progress. Only code and image assets move into categorized directories. Legacy `work.html`, `faq.html` and `resources.html` URLs redirect to consolidated content. Old study filenames redirect to the descriptive study URLs, preserving lesson anchors and query strings. Browser-saved progress continues to use the original study identifiers. All Life resources are on `life.html`.
 
 ## Local development
 
@@ -65,7 +68,7 @@ Open `http://localhost:8000` in a browser. VS Code Live Server is also suitable.
 
 ## Maintenance
 
-Keep pricing and public inquiry settings in `config.js`. When changing prices, update the corresponding static HTML fallback values and service terms. Never store private credentials or account tokens in client-side code.
+Keep pricing and public inquiry settings in `assets/scripts/config.js`. When changing prices, update the corresponding static HTML fallback values and service terms. Never store private credentials or account tokens in client-side code.
 
 Maintain consistent navigation, typography, Ocean Depth colors, spacing and accessible interactions across all pages. Preserve Scripture references, study content, the Twelve Pillars and Twelve Standards when making presentation changes.
 
@@ -74,6 +77,8 @@ Study notes and reading progress are stored locally in the visitor's browser. Re
 ## Testing and publishing
 
 Run `python3 tools/check_site.py` with Python 3.10 or newer and Node installed. It checks internal links, IDs, Scripture destinations, study counts and JavaScript syntax.
+
+The single browser suite (`tests/release-check.cjs`) is shared by local and hosted checks. With Playwright and @axe-core/playwright installed, start a local HTTP server on port 8080 and run `node tests/release-check.cjs`. Set `CHROMIUM_EXECUTABLE_PATH` if using a system Chromium.
 
 GitHub Actions runs these checks and automated Chromium checks at small-phone, mobile, tablet and desktop widths, with normal and reduced motion, including accessibility scans, calculator checks and study progress and journal tests.
 
@@ -95,7 +100,7 @@ Lighthouse logs a warning when a page scores below 90 for performance. Its hoste
 
 ### Visual experience
 
-`world.js` and `world.css` provide shared procedural SVG scenes, scroll-responsive architectural layers and study pathways. The artwork is symbolic, not verified imagery of Heaven. Content remains available without JavaScript; reduced-motion preferences disable decorative motion. Keep new scenes lightweight and test contrast, navigation and responsive layouts before publishing.
+`assets/scripts/visual-system.js` and `assets/styles/visual-system.css` provide shared procedural SVG scenes, scroll-responsive architectural layers and study pathways. The artwork is symbolic, not verified imagery of Heaven. Content remains available without JavaScript; reduced-motion preferences disable decorative motion. Keep new scenes lightweight and test contrast, navigation and responsive layouts before publishing.
 
 ### Inquiry delivery checks
 
@@ -106,6 +111,6 @@ Test Digital, Restore and Life separately using nonsensitive test details. Confi
 
 The two Digital portfolio images are WebP copies of actual homepage screenshots taken December 22, 2026. Each card links to the corresponding public website. Update the screenshot and its caption when refreshing a preview. The service imagery is conceptual artwork, not evidence of completed work, endorsements or results. Add Restore project photos only when genuine images are available and permission to display them is confirmed. About Joseph uses his public portfolio as its source; verify any additional credentials, affiliations or claims before publishing.
 
-### Far Above 5.0 review
+### Far Above 5.1 — organized assets and branch imagery
 
-A shared color-matched atmospheric material system uses new optimized symbolic photographs, restrained light and glass effects, and heading-only dimensional overlays. The twelve paired pillar/standard nodes link to accessible details and illuminate related pathways. Service card artwork and actual portfolio screenshots are preserved. Generated header imagery is illustrative and is not evidence of completed work.
+A shared color-matched atmospheric material system uses new optimized symbolic photographs, restrained light and glass effects, and heading-only dimensional overlays. The twelve paired pillar/standard nodes link to accessible details and illuminate related pathways. The three branch feature images are shared by the homepage and the relevant branch page; existing service illustrations and actual portfolio screenshots are preserved. Generated branch and header imagery is illustrative. Generated header imagery is illustrative and is not evidence of completed work.

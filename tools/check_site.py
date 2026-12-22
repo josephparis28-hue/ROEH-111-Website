@@ -108,17 +108,29 @@ for path, page in pages.items():
         url = urlsplit(link)
         if url.scheme or url.netloc or url.path.startswith('/'):
             continue
-        target = (ROOT / url.path).resolve() if url.path else path
+        target = (path.parent / url.path).resolve() if url.path else path
         if not target.is_file():
             errors.append(f'{path.name} — missing {link}')
         elif url.fragment and target in pages and url.fragment not in pages[target].ids:
             errors.append(f'{path.name} — missing anchor {link}')
-for sheet in ROOT.glob('*.css'):
+for sheet in (ROOT / 'assets' / 'styles').rglob('*.css'):
     for match in re.finditer(r"url\(\s*['\"]?([^'\"\)]+)['\"]?\s*\)", sheet.read_text(encoding='utf-8')):
         link = match[1].strip()
         url = urlsplit(link)
         if not url.scheme and not url.netloc and url.path and not url.path.startswith('/') and not (sheet.parent / url.path).is_file():
             errors.append(f'{sheet.name} — missing asset {link}')
+# Ensure public pages use the organized asset paths, and no orphaned flat files remain.
+for path in ROOT.glob('*'):
+    if path.suffix in {'.js', '.css'}:
+        errors.append(f'Unexpected root code file: {path.name}')
+for path in (ROOT / 'assets').iterdir():
+    if path.is_file():
+        errors.append(f'Uncategorized asset: {path.name}')
+for branch in ('digital', 'restore', 'life'):
+    image = f'assets/images/branches/{branch}.webp'
+    for name in ('index.html', f'{branch}.html'):
+        if image not in pages[ROOT / name].links:
+            errors.append(f'{name} — missing shared branch image {image}')
 sitemap = ElementTree.parse(ROOT / 'sitemap.xml')
 listed = {element.text for element in sitemap.findall('.//{*}loc')}
 expected = {page.canonical for page in pages.values() if page.path.name not in REDIRECTS}
@@ -128,6 +140,6 @@ if sum(page.study for page in pages.values()) != 12:
     errors.append('Expected 12 study pages')
 if errors:
     raise SystemExit('\n'.join(errors))
-for script in ROOT.glob('*.js'):
+for script in (ROOT / 'assets' / 'scripts').rglob('*.js'):
     subprocess.run(['node', '--check', str(script)], check=True)
 print(f'PASS — {len(pages)} pages, {sum(p.references for p in pages.values())} Scripture links and all site scripts')

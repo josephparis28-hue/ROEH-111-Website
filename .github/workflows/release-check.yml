@@ -1,9 +1,9 @@
 name: Release checks
 on:
   push:
-    branches: [seated-far-above, main, far-above-overhaul, far-above-5-preview]
+    branches: [seated-far-above, main, far-above-overhaul, far-above-5-preview, far-above-51-organization]
   pull_request:
-    branches: [main, far-above-overhaul, far-above-5-preview]
+    branches: [main, far-above-overhaul, far-above-5-preview, far-above-51-organization]
 permissions:
   contents: read
 jobs:
@@ -18,7 +18,6 @@ jobs:
       - run: npm install --no-save playwright @axe-core/playwright
       - run: npx playwright install --with-deps chromium
       - run: |
-          for file in *.js; do node --check "$file"; done
           python3 -m http.server 8080 > /tmp/roeh-server.log 2>&1 &
           node tests/release-check.cjs
 
