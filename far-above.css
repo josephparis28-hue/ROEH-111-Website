@@ -1,7 +1,7 @@
 /* Far Above — shared visual rhythm and progressive motion */
 :root{--fa-ink:#071d2b;--fa-gold:#c3a66e;--fa-teal:#123d49;--fa-ivory:#f3f1eb;--fa-space:var(--section-space)}
 main .section:not([aria-labelledby="far-above"]){padding-block:var(--fa-space)}
-main .section:not([aria-labelledby="far-above"]) h2,main .subhero h1{letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+main .section:not([aria-labelledby="far-above"]) h2{letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
 main .subhero{position:relative;isolation:isolate}
 main .subhero .container{position:relative}
 main .section:not([aria-labelledby="far-above"]) p{max-inline-size:75ch}

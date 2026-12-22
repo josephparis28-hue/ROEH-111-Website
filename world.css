@@ -2,7 +2,7 @@
 .world-hero{position:relative;isolation:isolate;overflow:hidden}
 .world-hero>.container{position:relative;z-index:2}
 .world-scene{position:relative;overflow:hidden;min-width:0;aspect-ratio:5/2;background:radial-gradient(ellipse at 50% 40%,#2d6871 0%,#123d49 35%,#071d2b 75%);color:#f3f1eb;pointer-events:none}
-.world-hero>.world-scene{position:absolute;inset:0;aspect-ratio:auto;z-index:-1;opacity:.65;mask-image:linear-gradient(90deg,transparent 5%,#000 65%);background:transparent}
+.world-hero>.world-scene{position:absolute;inset:0;aspect-ratio:auto;z-index:-1;opacity:.35;mask-image:linear-gradient(90deg,transparent 5%,#000 65%);background:transparent}
 .world-scene svg{width:100%;height:100%;display:block}
 .world-arch,.world-ray,.world-trace{fill:none;stroke:#e8d3a2;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .world-arch{opacity:.3;stroke-width:2}.world-ray{opacity:.2}.world-trace{stroke:#f8e6ad;stroke-width:2.2}.world-node,.world-solid{fill:#164c52;stroke:#e8d3a2;stroke-width:2}
@@ -60,11 +60,9 @@
 .world-foundation{filter:drop-shadow(0 5px 6px #061923)}.world-scene:not(.world-hero>.world-scene){border:1px solid #c3a66e}.world-solid{fill:var(--world-material,#123d49)}
 @media(prefers-reduced-motion:no-preference){.world-arrived .world-foundation{animation:world-depth-arrive .65s ease-out both}}
 
-/* Restore: keep the model beside the copy, not behind it. */
-.restore-hero.world-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,3rem);padding-inline:var(--page-gutter,2rem)}
-.restore-hero.world-hero>.container{width:100%;max-width:100%;min-width:0;padding-inline:0;margin:0}
-.restore-hero.world-hero>.world-scene{position:relative;inset:auto;z-index:1;opacity:1;mask-image:none;aspect-ratio:5/2;width:100%;background:transparent}
+/* Keep the linework subtle over hero photos and gradients. */
+.world-hero>.world-scene :is(.world-trace,.world-node,.world-solid){stroke:#c8b48d}
+.world-hero>.world-scene :is(.world-arch,.world-ray){stroke:#bda87f}
 .restore-explorer>.world-scene{aspect-ratio:5/2;background:transparent;border:0;border-radius:0}
 .restore-explorer .world-depth{transform:none}
 .restore-explorer [aria-live]{margin-top:1rem}
-@media(max-width:720px){.restore-hero.world-hero{grid-template-columns:minmax(0,1fr)}.restore-hero.world-hero>.world-scene{max-width:600px;justify-self:center}}
