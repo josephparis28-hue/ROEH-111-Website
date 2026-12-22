@@ -7,3 +7,7 @@ node_modules/
 dist/
 __pycache__/
 *.py[cod]
+
+# Generated validation artifacts
+preview-screenshots/
+reports/

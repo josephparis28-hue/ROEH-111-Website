@@ -2,36 +2,36 @@
 :root{
  --fa-gold:#c3a66e;--fa-ivory:#faf7ef;--fa-space:clamp(2.75rem,6vw,5.5rem);
  --fa-base:#f4f7f5;--fa-mist:#e9f1ef;--fa-glow:#a6d3c5;--fa-night:#071d2b;
- --fa-light:#ffe3a5;--fa-hero:url("assets/hero-support.webp");--fa-edge:#d6e2de;
+ --fa-light:#ffe3a5;--fa-hero:url("../images/headers/hero-support.webp");--fa-edge:#d6e2de;
 }
 [data-branch="digital"],.stage[data-scene="digital"]{
  --fa-base:#f1f7f7;--fa-mist:#e0eeed;--fa-glow:#65b5b4;--fa-night:#071f2c;
- --fa-light:#b4eee1;--fa-hero:url("assets/hero-digital.webp");--fa-edge:#c6dddc;
+ --fa-light:#b4eee1;--fa-hero:url("../images/headers/hero-digital.webp");--fa-edge:#c6dddc;
 }
 [data-branch="restore"],.stage[data-scene="restore"]{
  --fa-base:#f4f7ed;--fa-mist:#e3ecdf;--fa-glow:#87ab78;--fa-night:#10291f;
- --fa-light:#f2d3a1;--fa-hero:url("assets/hero-restore.webp");--fa-edge:#cfdfc7;
+ --fa-light:#f2d3a1;--fa-hero:url("../images/headers/hero-restore.webp");--fa-edge:#cfdfc7;
 }
 [data-branch="life"],.stage[data-scene="life"]{
  --fa-base:#faf7ee;--fa-mist:#f0ead9;--fa-glow:#e2c68d;--fa-night:#172731;
- --fa-light:#ffe3a3;--fa-hero:url("assets/hero-life.webp");--fa-edge:#e1d4b5;
+ --fa-light:#ffe3a3;--fa-hero:url("../images/headers/hero-life.webp");--fa-edge:#e1d4b5;
 }
 [data-page="about"]{--fa-base:#f7f5ed;--fa-mist:#eee9da;--fa-glow:#d0b57c;--fa-night:#112631;--fa-edge:#e2d8c2}
 [data-page="pricing"]{--fa-base:#f2f7f5;--fa-mist:#e4efec;--fa-glow:#a1c4b8}
 [data-page="contact"]{--fa-base:#f3f7f5;--fa-mist:#e0ede7;--fa-glow:#8ab5a6}
 [data-page="privacy"]{--fa-base:#f3f6f7;--fa-mist:#e3ecef;--fa-glow:#8caab9}
-[data-study="baptism"]{--fa-hero:url("assets/hero-baptism.webp");--fa-glow:#8fc7cb;--fa-base:#f2f8f7;--fa-mist:#e2efec;--fa-night:#0c2937;--fa-light:#c8f2e6}
-[data-study="spirit"]{--fa-hero:url("assets/hero-studies.webp");--fa-glow:#dfbd7e;--fa-light:#ffe2a3}
-[data-study="tongues"]{--fa-hero:url("assets/hero-tongues.webp");--fa-glow:#a7c9bd;--fa-base:#f4f8f2;--fa-mist:#e7eee2}
-[data-study="renew"]{--fa-hero:url("assets/hero-renew.webp");--fa-glow:#9abf87;--fa-base:#f3f7ef;--fa-mist:#e5eedf;--fa-night:#112c22}
-[data-study="deliverance"]{--fa-hero:url("assets/hero-deliverance.webp");--fa-glow:#d6b473;--fa-night:#132632}
-[data-study="dreams"]{--fa-hero:url("assets/hero-dreams.webp");--fa-glow:#a0b8d6;--fa-base:#f2f5f9;--fa-mist:#e6edf5;--fa-night:#101d35;--fa-light:#d5e5ff}
-[data-study="healing"]{--fa-hero:url("assets/hero-healing.webp");--fa-glow:#b7cda3;--fa-base:#f4f7ee;--fa-mist:#e6efdf}
-[data-study="prosperity"]{--fa-hero:url("assets/hero-prosperity.webp");--fa-glow:#a8bf82;--fa-base:#f5f7ef;--fa-mist:#e7ebd8;--fa-night:#142c23}
-[data-study="faith"]{--fa-hero:url("assets/hero-faith.webp");--fa-glow:#d6bd87}
-[data-study="kingdom"]{--fa-hero:url("assets/hero-kingdom.webp");--fa-glow:#dfc28b;--fa-night:#182a31}
-[data-study="authority"]{--fa-hero:url("assets/hero-authority.webp");--fa-glow:#c3ba9b}
-[data-study="prophecy"]{--fa-hero:url("assets/hero-prophecy.webp");--fa-glow:#adbbcb;--fa-night:#172637;--fa-base:#f4f5f4;--fa-mist:#e6ebeb}
+[data-study="baptism"]{--fa-hero:url("../images/headers/hero-baptism.webp");--fa-glow:#8fc7cb;--fa-base:#f2f8f7;--fa-mist:#e2efec;--fa-night:#0c2937;--fa-light:#c8f2e6}
+[data-study="spirit"]{--fa-hero:url("../images/headers/hero-studies.webp");--fa-glow:#dfbd7e;--fa-light:#ffe2a3}
+[data-study="tongues"]{--fa-hero:url("../images/headers/hero-tongues.webp");--fa-glow:#a7c9bd;--fa-base:#f4f8f2;--fa-mist:#e7eee2}
+[data-study="renew"]{--fa-hero:url("../images/headers/hero-renew.webp");--fa-glow:#9abf87;--fa-base:#f3f7ef;--fa-mist:#e5eedf;--fa-night:#112c22}
+[data-study="deliverance"]{--fa-hero:url("../images/headers/hero-deliverance.webp");--fa-glow:#d6b473;--fa-night:#132632}
+[data-study="dreams"]{--fa-hero:url("../images/headers/hero-dreams.webp");--fa-glow:#a0b8d6;--fa-base:#f2f5f9;--fa-mist:#e6edf5;--fa-night:#101d35;--fa-light:#d5e5ff}
+[data-study="healing"]{--fa-hero:url("../images/headers/hero-healing.webp");--fa-glow:#b7cda3;--fa-base:#f4f7ee;--fa-mist:#e6efdf}
+[data-study="prosperity"]{--fa-hero:url("../images/headers/hero-prosperity.webp");--fa-glow:#a8bf82;--fa-base:#f5f7ef;--fa-mist:#e7ebd8;--fa-night:#142c23}
+[data-study="faith"]{--fa-hero:url("../images/headers/hero-faith.webp");--fa-glow:#d6bd87}
+[data-study="kingdom"]{--fa-hero:url("../images/headers/hero-kingdom.webp");--fa-glow:#dfc28b;--fa-night:#182a31}
+[data-study="authority"]{--fa-hero:url("../images/headers/hero-authority.webp");--fa-glow:#c3ba9b}
+[data-study="prophecy"]{--fa-hero:url("../images/headers/hero-prophecy.webp");--fa-glow:#adbbcb;--fa-night:#172637;--fa-base:#f4f5f4;--fa-mist:#e6ebeb}
 @media screen{
  body[data-page]{background:var(--fa-base)}
  main{background:radial-gradient(ellipse at 85% 13%,color-mix(in srgb,var(--fa-glow) 22%,transparent),transparent 35%),linear-gradient(180deg,var(--fa-base),var(--fa-mist) 52%,var(--fa-base))}
@@ -55,12 +55,12 @@
  .about-division-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
  .about-division-links a{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:.8rem 1rem;border:1px solid var(--fa-edge);border-radius:12px;background:#ffffffd9;color:var(--ink);font-weight:650;text-decoration:none}
  .about-division-links a:hover{text-decoration:underline}
- /* New photography is confined to the hero. Directional natural light leads into the material below. */
+ /* Heading photography and the branch feature images share a color-matched visual direction. */
  .stage,.subhero{background:var(--fa-night);border-block-end:1px solid #c3a66e8a}
  .subhero::before{--photo:var(--fa-hero);background:var(--fa-hero) 57% center / cover no-repeat}
- .stage-background[data-background="digital"]{background-image:url("assets/hero-digital.webp")}
- .stage-background[data-background="restore"]{background-image:url("assets/hero-restore.webp")}
- .stage-background[data-background="life"]{background-image:url("assets/hero-life.webp")}
+ .stage-background[data-background="digital"]{background-image:url("../images/headers/hero-digital.webp")}
+ .stage-background[data-background="restore"]{background-image:url("../images/headers/hero-restore.webp")}
+ .stage-background[data-background="life"]{background-image:url("../images/headers/hero-life.webp")}
  .subhero::after,.stage-backgrounds::after{background:linear-gradient(90deg,#071923ed 0%,#071923c9 38%,#0719233d 69%,#07192314 100%),linear-gradient(0deg,var(--fa-night) 0%,transparent 36%),radial-gradient(ellipse at 78% 30%,color-mix(in srgb,var(--fa-light) 20%,transparent),transparent 56%)}
  .stage h2,.subhero h1{max-width:min(16ch,49vw);font-family:inherit;text-shadow:0 3px 14px #06192366}
  .stage .eyebrow,.subhero .eyebrow{color:var(--fa-light)}
@@ -169,4 +169,20 @@
  .purpose-pairs details:not([open])>.pair-content{display:block!important}
  .purpose-pairs{display:block}
  main .section{padding-block:1rem}
+}
+
+
+/* Shared branch photography — one source for each home and division feature. */
+@media screen and (min-width:921px){.journey-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.branch-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.fa-chapter .section-heading.branch-feature{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.branch-feature>div{display:grid;gap:.6rem;align-content:center}
+.branch-feature-image{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;border:1px solid var(--fa-edge);border-radius:14px;box-shadow:0 12px 28px #06192316}
+.branch-quote-panel .branch-feature-image{margin-bottom:1.25rem;box-shadow:none;border-color:#c3a66e68}
+@media screen and (max-width:760px){
+ .fa-chapter .section-heading.branch-feature{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ .branch-card-image{transition:transform .65s ease}
+ .journey-card:hover .branch-card-image{transform:scale(1.035)}
 }

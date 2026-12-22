@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 
 execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
 (async () => {
- const browser = await chromium.launch();
+ const browser = await chromium.launch(process.env.CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,args:['--no-sandbox']} : {});
  const failures = [];
  fs.mkdirSync('preview-screenshots',{recursive:true});
  try {
@@ -16,6 +16,8 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
   for (const file of fs.readdirSync('.').filter(f=>f.endsWith('.html'))) {
    const page = await context.newPage();
    const errors = [];
+   const resourceErrors = [];
+   page.on('response', r => { if (r.url().startsWith('http://127.0.0.1:8080/') && r.status() >= 400) resourceErrors.push(r.status()+' '+r.url()); });
    page.on('pageerror', e => errors.push(e.message));
    try {
     const response = await page.goto('http://127.0.0.1:8080/'+file);
@@ -32,7 +34,16 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
      const background = await page.locator('.subhero').count()
        ? await page.locator('.subhero').evaluate(el=>getComputedStyle(el,'::before').backgroundImage)
        : await page.locator('.stage-background[data-background="digital"]').evaluate(el=>getComputedStyle(el).backgroundImage);
-     assert.match(background,/hero-.*\.webp/,'Expected the new atmospheric hero asset');
+     assert.match(background,/assets\/images\/headers\/hero-.*\.webp/,'Expected the organized atmospheric hero asset');
+    }
+    const branches = ['digital','restore','life'];
+    const expectedImages = file === 'index.html' ? branches : branches.filter(branch => file === branch+'.html');
+    for (const branch of expectedImages) {
+     const image = page.locator('img[src="assets/images/branches/'+branch+'.webp"]');
+     assert.equal(await image.count(),1,'Expected one shared '+branch+' photo');
+     await image.scrollIntoViewIfNeeded();
+     await image.evaluate(img=>img.decode());
+     assert.deepEqual(await image.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[768,512],'Incorrect or unavailable branch image');
     }
     const a11y = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     assert.equal(a11y.violations.length,0,a11y.violations.map(v=>v.id+': '+v.nodes.map(n=>n.target.join(' ')).join(', ')).join('; '));
@@ -196,6 +207,7 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
      await page.waitForURL('**/water-baptism.html?source=bookmark#piece-2');
      assert.equal(await page.locator('#piece-2').count(),1,'Old study bookmark must preserve its lesson anchor');
     }
+    assert.deepEqual(resourceErrors,[], 'Missing local resources');
     console.log(file,width,await page.evaluate(()=>Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)),'ms DOM ready');
    } catch(e) { failures.push(file+' '+width+' '+reducedMotion+': '+e.message); } finally { await page.close(); }
   }
