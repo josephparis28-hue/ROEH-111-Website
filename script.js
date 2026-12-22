@@ -357,9 +357,8 @@
       if (totalOutput) totalOutput.textContent = money(total);
 
       if (digitalEstimateLink) {
-        const notes = `${pkg} starting package; ${pages} extra standard pages; ` +
-          `${copyPages} optional copywriting pages; optional monthly website care: ` +
-          `${care ? money(monthly)+'/month' : 'no'}; one-time illustrative total ${money(total)} before taxes and third-party fees.`;
+        const notes = `${pkg} package. Extra pages — ${pages}. Pages with copywriting — ${copyPages}. ` +
+          `Monthly care — ${care ? money(monthly)+'/month' : 'none'}. Estimated one-time cost before tax and third-party fees — ${money(total)}.`;
         digitalEstimateLink.href = estimateHref('Digital', notes, pkg);
       }
     }
@@ -371,9 +370,8 @@
       if (totalOutput) totalOutput.textContent = money(total);
 
       if (restoreEstimateLink) {
-        const notes = `${hours} estimated labor hours at ${money(rates.restoreHourly)}/hr with ${money(rates.restoreMinimum)} minimum; ` +
-          `${money(supplierCost)} supplier material cost plus 15%; ` +
-          `illustrative job estimate ${money(total)} before tax and approved extras; optional monthly care ${money(monthly)}.`;
+        const notes = `Labor — ${hours} hours at ${money(rates.restoreHourly)}/hr with a ${money(rates.restoreMinimum)} minimum. ` +
+          `Materials — ${money(supplierCost)} plus 15%. Estimated cost before tax and extras — ${money(total)}. Monthly care — ${money(monthly)}.`;
         restoreEstimateLink.href = estimateHref('Restore', notes);
       }
     }
@@ -588,8 +586,8 @@
       } catch (error) {
         status.dataset.kind = 'error';
         status.textContent =
-          'The request could not be delivered. Your information is still here; ' +
-          'copy the prepared request below and try again or use a verified business email.';
+          'We couldn’t confirm delivery. Your details are still here. ' +
+          'Copy your message below and try again.';
         preparedText.value = getFormText();
         preparedArea.hidden = false;
         setEmailLink();
