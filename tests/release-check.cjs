@@ -12,7 +12,7 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
  try {
  for (const [width, reducedMotion] of [[320,'reduce'],[390,'reduce'],[768,'reduce'],[390,'no-preference'],[1440,'reduce'],[1440,'no-preference']]) {
   const context = await browser.newContext({viewport:{width,height:900},reducedMotion});
-  const redirects = {'resources.html':'life.html#life-reflection','faq.html':'pricing.html#common-questions','work.html':'digital.html#our-work'};
+  const redirects = {"resources.html": "life.html#life-reflection", "faq.html": "pricing.html#common-questions", "work.html": "digital.html#our-work", "baptism.html": "water-baptism.html", "studies.html": "receiving-the-holy-spirit.html", "tongues.html": "speaking-in-tongues.html", "renew.html": "renewing-the-mind.html", "healing.html": "divine-healing.html", "prosperity.html": "biblical-prosperity.html", "faith.html": "living-by-faith.html", "kingdom.html": "kingdom-of-heaven.html", "authority.html": "spiritual-authority.html", "prophecy.html": "end-time-prophecy.html"};
   for (const file of fs.readdirSync('.').filter(f=>f.endsWith('.html'))) {
    const page = await context.newPage();
    const errors = [];
@@ -22,11 +22,18 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
     assert(response.ok(), 'HTTP error');
     if (redirects[file]) {
      await page.waitForURL('http://127.0.0.1:8080/'+redirects[file], {waitUntil:'load'});
-     assert.equal(await page.locator('#'+redirects[file].split('#')[1]).count(),1,'Missing redirect destination');
+     if(redirects[file].includes('#')) assert.equal(await page.locator('#'+redirects[file].split('#')[1]).count(),1,'Missing redirect destination');
     }
     await page.locator('main').waitFor({state:'attached'});
     assert(await page.locator('main').count(), 'Missing main');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2), 'Horizontal overflow');
+    if(!redirects[file] && file!=='404.html'){
+     assert.equal(await page.locator('main > :is(.stage,.subhero) > .world-heading').count(),1,'Expected one heading-only overlay');
+     const background = await page.locator('.subhero').count()
+       ? await page.locator('.subhero').evaluate(el=>getComputedStyle(el,'::before').backgroundImage)
+       : await page.locator('.stage-background[data-background="digital"]').evaluate(el=>getComputedStyle(el).backgroundImage);
+     assert.match(background,/hero-.*\.webp/,'Expected the new atmospheric hero asset');
+    }
     const a11y = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     assert.equal(a11y.violations.length,0,a11y.violations.map(v=>v.id+': '+v.nodes.map(n=>n.target.join(' ')).join(', ')).join('; '));
     if(!redirects[file] && reducedMotion==='reduce'){
@@ -99,8 +106,14 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
      await buttons.first().click();
      assert.equal(await page.locator('.purpose-pillars details').count(),12);
      assert.equal(await page.locator('.purpose-pairs details').count(),12);
-     await page.locator('.purpose-pairs summary').first().click();
-     assert(await page.locator('.standard-arm').first().evaluate(el=>el.classList.contains('is-lit')));
+     await page.locator('.network-node').nth(3).click();
+     assert.equal(await page.locator('.network-node').nth(3).getAttribute('aria-current'),'true');
+     assert.equal(await page.locator('#pillar-04').getAttribute('open'),'');
+     assert(await page.locator('.standard-arm').nth(3).evaluate(el=>el.classList.contains('is-lit')));
+     assert.equal(await page.locator('.purpose-pairs li:not([hidden])').count(),1);
+     assert.equal(await page.locator('.network-node').count(),12);
+     assert.equal(await page.locator('.network-fiber').count(),36);
+     assert.equal(await page.locator('#pillar-04 a[href*="blueletterbible.org"]').count(),2);
     }
     if(file==='contact.html'){
      for(const name of ['Digital','Restore','Life']){
@@ -143,7 +156,7 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
       assert(await page.locator('#planning-estimate').isDisabled());
      }
     }
-    if(await page.locator('#duration').count()){
+    if(!redirects[file] && await page.locator('#duration').count()){
      assert.equal(await page.locator('.trail a').count(),12);
      assert.equal(await page.locator('.guide article .reading').count(),40);
      assert.equal(await page.locator('.guide article [data-save]').count(),12);
@@ -178,6 +191,11 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
      assert.match(await page.locator('#restore-total').innerText(), /190/);
     }
     assert.equal(errors.length,0,errors.join('; '));
+    if(file==='baptism.html'&&width===390&&reducedMotion==='reduce'){
+     await page.goto('http://127.0.0.1:8080/baptism.html?source=bookmark#piece-2');
+     await page.waitForURL('**/water-baptism.html?source=bookmark#piece-2');
+     assert.equal(await page.locator('#piece-2').count(),1,'Old study bookmark must preserve its lesson anchor');
+    }
     console.log(file,width,await page.evaluate(()=>Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)),'ms DOM ready');
    } catch(e) { failures.push(file+' '+width+' '+reducedMotion+': '+e.message); } finally { await page.close(); }
   }

@@ -2539,16 +2539,6 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
 }
 
 /* Actual project previews and clear disclosure of conceptual artwork. */
-.stage .art-label,.subhero .art-label{
-  display:inline-block;
-  font-size:.75rem;
-  line-height:1.5;
-  color:#fff;
-  background:#061923;
-  border:1px solid #c3a66e;
-  border-radius:4px;
-  padding:.18rem .55rem;
-}
 .portfolio-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));

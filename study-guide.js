@@ -108,7 +108,7 @@ function studyReadingPlans(pieces, shortLessons = [2, 6, 11]) {
   draw();
   root.querySelector('#plan').hidden = false;
   articles.forEach((article, i) => {
-    // The original introduction on studies.html shares the first journal.
+    // The original introduction on receiving-the-holy-spirit.html shares the first journal.
     const key = study === 'tongues' && i === 0 ? 'roeh.life.notes.piece-13' : prefix + 'notes.' + article.id;
     const field = article.querySelector('textarea');
     const message = article.querySelector('[role=status]');

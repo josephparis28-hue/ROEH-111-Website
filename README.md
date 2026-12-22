@@ -38,7 +38,7 @@ Pricing is proposed for planning purposes. Final scope, costs and service availa
 | `digital.html`, `restore.html`, `life.html` | Division pages |
 | `pricing.html`, `contact.html` | Estimates and inquiries |
 | `about.html` | Organization, co-owners Joseph and Natalie Paris, and purpose |
-| `studies.html`, `baptism.html`, `tongues.html`, `renew.html`, `deliverance.html`, `dreams.html`, `healing.html`, `prosperity.html`, `faith.html`, `kingdom.html`, `authority.html`, `prophecy.html` | Bible studies |
+| `receiving-the-holy-spirit.html`, `water-baptism.html`, `speaking-in-tongues.html`, `renewing-the-mind.html`, `deliverance.html`, `dreams.html`, `divine-healing.html`, `biblical-prosperity.html`, `living-by-faith.html`, `kingdom-of-heaven.html`, `spiritual-authority.html`, `end-time-prophecy.html` | Bible studies |
 | `privacy.html`, `404.html` | Privacy and missing-page information |
 | `styles.css`, `far-above.css`, `world.css`, `series.css`, `life-verses.css` | Shared design, motion and study styles |
 | `script.js`, `far-above.js`, `world.js`, `study-guide.js`, `planning.js` | Navigation, interaction, study and planning functionality |
@@ -47,7 +47,7 @@ Pricing is proposed for planning purposes. Final scope, costs and service availa
 | `sitemap.xml`, `robots.txt` | Search engine discovery |
 | `tests/`, `.github/workflows/` | Automated release checks |
 
-Legacy `work.html`, `faq.html` and `resources.html` URLs redirect to consolidated content. All Life resources are on `life.html`.
+Legacy `work.html`, `faq.html` and `resources.html` URLs redirect to consolidated content. Old study filenames redirect to the descriptive study URLs, preserving lesson anchors and query strings. Browser-saved progress continues to use the original study identifiers. All Life resources are on `life.html`.
 
 ## Local development
 
@@ -105,3 +105,7 @@ Test Digital, Restore and Life separately using nonsensitive test details. Confi
 ### Portfolio and image accuracy
 
 The two Digital portfolio images are WebP copies of actual homepage screenshots taken December 22, 2026. Each card links to the corresponding public website. Update the screenshot and its caption when refreshing a preview. The service imagery is conceptual artwork, not evidence of completed work, endorsements or results. Add Restore project photos only when genuine images are available and permission to display them is confirmed. About Joseph uses his public portfolio as its source; verify any additional credentials, affiliations or claims before publishing.
+
+### Far Above 5.0 review
+
+A shared color-matched atmospheric material system uses new optimized symbolic photographs, restrained light and glass effects, and heading-only dimensional overlays. The twelve paired pillar/standard nodes link to accessible details and illuminate related pathways. Service card artwork and actual portfolio screenshots are preserved. Generated header imagery is illustrative and is not evidence of completed work.
