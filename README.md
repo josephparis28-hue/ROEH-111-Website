@@ -102,3 +102,8 @@ Automated checks supplement manual testing; they do not establish full accessibi
 Test Digital, Restore and Life separately using nonsensitive test details. Confirm submissions in Formspree and the notification inbox, both locally and on the published website. A Digital/Launch inquiry was recorded as delivered on December 7, 2026; Restore and Life delivery still require confirmation. Review service area, privacy practices and operational readiness before accepting customer information.
 
 Run `python tools/check_site.py` with Beautiful Soup and Node.js installed for local source checks. Review Lighthouse and accessibility results on desktop and mobile.
+
+
+### Portfolio and image accuracy
+
+The two Digital portfolio images are WebP copies of actual homepage screenshots taken December 22, 2026. Each card links to the corresponding public website. Update the screenshot and its caption when refreshing a preview. The service imagery is conceptual artwork, not evidence of completed work, endorsements or results. Add Restore project photos only when genuine images are available and permission to display them is confirmed. About Joseph uses his public portfolio as its source; verify any additional credentials, affiliations or claims before publishing.

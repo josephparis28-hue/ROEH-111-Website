@@ -34,12 +34,33 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
     }
     if(file==='digital.html'){
      assert.equal(await page.locator('.fa-demo').count(),0);
+     assert.equal(await page.locator('.digital-hero .art-label').innerText(),'Concept illustration');
+     const projects = page.locator('#our-work .portfolio-project');
+     assert.equal(await projects.count(),2);
+     assert.deepEqual(await projects.evaluateAll(links=>links.map(link=>link.href)),[
+      'https://josephparis28-hue.github.io/First-Webpage/',
+      'https://josephparis28-hue.github.io/Open-Door/'
+     ]);
+     for (const project of await projects.all()) {
+      assert.equal(await project.getAttribute('target'),'_blank');
+      assert.match(await project.getAttribute('rel'),/noopener/);
+      await project.scrollIntoViewIfNeeded();
+      await project.locator('img').evaluate(img=>img.decode());
+      assert(await project.locator('img').evaluate(img=>img.naturalWidth>0));
+      assert.match(await project.locator('figcaption').innerText(),/Homepage screenshot/);
+     }
      await page.locator('#digital-planner input').first().check();
      assert.match(await page.locator('#digital-planner output').innerText(),/New website/);
      assert.match(await page.locator('#digital-planner a').getAttribute('href'),/estimate=/);
     }
+    if(file==='about.html'){
+     assert.match(await page.locator('#about-joseph').innerText(),/Lion Heart Church/);
+     assert.match(await page.locator('#about-joseph').innerText(),/Open Door Church website project/);
+     assert.equal(await page.locator('#about-joseph a[href*="First-Webpage"]').count(),2);
+    }
     if(file==='restore.html'){
      assert.equal(await page.locator('.fa-demo').count(),0);
+     assert.match(await page.locator('#our-work').innerText(),/Actual project photos will be added/);
      await page.locator('.restore-explorer button[data-area="2"]').click();
      assert.equal(await page.locator('[data-area-title]').innerText(),'Landscape');
      assert.equal(await page.locator('#restore-services .service-tile>.world-scene').count(),6);

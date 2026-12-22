@@ -2532,3 +2532,80 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
   .stage-actions {align-items:stretch;flex-direction:column;gap:.5rem}
   .stage-actions a {display:flex;justify-content:center;align-items:center;min-height:44px}
 }
+
+/* Actual project previews and clear disclosure of conceptual artwork. */
+.stage .art-label,.subhero .art-label{
+  display:inline-block;
+  font-size:.75rem;
+  line-height:1.5;
+  color:#fff;
+  background:#061923;
+  border:1px solid #c3a66e;
+  border-radius:4px;
+  padding:.18rem .55rem;
+}
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(1rem,3vw,2rem);
+}
+.portfolio-grid article{min-width:0}
+.portfolio-project{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  overflow:hidden;
+  border:1px solid #d2dce2;
+  border-radius:var(--radius);
+  background:var(--white);
+  box-shadow:var(--shadow);
+  color:var(--deep);
+  text-decoration:none;
+}
+.portfolio-project figure{
+  margin:0;
+  background:#061923;
+}
+.portfolio-project img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/10;
+  object-fit:contain;
+  object-position:center;
+}
+.portfolio-project figcaption{
+  padding:.5rem 1rem;
+  color:#f3f1eb;
+  background:#061923;
+  font-size:.78rem;
+}
+.portfolio-details{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:clamp(1.25rem,3vw,2rem);
+}
+.portfolio-details .portfolio-type{
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--teal-dark);
+  margin-bottom:.5rem;
+}
+.portfolio-details h3{margin-bottom:.65rem}
+.portfolio-details p{margin-bottom:1rem}
+.portfolio-visit{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  margin-top:auto;
+  font-weight:650;
+  color:var(--teal-dark);
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.portfolio-project:hover{border-color:var(--teal-dark);box-shadow:var(--shadow-lg)}
+.portfolio-project:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.portfolio-note{margin:1.5rem 0 0}
+@media(max-width:700px){.portfolio-grid{grid-template-columns:minmax(0,1fr)}}
