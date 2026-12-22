@@ -16,7 +16,7 @@ ROEH 111 brings three divisions together with one purpose: serving people throug
 | [Restore](https://josephparis28-hue.github.io/ROEH-111-Website/restore.html) | Repairs, property maintenance and improvements. |
 | [Life](https://josephparis28-hue.github.io/ROEH-111-Website/life.html) | Free Bible studies, reflections and resources for living by God's Word. |
 
-Our Twelve Pillars of Purpose and Seven Standards of Excellence guide how we work and serve.
+Our Twelve Pillars of Purpose express biblical principles, and our Twelve Standards of Excellence describe their practical application. Jesus Christ alone is the foundation. Each pillar and standard includes an NKJV Scripture reference linked to Blue Letter Bible.
 
 ## Website features
 
@@ -67,7 +67,7 @@ Open `http://localhost:8000` in a browser. VS Code Live Server is also suitable.
 
 Keep pricing and public inquiry settings in `config.js`. When changing prices, update the corresponding static HTML fallback values and service terms. Never store private credentials or account tokens in client-side code.
 
-Maintain consistent navigation, typography, Ocean Depth colors, spacing and accessible interactions across all pages. Preserve Scripture references, study content, the Twelve Pillars and Seven Standards when making presentation changes.
+Maintain consistent navigation, typography, Ocean Depth colors, spacing and accessible interactions across all pages. Preserve Scripture references, study content, the Twelve Pillars and Twelve Standards when making presentation changes.
 
 Study notes and reading progress are stored locally in the visitor's browser. Review the privacy page and verify inquiry delivery before accepting customer information.
 
