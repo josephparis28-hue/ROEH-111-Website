@@ -2384,7 +2384,7 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
   main > .section:not([aria-labelledby="far-above"]) .section-heading { gap:clamp(1rem,3vw,3rem); margin-bottom:clamp(1.5rem,3vw,3rem); }
   main > .section:not([aria-labelledby="far-above"]) .section-heading h2 { text-wrap:balance; line-height:1.15; }
   main > .section:not([aria-labelledby="far-above"]) .section-heading p { max-width:52ch; }
-  main > .section + .section:not([aria-labelledby="far-above"]) { border-top:1px solid #d3dfe7; }
+  main > .section + .section:not([aria-labelledby="far-above"]) { border-top:0; }
   main > .section:not([aria-labelledby="far-above"]) .fine-print { max-width:76ch; line-height:1.65; }
   .journey-card.division-card { border:1px solid #d3dfe7; border-radius:16px; padding:0; overflow:hidden; }
   .journey-card .journey-content { padding:clamp(1.25rem,3vw,2.5rem); align-self:center; }
@@ -2443,13 +2443,13 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
 }
 
 /* Shared planning surfaces */
-.planning-panel{display:grid;gap:1rem;padding:clamp(1rem,3vw,2rem);margin-block:1.25rem;border:1px solid #c3a66e;border-radius:16px;background:#f3f1eb;color:#061923}
+.planning-panel{display:grid;grid-template-columns:minmax(0,1fr);min-inline-size:0;gap:1rem;padding:clamp(1rem,3vw,2rem);margin-block:1.25rem;border:1px solid #c3a66e;border-radius:16px;background:#f3f1eb;color:#061923}
 .planning-panel fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.5rem;border:0;padding:0;margin:0}
 .planning-panel legend{font-weight:700;margin-bottom:.75rem}
-.planning-panel label{display:flex;align-items:center;gap:.65rem;min-height:44px}
+.planning-panel label{display:flex;align-items:center;gap:.65rem;min-height:44px;min-inline-size:0;overflow-wrap:anywhere}
 .planning-panel input[type=checkbox]{flex:0 0 20px;width:20px;min-width:20px;height:20px;box-sizing:border-box;margin:0;accent-color:#123d49}
 .planning-panel select{min-height:44px;max-width:100%;font:inherit;color:#061923;background:#fff;border:1px solid #527e85;border-radius:8px;padding:.5rem}
-.planning-panel output{display:block;color:#123d49;font-weight:600}
+.planning-panel output{display:block;min-inline-size:0;overflow-wrap:anywhere;color:#123d49;font-weight:600}
 .planning-panel .button{justify-self:start}
 
 /* Shared section hierarchy and interaction states. */
