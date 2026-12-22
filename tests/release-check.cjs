@@ -34,7 +34,7 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
     }
     if(file==='digital.html'){
      assert.equal(await page.locator('.fa-demo').count(),0);
-     assert.equal(await page.locator('.digital-hero .art-label').innerText(),'Concept illustration');
+     assert.equal(await page.locator('.digital-hero .art-label').count(),0);
      const projects = page.locator('#our-work .portfolio-project');
      assert.equal(await projects.count(),2);
      assert.deepEqual(await projects.evaluateAll(links=>links.map(link=>link.href)),[
