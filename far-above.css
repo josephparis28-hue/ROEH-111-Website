@@ -90,3 +90,23 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 
 /* Dimensional architectural materials */
 .purpose-columns span{background:linear-gradient(90deg,#8e8066,#f3f1eb 24%,#e8d8b0 55%,#a99b80 88%,#806744);box-shadow:3px 5px 8px #06192355,inset 0 3px #c3a66e,inset 0 -4px #c3a66e}.purpose-columns span.is-lit{background:linear-gradient(90deg,#c3a66e,#fff4ce,#e8d8b0);box-shadow:0 0 16px #e8d8b088}.standard-arm{filter:drop-shadow(2px 3px 2px #06192388)}.standard-arm.is-lit{filter:drop-shadow(0 0 6px #e8d8b0)}
+
+/* Living Network: consistent card rhythm and responsive artwork. */
+.living-network { width: min(100%, 560px); margin: 2rem auto 1rem; }
+.living-network svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 24px #0005); }
+.network-caption { text-align: center; font-size: .9rem; margin: 0 auto 2rem; }
+.purpose-architecture .purpose-standards { display: block; margin-block: 1.25rem 2rem; }
+.purpose-architecture .purpose-pillars, .purpose-architecture .purpose-standards ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem; align-items: start; margin: 1.25rem 0; }
+.purpose-architecture :is(.purpose-pillars,.purpose-standards) li { min-width: 0; padding: .85rem 1rem; border-radius: 10px; }
+.purpose-architecture .purpose-pillars { list-style: none; counter-reset: pillar; }
+.purpose-pillars li { counter-increment: pillar; }
+.purpose-pillars details { display: block; width: 100%; }
+.purpose-pillars summary::before { content: counter(pillar, decimal-leading-zero); color: #efd7a0; margin-inline: .35rem .65rem; }
+.purpose-architecture :is(.purpose-pillars,.purpose-standards) summary { min-height: 44px; font-weight: 700; overflow-wrap: anywhere; }
+.living-network .standard-arm.is-lit { filter: drop-shadow(0 0 6px #ffe3a0); }
+.living-network .standard-arm.is-lit path:first-child { fill: none; stroke: #fff1bc; stroke-width: 3; }
+.living-network .standard-arm.is-lit circle { fill: #fff1bc; }
+@media (max-width: 760px) { .purpose-architecture .purpose-pillars, .purpose-architecture .purpose-standards ul { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 480px) { .purpose-architecture .purpose-pillars, .purpose-architecture .purpose-standards ul { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) { .living-network.fa-arrived .standard-arm { animation: network-reveal .8s both; } @keyframes network-reveal { from { opacity: 0; } to { opacity: 1; } } }
+@media print { .living-network { display: none; } }
