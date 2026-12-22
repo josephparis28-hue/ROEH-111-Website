@@ -169,12 +169,10 @@
     scrollFrame = 0;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const progress = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
-    header?.classList.toggle('scrolled', window.scrollY > 24);
-    header?.style.setProperty('--reading-progress', String(progress));
-
-    chapterGroups.forEach(({ nav, links }) => {
-      if (!links.length) return;
-      const headerHeight = header?.getBoundingClientRect().height || 0;
+    // Read section geometry first to avoid forcing layout between DOM writes.
+    const headerHeight = header?.getBoundingClientRect().height || 0;
+    const selections = chapterGroups.map(({ nav, links }) => {
+      if (!links.length) return null;
       const chapterHeight = getComputedStyle(nav).position === 'sticky' ?
         nav.getBoundingClientRect().height : 0;
       const activationLine = headerHeight + chapterHeight + 40;
@@ -183,11 +181,20 @@
         if (item.section.getBoundingClientRect().top <= activationLine) active = item;
       }
       if (progress >= .995) active = links[links.length - 1];
+      return { links, active };
+    }).filter(Boolean);
+
+    header?.classList.toggle('scrolled', window.scrollY > 24);
+    header?.style.setProperty('--reading-progress', String(progress));
+    selections.forEach(({ links, active }) => {
       links.forEach(({ link, section }) => {
         const selected = link === active.link;
-        if (selected) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-        if (section.classList.contains('journey-card')) {
+        if (selected && link.getAttribute('aria-current') !== 'location') {
+          link.setAttribute('aria-current', 'location');
+        } else if (!selected && link.hasAttribute('aria-current')) {
+          link.removeAttribute('aria-current');
+        }
+        if (section.classList.contains('journey-card') && section.dataset.active !== String(selected)) {
           section.dataset.active = String(selected);
         }
       });
@@ -311,7 +318,7 @@
 
         if (restoreEstimateLink) {
           const notes = `Labor — ${hours} hours at ${money(rates.restoreHourly)}/hr with a ${money(rates.restoreMinimum)} minimum. ` +
-            `Materials — ${money(supplierCost)} plus 15%. Estimated cost before tax and extras — ${money(total)}. Monthly care — ${money(monthly)}.`;
+            `Materials — ${money(supplierCost)} plus ${Math.round((rates.materialMultiplier - 1) * 100)}%. Estimated cost before tax and extras — ${money(total)}. Monthly care — ${money(monthly)}.`;
           restoreEstimateLink.href = estimateHref('Restore', notes);
         }
       }
@@ -389,7 +396,7 @@
   }
 
   const estimateSummary = (prefill.get('estimate') || '').slice(0, 500);
-  const estimateDivision = ['Digital', 'Restore'].includes(division.value) &&
+  let estimateDivision = ['Digital', 'Restore'].includes(division.value) &&
     estimateSummary ? division.value : null;
   const estimateContext = $('#estimate-context');
   const estimateField = $('#planning-estimate');
@@ -420,6 +427,11 @@
       subjectField.value = 'ROEH 111 — ' + (division.value || 'General') + ' inquiry';
     }
 
+    // A prepared message belongs to the branch that generated it.
+    preparedArea.hidden = true;
+    preparedText.value = '';
+    emailLink.hidden = true;
+    emailLink.removeAttribute('href');
     status.textContent = '';
     status.removeAttribute('data-kind');
   };
@@ -515,8 +527,11 @@
         }
 
         form.reset();
+        estimateDivision = null;
+        const cleanUrl = new URL(window.location.href);
+        ['division', 'package', 'estimate'].forEach(key => cleanUrl.searchParams.delete(key));
+        window.history.replaceState(null, '', cleanUrl);
         updateBranch();
-        preparedArea.hidden = true;
         status.dataset.kind = 'success';
         status.textContent =
           'Your inquiry was accepted by Formspree. Thank you! We will review it once received.';

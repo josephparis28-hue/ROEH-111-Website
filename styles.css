@@ -453,6 +453,11 @@ p {
   align-items: center;
 }
 
+#about-joseph .split-feature,
+#about-natalie .split-feature {
+  align-items: start;
+}
+
 .split-feature>div>p {
   font-size: 1rem;
 }

@@ -37,11 +37,11 @@ Pricing is proposed for planning purposes. Final scope, costs and service availa
 | `index.html` | Homepage |
 | `digital.html`, `restore.html`, `life.html` | Division pages |
 | `pricing.html`, `contact.html` | Estimates and inquiries |
-| `about.html` | Organization and purpose |
+| `about.html` | Organization, co-owners Joseph and Natalie Paris, and purpose |
 | `studies.html`, `baptism.html`, `tongues.html`, `renew.html`, `deliverance.html`, `dreams.html`, `healing.html`, `prosperity.html`, `faith.html`, `kingdom.html`, `authority.html`, `prophecy.html` | Bible studies |
 | `privacy.html`, `404.html` | Privacy and missing-page information |
 | `styles.css`, `far-above.css`, `world.css`, `series.css`, `life-verses.css` | Shared design, motion and study styles |
-| `script.js`, `far-above.js`, `world.js`, `study-guide.js` | Navigation, interaction and study functionality |
+| `script.js`, `far-above.js`, `world.js`, `study-guide.js`, `planning.js` | Navigation, interaction, study and planning functionality |
 | `config.js` | Public pricing and inquiry configuration |
 | `assets/` | Branding and visual assets |
 | `sitemap.xml`, `robots.txt` | Search engine discovery |
@@ -85,7 +85,7 @@ Before publishing:
 - Check browser errors, performance and visual consistency.
 - Review the release checks, publish through the main branch and verify the live GitHub Pages website.
 
-Automated checks supplement manual testing; they do not establish full accessibility compliance or guarantee successful deployment.
+Lighthouse logs a warning when a page scores below 90 for performance. Its hosted-runner scores can vary, so inspect reports for regressions rather than relying only on a green workflow badge. Automated checks supplement manual testing; they do not establish full accessibility compliance or guarantee successful deployment.
 
 [GitHub Actions](https://github.com/josephparis28-hue/ROEH-111-Website/actions) · [Live website](https://josephparis28-hue.github.io/ROEH-111-Website/)
 
@@ -100,8 +100,6 @@ Automated checks supplement manual testing; they do not establish full accessibi
 ### Inquiry delivery checks
 
 Test Digital, Restore and Life separately using nonsensitive test details. Confirm submissions in Formspree and the notification inbox, both locally and on the published website. A Digital/Launch inquiry was recorded as delivered on December 7, 2026; Restore and Life delivery still require confirmation. Review service area, privacy practices and operational readiness before accepting customer information.
-
-Run `python tools/check_site.py` with Beautiful Soup and Node.js installed for local source checks. Review Lighthouse and accessibility results on desktop and mobile.
 
 
 ### Portfolio and image accuracy

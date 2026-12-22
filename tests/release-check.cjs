@@ -54,6 +54,15 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
      assert.match(await page.locator('#digital-planner a').getAttribute('href'),/estimate=/);
     }
     if(file==='about.html'){
+     assert.equal(await page.locator('#about-natalie h2').innerText(),'About Natalie Paris');
+     assert.match(await page.locator('#about-natalie').innerText(),/co-owner/i);
+     assert.equal(await page.locator('#about-natalie a[href*="/nkjv/phl/4/13/"]').count(),1);
+     if(width===1440){
+      for(const id of ['#about-joseph','#about-natalie']){
+       const top=await page.locator(id+' .split-feature').evaluate(el=>[...el.children].map(child=>child.getBoundingClientRect().top));
+       assert(Math.abs(top[0]-top[1])<2,'Owner profile panels should align at the top');
+      }
+     }
      assert.match(await page.locator('#about-joseph').innerText(),/Lion Heart Church/);
      assert.match(await page.locator('#about-joseph').innerText(),/Open Door Church website project/);
      assert.equal(await page.locator('#about-joseph a[href*="First-Webpage"]').count(),2);
@@ -71,14 +80,68 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
      assert(await page.locator('#property-checklist input').first().isChecked());
     }
     if(file==='life.html'){
+     const bounds=await page.locator('.life-hero .world-object').evaluate(el=>{const b=el.getBBox();return {x:b.x+b.width/2,y:b.y+b.height/2,height:b.height};});
+     assert(Math.abs(bounds.x-400)<1 && Math.abs(bounds.y-160)<2 && bounds.height>=200,'Life cross must be centered and prominent');
      assert.equal(await page.locator('#study-dashboard,#bible-studies,.world-study-map').count(),0);
      assert.equal(await page.locator('.resource-card>.world-scene').count(),12);
     }
     if(file==='index.html'){
+     const buttons=page.locator('.showcase-switcher button');
+     assert.equal(await buttons.count(),3);
+     for(const [i,kind] of ['digital','restore','life'].entries()){
+      await buttons.nth(i).click();
+      await page.waitForFunction(kind=>document.querySelector('.stage .world-scene')?.dataset.worldScene===kind && !document.getElementById('preview-'+kind).hidden,kind);
+      assert.equal(await buttons.nth(i).getAttribute('aria-pressed'),'true');
+      assert.equal(await page.locator('.showcase-panel:not([hidden])').count(),1);
+     }
+     const bounds=await page.locator('.stage .world-object').evaluate(el=>{const b=el.getBBox();return {x:b.x+b.width/2,y:b.y+b.height/2,height:b.height};});
+     assert(Math.abs(bounds.x-400)<1 && Math.abs(bounds.y-160)<2 && bounds.height>=200,'Homepage Life cross must match other overlays');
+     await buttons.first().click();
      assert.equal(await page.locator('.purpose-pillars details').count(),12);
      assert.equal(await page.locator('.purpose-pairs details').count(),12);
      await page.locator('.purpose-pairs summary').first().click();
      assert(await page.locator('.standard-arm').first().evaluate(el=>el.classList.contains('is-lit')));
+    }
+    if(file==='contact.html'){
+     for(const name of ['Digital','Restore','Life']){
+      await page.locator('#division').selectOption(name);
+      const branches=await page.locator('.branch-specific').evaluateAll(els=>els.map(el=>({name:el.dataset.visibleFor,hidden:el.hidden,disabled:[...el.querySelectorAll('input,select,textarea')].every(field=>field.disabled)})));
+      for(const branch of branches){
+       assert.equal(branch.hidden,branch.name!==name);
+       assert.equal(branch.disabled,branch.name!==name);
+      }
+     }
+     assert.deepEqual(await page.locator('#life-topic option').evaluateAll(options=>options.map(option=>option.textContent.trim()).filter(v=>v!=='Choose an option')),['Baptism','Holy Spirit','Tongues','Deliverance','Dreams','Healing']);
+     if(width===390 && reducedMotion==='reduce'){
+      // Intercept the provider: no actual inquiry is sent during tests.
+      let reject=true,posted='';
+      await page.route('https://formspree.io/f/**', async route=>{
+       posted=route.request().postData()||'';
+       await route.fulfill({status:reject?500:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{}'});
+      });
+      await page.goto('http://127.0.0.1:8080/contact.html?division=Digital&package=Launch&estimate=Automated%20test');
+      assert.equal(await page.locator('#project-type').inputValue(),'Launch');
+      assert.equal(await page.locator('#planning-estimate').inputValue(),'Automated test');
+      await page.locator('#full-name').fill('Automated test');
+      await page.locator('#email').fill('test@example.com');
+      await page.locator('#details').fill('Automated release test. No real inquiry.');
+      await page.locator('#privacy-consent').check();
+      await page.locator('#submit-btn').click();
+      await page.locator('#form-status[data-kind="error"]').waitFor();
+      assert.match(await page.locator('#prepared-text').inputValue(),/Automated release test/);
+      assert.match(posted,/planningEstimate/);
+      await page.locator('#division').selectOption('Restore');
+      assert(await page.locator('#prepared-area').isHidden());
+      assert(await page.locator('#planning-estimate').isDisabled());
+      await page.locator('#division').selectOption('Digital');
+      reject=false;
+      await page.locator('#submit-btn').click();
+      await page.locator('#form-status[data-kind="success"]').waitFor();
+      assert.equal(await page.locator('#full-name').inputValue(),'');
+      assert(!new URL(page.url()).searchParams.has('estimate'),'Submitted estimate should not reappear');
+      await page.locator('#division').selectOption('Digital');
+      assert(await page.locator('#planning-estimate').isDisabled());
+     }
     }
     if(await page.locator('#duration').count()){
      assert.equal(await page.locator('.trail a').count(),12);

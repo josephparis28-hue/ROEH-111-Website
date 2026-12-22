@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import subprocess
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOKS = dict(zip(
@@ -11,6 +12,8 @@ BOOKS = dict(zip(
     'gen exo lev num deu jos jdg rut 1sa 2sa 1ki 2ki 1ch 2ch ezr neh est job psa pro ecc sng isa jer lam eze dan hos joe amo oba jon mic nah hab zep hag zec mal mat mar luk jhn act rom 1co 2co gal eph phl col 1th 2th 1ti 2ti tit phm heb jas 1pe 2pe 1jo 2jo 3jo jde rev'.split(),
     strict=True,
 ))
+SITE = 'https://josephparis28-hue.github.io/ROEH-111-Website/'
+REDIRECTS = {'404.html', 'faq.html', 'resources.html', 'work.html'}
 ROLES = set('status group alert navigation presentation none img region search'.split())
 errors = []
 
@@ -24,8 +27,16 @@ class Page(HTMLParser):
         self.headings = self.references = self.readings = self.lessons = 0
         self.study = False
         self.anchor = None
+        self.canonical = None
+        self.description = self.viewport = False
         self.feed(path.read_text(encoding='utf-8'))
         self.close()
+        if not self.viewport:
+            self.error('Missing responsive viewport')
+        if self.path.name not in REDIRECTS:
+            expected = SITE + ('' if self.path.name == 'index.html' else self.path.name)
+            if self.canonical != expected or not self.description:
+                self.error('Missing or inconsistent canonical URL or description')
         if self.headings != 1:
             self.error('Expected one H1')
         if self.study and (self.readings, self.lessons) != (40, 12):
@@ -40,6 +51,17 @@ class Page(HTMLParser):
             if data['id'] in self.ids:
                 self.error(f"Duplicate ID {data['id']}")
             self.ids.add(data['id'])
+        if tag == 'meta':
+            if data.get('name') == 'description' and data.get('content'):
+                self.description = True
+            if data.get('name') == 'viewport' and 'width=device-width' in data.get('content', ''):
+                self.viewport = True
+        if tag == 'link' and data.get('rel') == 'canonical':
+            self.canonical = data.get('href')
+        if tag == 'a' and data.get('target') == '_blank' and 'noopener' not in data.get('rel', '').split():
+            self.error('New-tab link without noopener')
+        if tag == 'img' and 'alt' not in data:
+            self.error('Image without alt attribute')
         if tag == 'h1':
             self.headings += 1
         if tag == 'body':
@@ -91,6 +113,17 @@ for path, page in pages.items():
             errors.append(f'{path.name} — missing {link}')
         elif url.fragment and target in pages and url.fragment not in pages[target].ids:
             errors.append(f'{path.name} — missing anchor {link}')
+for sheet in ROOT.glob('*.css'):
+    for match in re.finditer(r"url\(\s*['\"]?([^'\"\)]+)['\"]?\s*\)", sheet.read_text(encoding='utf-8')):
+        link = match[1].strip()
+        url = urlsplit(link)
+        if not url.scheme and not url.netloc and url.path and not url.path.startswith('/') and not (sheet.parent / url.path).is_file():
+            errors.append(f'{sheet.name} — missing asset {link}')
+sitemap = ElementTree.parse(ROOT / 'sitemap.xml')
+listed = {element.text for element in sitemap.findall('.//{*}loc')}
+expected = {page.canonical for page in pages.values() if page.path.name not in REDIRECTS}
+if listed != expected:
+    errors.append('Sitemap does not match canonical content pages')
 if sum(page.study for page in pages.values()) != 12:
     errors.append('Expected 12 study pages')
 if errors:

@@ -112,12 +112,12 @@ const init=()=>{
   const box=document.createElement('div');box.className='world-scene';box.dataset.worldScene=kind;box.setAttribute('aria-hidden','true');
   const svg=make('svg',{viewBox:'0 0 800 320',preserveAspectRatio:'xMidYMid meet',focusable:'false'},box);
   if(header && page!=='index')svg.setAttribute('viewBox','160 0 480 320');
-  // Let the Bible photograph stand alone beneath a single small cross.
+  // Keep the single cross centered in the same visual field as the other hero overlays.
   if(header && kind==='life'){
    const cross=make('g',{class:'world-object'},svg);
    make('path',{
     d:'M-4 0 H4 V20 H24 V28 H4 V62 H-4 V28 H-24 V20 H-4 Z',
-    transform:page==='index'?'translate(565 34)':'translate(400 33)',
+    transform:'translate(400 58) scale(3.3)',
     fill:'#d9be88',stroke:'#f4dfb1','stroke-width':1.5
    },cross);
    return box;
