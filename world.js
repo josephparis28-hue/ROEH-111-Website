@@ -11,16 +11,6 @@ const init=()=>{
  // Header emblems use the same stone, metal and ink as the service models.
  // Card scenes below remain independent of these larger illustrations.
  const headerArt={
-  life({shape,line,gold}){
-   shape('M228 108 Q320 69 400 118 Q480 69 572 108 V241 Q483 209 400 257 Q317 209 228 241 Z');
-   for(const side of [-1,1]){
-    const x=n=>400+side*n;
-    shape(`M400 112 Q${x(62)} 66 ${x(156)} 92 V223 Q${x(70)} 199 400 244 Z`,'paper');
-    for(let i=0;i<4;i++)line(`M${x(24)} ${135+i*20} Q${x(78)} ${107+i*20} ${x(132)} ${118+i*20}`,i);
-   }
-   gold('M396 33 H404 V53 H424 V61 H404 V95 H396 V61 H376 V53 H396 Z');
-   gold('M431 222 L450 217 V263 L440 252 L431 266 Z');
-  },
   about({shape,line,gold}){
    shape('M248 227 L400 182 L552 227 V250 L400 295 L248 250 Z');
    line('M248 227 L400 272 L552 227 M400 272 V295');
@@ -122,6 +112,16 @@ const init=()=>{
   const box=document.createElement('div');box.className='world-scene';box.dataset.worldScene=kind;box.setAttribute('aria-hidden','true');
   const svg=make('svg',{viewBox:'0 0 800 320',preserveAspectRatio:'xMidYMid meet',focusable:'false'},box);
   if(header && page!=='index')svg.setAttribute('viewBox','160 0 480 320');
+  // Let the Bible photograph stand alone beneath a single small cross.
+  if(header && kind==='life'){
+   const cross=make('g',{class:'world-object'},svg);
+   make('path',{
+    d:'M-4 0 H4 V20 H24 V28 H4 V62 H-4 V28 H-24 V20 H-4 Z',
+    transform:page==='index'?'translate(565 34)':'translate(400 33)',
+    fill:'#d9be88',stroke:'#f4dfb1','stroke-width':1.5
+   },cross);
+   return box;
+  }
   const defs=make('defs',{},svg);
   const uid='world-'+(++sceneCount);
   const glow=make('radialGradient',{id:uid},defs);
