@@ -1,7 +1,7 @@
 name: Performance audit
 on:
   push:
-    branches: [main, far-above-overhaul]
+    branches: [main, far-above-overhaul, far-above-5-preview]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
           python3 -m http.server 8080 > /tmp/roeh-server.log 2>&1 &
           curl --retry 10 --retry-connrefused -fsS http://localhost:8080/ > /dev/null
           mkdir -p reports
-          for page in index digital restore life pricing about contact baptism studies tongues renew deliverance dreams healing prosperity faith kingdom authority prophecy privacy; do
+          for page in index digital restore life pricing about contact water-baptism receiving-the-holy-spirit speaking-in-tongues renewing-the-mind deliverance dreams divine-healing biblical-prosperity living-by-faith kingdom-of-heaven spiritual-authority end-time-prophecy privacy; do
             npx lighthouse "http://localhost:8080/$page.html" --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path="reports/$page.json"
           done
       - if: always()

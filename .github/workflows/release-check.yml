@@ -1,9 +1,9 @@
 name: Release checks
 on:
   push:
-    branches: [seated-far-above, main, far-above-overhaul]
+    branches: [seated-far-above, main, far-above-overhaul, far-above-5-preview]
   pull_request:
-    branches: [main, far-above-overhaul]
+    branches: [main, far-above-overhaul, far-above-5-preview]
 permissions:
   contents: read
 jobs:
