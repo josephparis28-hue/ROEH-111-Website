@@ -1,11 +1,11 @@
 // Each number selects a reading on the page. Keep the passages and questions in one place.
-function studyReadingPlans(pieces) {
+function studyReadingPlans(pieces, shortLessons = [2, 6, 11]) {
   const first = pieces.map(piece => piece[0]);
   return {
     7: [first.slice(0,2), first.slice(2,4), first.slice(4,6),
         first.slice(6,8), first.slice(8,10), [first[10]], [first[11]]],
     21: pieces.flatMap((piece, index) =>
-      piece.slice(0, [2, 6, 11].includes(index) ? 1 : 2).map(reading => [reading])),
+      piece.slice(0, shortLessons.includes(index) ? 1 : 2).map(reading => [reading])),
     40: pieces.flat().map(reading => [reading])
   };
 }
@@ -15,16 +15,19 @@ function studyReadingPlans(pieces) {
   if (!root) return;
   const articles = Array.from(root.querySelectorAll('article'));
   if (articles.length !== 12 || articles.some(article => !article.querySelector('.reading'))) return;
-  const paths = studyReadingPlans(articles.map(article => Array.from(article.querySelectorAll('.reading'))));
+  const study = document.body.dataset.study;
+  if (!study) return;
+  // Preserve the original Holy Spirit schedule and browser storage keys.
+  const spirit = study === 'spirit';
+  const pieces = articles.map(article => Array.from(article.querySelectorAll('.reading')));
+  const paths = studyReadingPlans(pieces, spirit ? [3, 5, 11] : undefined);
   const select = root.querySelector('#duration');
   const days = root.querySelector('#days');
   const meter = root.querySelector('progress');
   const status = root.querySelector('#count');
   if (!select || !days || !meter || !status || !root.querySelector('#plan')) return;
   if (Object.entries(paths).some(([n, plan]) => plan.length !== Number(n) || plan.some(day => !day.length || day.some(reading => !reading || !reading.querySelector('strong') || !reading.querySelector('p'))))) return;
-  const study = document.body.dataset.study;
-  if (!study) return;
-  const prefix = 'roeh.life.' + study + '.';
+  const prefix = spirit ? 'roeh.life.' : 'roeh.life.' + study + '.';
   function get(key) {
     try { return localStorage.getItem(key); } catch { return null; }
   }
@@ -60,7 +63,7 @@ function studyReadingPlans(pieces) {
     days.replaceChildren();
     let next;
     paths[n].forEach((readings, i) => {
-      const key = prefix + n + '.day.' + (i+1);
+      const key = spirit ? prefix + 'plan.' + n + '.' + i : prefix + n + '.day.' + (i+1);
       const row = document.createElement('details');
       const summary = document.createElement('summary');
       const list = document.createElement('ol');

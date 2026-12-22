@@ -14,22 +14,18 @@
   });
   const architecture = main.querySelector('.purpose-architecture');
   if (architecture) {
-    const pillars = [...architecture.querySelectorAll('.purpose-pillars details')];
-    const columns = [...architecture.querySelectorAll('.purpose-columns span')];
-    const sync = () => pillars.forEach((detail, i) => {
-      columns[i]?.classList.toggle('is-lit', detail.open || detail.matches(':focus-within'));
-    });
-    pillars.forEach(detail => {
-      detail.addEventListener('toggle', sync);
-      detail.addEventListener('focusin', sync);
-      detail.addEventListener('focusout', () => requestAnimationFrame(sync));
-    });
-    sync();
-    const standards = [...architecture.querySelectorAll('.purpose-standards details')];
-    const arms = [...architecture.querySelectorAll('.standard-arm')];
-    const syncStandards = () => standards.forEach((detail,i)=>arms[i]?.classList.toggle('is-lit',detail.open || detail.matches(':focus-within')));
-    standards.forEach(detail=>{detail.addEventListener('toggle',syncStandards);detail.addEventListener('focusin',syncStandards);detail.addEventListener('focusout',()=>requestAnimationFrame(syncStandards));});
-    syncStandards();
+    function connectDetails(group, artwork) {
+      const symbols = architecture.querySelectorAll(artwork);
+      architecture.querySelectorAll(group + ' details').forEach((detail, i) => {
+        const sync = () => symbols[i]?.classList.toggle('is-lit', detail.open || detail.matches(':focus-within'));
+        detail.addEventListener('toggle', sync);
+        detail.addEventListener('focusin', sync);
+        detail.addEventListener('focusout', () => requestAnimationFrame(sync));
+        sync();
+      });
+    }
+    connectDetails('.purpose-pillars', '.purpose-columns span');
+    connectDetails('.purpose-standards', '.standard-arm');
   }
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const observer = new IntersectionObserver(entries => {

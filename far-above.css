@@ -11,7 +11,6 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 @media(max-width:600px){main .section:not([aria-labelledby="far-above"]) h2{letter-spacing:-.02em}}
 @media print{main .section:not([aria-labelledby="far-above"]){padding-block:1rem}}
 
-
 .fa-kingdom{padding:var(--fa-space) 0;background:#071d2b;color:#f3f1eb;text-align:center}.fa-kingdom a{color:#e8d3a2;text-decoration:underline}.fa-kingdom p{max-width:65ch;margin:1rem auto}.fa-kingdom-art{height:clamp(9rem,25vw,18rem);position:relative;overflow:hidden;border-radius:1rem;background:linear-gradient(105deg,#07131e 10%,#123d49 48%,#c3a66e 100%);margin:2rem 0}.fa-kingdom-art span{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,#fff4c9 0%,transparent 45%)}
 @media(prefers-reduced-motion:no-preference){.fa-kingdom-art span{animation:fa-light 1.8s ease-out both}@keyframes fa-light{from{opacity:.55}to{opacity:1}}}
 
@@ -25,7 +24,6 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 .fa-chapter .section-heading p{max-inline-size:52ch}
 @media(max-width:760px){.fa-chapter .section-heading{grid-template-columns:1fr;align-items:start}}
 @media(prefers-reduced-motion:no-preference){.fa-intro.fa-arrived>p{animation:fa-intro-arrive .8s cubic-bezier(.2,.75,.25,1) both}@keyframes fa-intro-arrive{from{transform:translateY(12px)}to{transform:translateY(0)}}}
-
 
 /* Connect the hero, chapters and closing action without replacing hero artwork. */
 @media screen {
@@ -43,7 +41,7 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 .purpose-temple{max-width:850px;margin:2rem auto;filter:drop-shadow(0 12px 24px #0005)}
 .purpose-roof{height:clamp(24px,6vw,65px);background:linear-gradient(120deg,#8b7044,#e7d1a0,#a78b52);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .purpose-columns{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,1vw,12px);padding:8px 2%;border-top:5px solid #c3a66e}
-.purpose-columns span{height:clamp(65px,16vw,160px);background:linear-gradient(90deg,#806638,#e7d1a0 35%,#b69a62 65%,#6d5836);border-block:7px solid #c3a66e;transform-origin:bottom}
+.purpose-columns span{height:clamp(65px,16vw,160px);border-radius:3px;border-block:7px solid #c3a66e;transform-origin:bottom}
 .purpose-base{background:linear-gradient(90deg,#b99a61,#ecd7a6,#b99a61);color:#071d2b;text-align:center;padding:.8rem;font-weight:700;border-radius:0 0 5px 5px}
 .purpose-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;list-style-position:inside;padding:0;align-items:start}
 .purpose-pillars li{background:#123d49;border:1px solid #527e85;border-radius:10px;padding:.85rem;min-width:0}
@@ -53,12 +51,12 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 .purpose-pillars li:has(details[open]){border-color:#efd7a0;background:#164c52}
 .purpose-pillars p{font-size:.95rem;overflow-wrap:anywhere}
 .purpose-standards{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2fr);gap:2rem;align-items:center;margin-block:2rem}
-.purpose-core{aspect-ratio:1;max-width:210px;width:100%;margin:auto;display:grid;place-content:center;text-align:center;border:2px solid #c3a66e;border-radius:50%;box-shadow:0 0 45px #c3a66e33,inset 0 0 30px #c3a66e22;color:#efd7a0;font-size:clamp(1.4rem,3vw,2.4rem);font-weight:700}
+.purpose-core{aspect-ratio:1;max-width:320px;width:100%;margin:auto;display:grid;place-content:center;text-align:center;filter:drop-shadow(0 12px 22px #0006);color:#efd7a0;font-size:clamp(1.4rem,3vw,2.4rem);font-weight:700}
 .purpose-standards ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
 .purpose-standards li{display:flex;align-items:center;gap:.65rem;padding:.9rem;background:#123d49;border:1px solid #527e85;border-radius:8px;color:#f3f1eb;overflow-wrap:anywhere}
 .purpose-standards li span{color:#efd7a0;font-weight:700}
 .purpose-truth{border-top:1px solid #527e85;padding-top:2rem}
-@media(max-width:700px){.purpose-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.purpose-standards{grid-template-columns:1fr;gap:1rem}.purpose-core{max-width:125px}}
+@media(max-width:700px){.purpose-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.purpose-standards{grid-template-columns:1fr;gap:1rem}}
 @media(max-width:380px){.purpose-pillars,.purpose-standards ul{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){
  .purpose-standards li{transition:border-color .25s,background-color .25s}
@@ -68,7 +66,6 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 @media print{.purpose-architecture{background:white;color:black}.purpose-architecture :is(h2,h3,p,a,summary){color:black}.purpose-pillars li,.purpose-standards li{background:white;color:black}.purpose-temple,.purpose-core{display:none}}
 
 /* Shared graphic choreography and purpose interaction */
-.purpose-columns span.is-lit{background:linear-gradient(90deg,#b58b42,#fff1bc 45%,#e5c67c);box-shadow:0 0 18px #e7d1a088}
 .purpose-standards details{width:100%;min-width:0}
 .purpose-standards summary{cursor:pointer;min-height:44px;align-content:center;font-weight:600}
 .purpose-standards summary span{margin-right:.65rem}
@@ -84,15 +81,12 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 }
 
 /* Dimensional purpose architecture */
-.purpose-core{max-width:320px;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 12px 22px #0006)}
 .standard-arm{opacity:.68}.standard-arm.is-lit{opacity:1;filter:drop-shadow(0 0 7px #f8e6ad)}
 .standard-arm.is-lit path:first-child{fill:#fff1bc}
-.purpose-columns span{border-radius:3px;box-shadow:inset 3px 0 4px #fff3,inset -3px 0 4px #0004}
 .purpose-roof{filter:drop-shadow(0 5px 4px #0005)}
 .purpose-standards li{align-self:start}
 @media(prefers-reduced-motion:no-preference){.standard-arm{transition:opacity .35s,filter .35s}.purpose-standards.fa-arrived .purpose-core{animation:fa-graphic-arrive .85s both}}
 @media(max-width:700px){.purpose-core{max-width:240px}}
-
 
 /* Dimensional architectural materials */
 .purpose-columns span{background:linear-gradient(90deg,#8e8066,#f3f1eb 24%,#e8d8b0 55%,#a99b80 88%,#806744);box-shadow:3px 5px 8px #06192355,inset 0 3px #c3a66e,inset 0 -4px #c3a66e}.purpose-columns span.is-lit{background:linear-gradient(90deg,#c3a66e,#fff4ce,#e8d8b0);box-shadow:0 0 16px #e8d8b088}.standard-arm{filter:drop-shadow(2px 3px 2px #06192388)}.standard-arm.is-lit{filter:drop-shadow(0 0 6px #e8d8b0)}

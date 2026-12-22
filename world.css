@@ -1,16 +1,12 @@
 /* Interconnected visual world — symbolic geometry, not depictions of Heaven. */
 .world-hero{position:relative;isolation:isolate;overflow:hidden}
 .world-hero>.container{position:relative;z-index:2}
-.world-scene{position:relative;overflow:hidden;min-width:0;aspect-ratio:5/2;background:radial-gradient(ellipse at 50% 40%,#2d6871 0%,#123d49 35%,#071d2b 75%);color:#f3f1eb;pointer-events:none}
+.world-scene{position:relative;overflow:hidden;min-width:0;aspect-ratio:5/2;color:#f3f1eb;pointer-events:none}
 .world-hero>.world-scene{position:absolute;inset:0;aspect-ratio:auto;z-index:-1;opacity:.35;mask-image:linear-gradient(90deg,transparent 5%,#000 65%);background:transparent}
 .world-scene svg{width:100%;height:100%;display:block}
 .world-arch,.world-ray,.world-trace{fill:none;stroke:#e8d3a2;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .world-arch{opacity:.3;stroke-width:2}.world-ray{opacity:.2}.world-trace{stroke:#f8e6ad;stroke-width:2.2}.world-node,.world-solid{fill:#164c52;stroke:#e8d3a2;stroke-width:2}
 .world-depth{transform-origin:50% 50%;transform:scale(calc(1 + var(--world-scroll,0)*.12))}
-
-
-
-
 
 .study-foundation{border:1px solid #527e85;border-radius:16px;padding:clamp(1rem,3vw,2rem);margin-block:1.5rem;background:#f3f1eb;color:#071d2b}
 .study-foundation a{color:#164c52}
@@ -23,22 +19,16 @@
 @keyframes world-chapter{from{transform:translateY(8px)}to{transform:translateY(0)}}
 }
 @media(max-width:600px){.world-hero>.world-scene{opacity:.3;mask-image:none}}
-@media(prefers-reduced-motion:reduce){.world-scene *{animation:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.world-scene *{animation:none!important;transition:none!important}}
 @media print{.world-scene{display:none}}
 
-.world-object{filter:drop-shadow(0 0 5px #e8d3a255)}
 @media(prefers-reduced-motion:no-preference){@supports(view-transition-name:root){@view-transition{navigation:auto}}}
-
-.world-lesson-nav{padding:1rem;border:1px solid #c3a66e;border-radius:12px;margin-block:1rem;background:#f3f1eb;color:#123d49}.world-lesson-nav div{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}.world-lesson-nav a{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #527e85;border-radius:6px;color:#123d49;text-decoration:none}.world-lesson-nav a:hover,.world-lesson-nav a:focus-visible{background:#123d49;color:#fff}@media print{.world-lesson-nav{display:none}}
-
-
 
 /* Architectural visual foundation */
 .world-scene{background:radial-gradient(ellipse at 50% 32%,#426e70 0%,#123d49 38%,#061923 80%);border-radius:16px}
 .world-hero>.world-scene{border-radius:0}
 .world-arch{stroke:#c3a66e;opacity:.48}
 .world-ray{stroke:#e8d8b0;opacity:.25}
-.world-solid{fill:#123d49;stroke:#e8d8b0}
 .world-object{filter:drop-shadow(0 4px 7px #061923)}
 .restore-explorer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:center;margin-block:2rem;padding:clamp(1rem,3vw,2rem);background:#061923;color:#f3f1eb;border:1px solid #c3a66e;border-radius:20px}
 .restore-explorer h3,.restore-explorer p,.restore-explorer [data-area-description]{color:#f3f1eb;opacity:1}
@@ -57,7 +47,7 @@
 
 @media(prefers-reduced-motion:no-preference){.world-arrived:is(.service-tile,.planning-panel){animation:world-chapter .65s var(--ui-easing)}.world-arrived .world-object{animation:world-depth-arrive .9s ease-out both}@keyframes world-depth-arrive{from{transform:translateY(10px)}to{transform:translateY(0)}}}
 
-.world-foundation{filter:drop-shadow(0 5px 6px #061923)}.world-scene:not(.world-hero>.world-scene){border:1px solid #c3a66e}.world-solid{fill:var(--world-material,#123d49)}
+.world-foundation{filter:drop-shadow(0 5px 6px #061923)}.world-scene:not(.world-hero>.world-scene){border:1px solid #c3a66e}.world-solid{fill:var(--world-material,#123d49);stroke:#e8d8b0}
 @media(prefers-reduced-motion:no-preference){.world-arrived .world-foundation{animation:world-depth-arrive .65s ease-out both}}
 
 /* Keep the linework subtle over hero photos and gradients. */

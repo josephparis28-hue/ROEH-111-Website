@@ -229,166 +229,119 @@
   // ---------------------------------------------------------------------------
   // Price estimates (planning only; never binding customer quotations)
   // ---------------------------------------------------------------------------
-  const rates = window.ROEH_CONFIG?.pricing || {launch:350,personal:500,establish:750,elevate:1500,essential:49,advanced:99,complete:199,restoreMinimum:75,restoreHourly:50,restoreVisit:75,extraPage:199,copyPage:175,materialMultiplier:1.15};
-  const digitalTier = $('#digital-tier');
-  document.querySelectorAll('[data-rate]').forEach(el => {
-    const value = rates[el.dataset.rate];
-    if (typeof value !== 'number') return;
-    if (el.tagName === 'OPTION' && el.parentElement.id === 'digital-tier') el.value = String(value);
-    el.textContent = (el.dataset.prefix || '') + money(value) + (el.dataset.suffix || '');
-  });
-
-  // One calculation supplies both the displayed amount and inquiry notes.
-  const digitalEstimate = () => {
-    const pages = Math.max(0, Math.min(20, Number($('#extra-pages')?.value) || 0));
-    const copyPages = Math.max(0, Math.min(20, Number($('#copy-pages')?.value) || 0));
-    const care = Boolean($('#care-add')?.checked);
-    const monthly = care ? rates[$('#digital-care-plan')?.value || 'essential'] : 0;
-    const total = (Number(digitalTier?.value) || 0) +
-      pages * rates.extraPage + copyPages * rates.copyPage;
-    return { pages, copyPages, care, monthly, total };
-  };
-
-  const restoreEstimate = () => {
-    const hours = Math.max(0, Math.min(100, Number($('#restore-hours')?.value) || 0));
-    const supplierCost = Math.max(0, Math.min(100000, Number($('#restore-material')?.value) || 0));
-    const total = Math.max(rates.restoreMinimum, rates.restoreHourly * hours) + supplierCost * rates.materialMultiplier;
-    return { hours, supplierCost, total, monthly:rates[$('#restore-care-plan')?.value] || 0 };
-  };
-
-  // ---------------------------------------------------------------------------
-  // ROEH Life resource filters and print action
-  // ---------------------------------------------------------------------------
-  const resourceCards = $$('.resource-card');
-
-  if (resourceCards.length) {
-    const resourceCount = $('#resource-count');
-    const resourceEmpty = $('#resource-empty');
-    if (resourceCount) {
-      resourceCount.textContent =
-        `Showing ${resourceCards.length} of ${resourceCards.length} resources`;
-    }
-
-    $$('.filter-pill').forEach((button) => {
-      button.addEventListener('click', () => {
-        const topic = button.dataset.resourceFilter;
-
-        $$('.filter-pill').forEach((item) => {
-          const selected = item === button;
-          item.classList.toggle('is-active', selected);
-          item.setAttribute('aria-pressed', String(selected));
-        });
-
-        let shown = 0;
-        resourceCards.forEach((card) => {
-          const match = topic === 'all' || card.dataset.resourceCategory === topic;
-          card.hidden = !match;
-          if (match) {
-            shown++;
-          }
-        });
-
-        if (resourceCount) {
-          resourceCount.textContent =
-            `Showing ${shown} of ${resourceCards.length} resources`;
-        }
-        if (resourceEmpty) {
-          resourceEmpty.hidden = shown !== 0;
-        }
-      });
+  const rates = window.ROEH_CONFIG?.pricing;
+  if (rates) {
+    const digitalTier = $('#digital-tier');
+    document.querySelectorAll('[data-rate]').forEach(el => {
+      const value = rates[el.dataset.rate];
+      if (typeof value !== 'number') return;
+      if (el.tagName === 'OPTION' && el.parentElement.id === 'digital-tier') el.value = String(value);
+      el.textContent = (el.dataset.prefix || '') + money(value) + (el.dataset.suffix || '');
     });
 
-    $('#print-resources')?.addEventListener('click', () => window.print());
+    // One calculation supplies both the displayed amount and inquiry notes.
+    const digitalEstimate = () => {
+      const pages = Math.max(0, Math.min(20, Number($('#extra-pages')?.value) || 0));
+      const copyPages = Math.max(0, Math.min(20, Number($('#copy-pages')?.value) || 0));
+      const care = Boolean($('#care-add')?.checked);
+      const monthly = care ? rates[$('#digital-care-plan')?.value || 'essential'] : 0;
+      const total = (Number(digitalTier?.value) || 0) +
+        pages * rates.extraPage + copyPages * rates.copyPage;
+      return { pages, copyPages, care, monthly, total };
+    };
+
+    const restoreEstimate = () => {
+      const hours = Math.max(0, Math.min(100, Number($('#restore-hours')?.value) || 0));
+      const supplierCost = Math.max(0, Math.min(100000, Number($('#restore-material')?.value) || 0));
+      const total = Math.max(rates.restoreMinimum, rates.restoreHourly * hours) + supplierCost * rates.materialMultiplier;
+      return { hours, supplierCost, total, monthly:rates[$('#restore-care-plan')?.value] || 0 };
+    };
+
+    // ---------------------------------------------------------------------------
+    // Carry Digital and Restore calculator notes into a prefilled inquiry.
+    // ---------------------------------------------------------------------------
+    const digitalEstimateLink = $('#digital-estimate-link');
+    const restoreEstimateLink = $('#restore-estimate-link');
+    const tierLabels = {
+      [rates.launch]: 'Launch',
+      [rates.personal]: 'Personal',
+      [rates.establish]: 'Establish',
+      [rates.elevate]: 'Elevate'
+    };
+
+    const estimateHref = (divisionName, summary, packageName = '') => {
+      const params = new URLSearchParams({
+        division: divisionName,
+        estimate: summary
+      });
+
+      if (packageName) {
+        params.set('package', packageName);
+      }
+
+      return 'contact.html?' + params.toString();
+    };
+
+    // Update the visible totals and estimate links using one calculation per
+    // division. Keeping them together prevents mismatched quoted amounts.
+    const breakdown = (id, rows) => {
+      const node = $(id); if (!node) return;
+      node.replaceChildren(...rows.map(([label,value])=>{const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;row.append(dt,dd);return row;}));
+    };
+    const refreshEstimates = () => {
+      if (digitalTier) {
+        const pkg = tierLabels[digitalTier.value] || 'Custom project';
+        const { pages, copyPages, care, monthly, total } = digitalEstimate();
+        breakdown('#digital-breakdown', [['Package',money(Number(digitalTier.value))],['Additional pages',money(pages*rates.extraPage)],['Copywriting',money(copyPages*rates.copyPage)],['Monthly care',money(monthly)+'/month']]);
+        const totalOutput = $('#digital-total');
+        if (totalOutput) totalOutput.textContent = money(total);
+
+        if (digitalEstimateLink) {
+          const notes = `${pkg} package. Extra pages — ${pages}. Pages with copywriting — ${copyPages}. ` +
+            `Monthly care — ${care ? money(monthly)+'/month' : 'none'}. Estimated one-time cost before tax and third-party fees — ${money(total)}.`;
+          digitalEstimateLink.href = estimateHref('Digital', notes, pkg);
+        }
+      }
+
+      if ($('#restore-hours')) {
+        const { hours, supplierCost, total, monthly } = restoreEstimate();
+        breakdown('#restore-breakdown',[['Labor',money(Math.max(rates.restoreMinimum,hours*rates.restoreHourly))],['Materials including handling',money(supplierCost*rates.materialMultiplier)],['Monthly care',money(monthly)+'/month']]);
+        const totalOutput = $('#restore-total');
+        if (totalOutput) totalOutput.textContent = money(total);
+
+        if (restoreEstimateLink) {
+          const notes = `Labor — ${hours} hours at ${money(rates.restoreHourly)}/hr with a ${money(rates.restoreMinimum)} minimum. ` +
+            `Materials — ${money(supplierCost)} plus 15%. Estimated cost before tax and extras — ${money(total)}. Monthly care — ${money(monthly)}.`;
+          restoreEstimateLink.href = estimateHref('Restore', notes);
+        }
+      }
+    };
+
+    const watchCalculator = (fields, output) => {
+      fields.filter(Boolean).forEach((element) => {
+        element.addEventListener('input', () => {
+          refreshEstimates();
+          highlightEstimate(output);
+        });
+      });
+    };
+
+    refreshEstimates();
+    const estimateFields={digital:['digital-tier','extra-pages','copy-pages','care-add','digital-care-plan'],restore:['restore-hours','restore-material','restore-care-plan']};
+    Object.keys(estimateFields).forEach(kind=>{
+      const fields=estimateFields[kind].map(id=>document.getElementById(id)).filter(Boolean);
+      watchCalculator(fields, document.getElementById(kind + '-total'));
+      const status=document.getElementById(kind+'-estimate-status');
+      if(!fields.length||!status)return;
+      const key='roeh-estimate-'+kind;
+      document.querySelector('[data-save-estimate="'+kind+'"]')?.addEventListener('click',()=>{try{localStorage.setItem(key,JSON.stringify(fields.map(el=>el.type==='checkbox'?el.checked:el.value)));status.textContent='Estimate saved on this device.';}catch{status.textContent='Unable to save on this device.';}});
+      document.querySelector('[data-load-estimate="'+kind+'"]')?.addEventListener('click',()=>{try{const saved=JSON.parse(localStorage.getItem(key));if(!Array.isArray(saved)){status.textContent='No saved estimate.';return;}fields.forEach((el,i)=>{if(el.type==='checkbox')el.checked=Boolean(saved[i]);else if(saved[i]!=null)el.value=saved[i];});refreshEstimates();status.textContent='Saved selections restored at current rates.';}catch{status.textContent='Unable to restore estimate.';}});
+      document.querySelector('[data-print-estimate="'+kind+'"]')?.addEventListener('click',()=>window.print());
+    });
+
+  } else if ($("#digital-tier")) {
+    document.querySelectorAll("#digital-total, #restore-total").forEach(el => { el.textContent = "Rates unavailable. Reload to try again."; });
   }
-
-  // ---------------------------------------------------------------------------
-  // Carry Digital and Restore calculator notes into a prefilled inquiry.
-  // ---------------------------------------------------------------------------
-  const digitalEstimateLink = $('#digital-estimate-link');
-  const restoreEstimateLink = $('#restore-estimate-link');
-  const tierLabels = {
-    [rates.launch]: 'Launch',
-    [rates.personal]: 'Personal',
-    [rates.establish]: 'Establish',
-    [rates.elevate]: 'Elevate'
-  };
-
-  const estimateHref = (divisionName, summary, packageName = '') => {
-    const params = new URLSearchParams({
-      division: divisionName,
-      estimate: summary
-    });
-
-    if (packageName) {
-      params.set('package', packageName);
-    }
-
-    return 'contact.html?' + params.toString();
-  };
-
-  // Update the visible totals and estimate links using one calculation per
-  // division. Keeping them together prevents mismatched quoted amounts.
-  const breakdown = (id, rows) => {
-    const node = $(id); if (!node) return;
-    node.replaceChildren(...rows.map(([label,value])=>{const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;row.append(dt,dd);return row;}));
-  };
-  const refreshEstimates = () => {
-    if (digitalTier) {
-      const pkg = tierLabels[digitalTier.value] || 'Custom project';
-      const { pages, copyPages, care, monthly, total } = digitalEstimate();
-      breakdown('#digital-breakdown', [['Package',money(Number(digitalTier.value))],['Additional pages',money(pages*rates.extraPage)],['Copywriting',money(copyPages*rates.copyPage)],['Monthly care',money(monthly)+'/month']]);
-      const totalOutput = $('#digital-total');
-      if (totalOutput) totalOutput.textContent = money(total);
-
-      if (digitalEstimateLink) {
-        const notes = `${pkg} package. Extra pages — ${pages}. Pages with copywriting — ${copyPages}. ` +
-          `Monthly care — ${care ? money(monthly)+'/month' : 'none'}. Estimated one-time cost before tax and third-party fees — ${money(total)}.`;
-        digitalEstimateLink.href = estimateHref('Digital', notes, pkg);
-      }
-    }
-
-    if ($('#restore-hours')) {
-      const { hours, supplierCost, total, monthly } = restoreEstimate();
-      breakdown('#restore-breakdown',[['Labor',money(Math.max(rates.restoreMinimum,hours*rates.restoreHourly))],['Materials including handling',money(supplierCost*rates.materialMultiplier)],['Monthly care',money(monthly)+'/month']]);
-      const totalOutput = $('#restore-total');
-      if (totalOutput) totalOutput.textContent = money(total);
-
-      if (restoreEstimateLink) {
-        const notes = `Labor — ${hours} hours at ${money(rates.restoreHourly)}/hr with a ${money(rates.restoreMinimum)} minimum. ` +
-          `Materials — ${money(supplierCost)} plus 15%. Estimated cost before tax and extras — ${money(total)}. Monthly care — ${money(monthly)}.`;
-        restoreEstimateLink.href = estimateHref('Restore', notes);
-      }
-    }
-  };
-
-  const watchCalculator = (fields, output) => {
-    fields.filter(Boolean).forEach((element) => {
-      element.addEventListener('input', () => {
-        refreshEstimates();
-        highlightEstimate(output);
-      });
-    });
-  };
-
-  watchCalculator(
-    [digitalTier, $('#extra-pages'), $('#copy-pages'), $('#care-add'), $('#digital-care-plan')],
-    $('#digital-total')
-  );
-  watchCalculator(
-    [$('#restore-hours'), $('#restore-material'), $('#restore-care-plan')],
-    $('#restore-total')
-  );
-  refreshEstimates();
-  const estimateFields={digital:['digital-tier','extra-pages','copy-pages','care-add','digital-care-plan'],restore:['restore-hours','restore-material','restore-care-plan']};
-  ['digital','restore'].forEach(kind=>{
-    const fields=estimateFields[kind].map(id=>document.getElementById(id)).filter(Boolean);
-    const status=document.getElementById(kind+'-estimate-status');
-    if(!fields.length||!status)return;
-    const key='roeh-estimate-'+kind;
-    document.querySelector('[data-save-estimate="'+kind+'"]')?.addEventListener('click',()=>{try{localStorage.setItem(key,JSON.stringify(fields.map(el=>el.type==='checkbox'?el.checked:el.value)));status.textContent='Estimate saved on this device.';}catch{status.textContent='Unable to save on this device.';}});
-    document.querySelector('[data-load-estimate="'+kind+'"]')?.addEventListener('click',()=>{try{const saved=JSON.parse(localStorage.getItem(key));if(!Array.isArray(saved)){status.textContent='No saved estimate.';return;}fields.forEach((el,i)=>{if(el.type==='checkbox')el.checked=Boolean(saved[i]);else if(saved[i]!=null)el.value=saved[i];});refreshEstimates();status.textContent='Saved selections restored at current rates.';}catch{status.textContent='Unable to restore estimate.';}});
-    document.querySelector('[data-print-estimate="'+kind+'"]')?.addEventListener('click',()=>window.print());
-  });
 
   // ---------------------------------------------------------------------------
   // Branch-specific contact inquiries and Formspree submissions

@@ -57,9 +57,22 @@ const fs = require('node:fs');
      assert(await page.locator('.standard-arm').first().evaluate(el=>el.classList.contains('is-lit')));
     }
     if(await page.locator('#duration').count()){
+     assert.equal(await page.locator('.trail a').count(),12);
+     assert.equal(await page.locator('.guide article .reading').count(),40);
+     assert.equal(await page.locator('.guide article [data-save]').count(),12);
      for(const n of ['7','21','40']){
       await page.locator('#duration').selectOption(n);
       assert.equal(await page.locator('#days > details').count(),Number(n),'Reading plan length');
+     }
+     if(width===390 && reducedMotion==='reduce'){
+      await page.locator('#days input').first().check();
+      await page.locator('.guide article details summary').first().click();
+      await page.locator('.guide textarea').first().fill('Release check');
+      await page.locator('.guide [data-save]').first().click();
+      await page.reload();
+      assert.equal(await page.locator('#duration').inputValue(),'40');
+      assert(await page.locator('#days input').first().isChecked());
+      assert.equal(await page.locator('.guide textarea').first().inputValue(),'Release check');
      }
     }
     if(file==='pricing.html'){

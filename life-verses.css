@@ -4,11 +4,6 @@
   background: #fff9ed;
   border-left: 3px solid #ad7930;
 }
-.life-verse p, .service-tile .life-verse p, .resource-card .life-verse p {
-  margin: 0 0 .5rem;
-  color: #102b42;
-  font: 1.18rem/1.5 Georgia, serif;
-}
 .life-verse a {
   color: #075f54;
   font-size: .94rem;
@@ -17,4 +12,3 @@
 }
 .life-verse a:hover { color: #694708; }
 .life-verse, .resource-card { break-inside: avoid; }
-.resource-grid + .no-results + .fine-print { margin-top: 1.5rem; }
