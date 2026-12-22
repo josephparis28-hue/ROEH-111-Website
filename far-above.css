@@ -30,13 +30,11 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 /* Connect the hero, chapters and closing action without replacing hero artwork. */
 @media screen {
  .fa-chapter::after{margin:clamp(1rem,3vw,2rem) auto 0}
- .fa-kingdom{background:#071d2b;color:#f3f1eb}
+
  .fa-kingdom .eyebrow{color:#e8d3a2}
  .fa-kingdom #kingdom-journey,.fa-kingdom p{color:#f3f1eb}
- .fa-chapter .section-heading{align-items:start}
-}
-@media(max-width:760px){.fa-chapter .section-heading{align-items:start}}
 
+}
 /* Architecture of Purpose */
 .purpose-architecture{background:radial-gradient(ellipse at 50% 20%,#174653,#071d2b 65%);color:#f3f1eb;padding-block:clamp(3rem,7vw,7rem)}
 .purpose-architecture :is(h2,h3,p){color:#f3f1eb}
