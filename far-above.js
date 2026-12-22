@@ -14,18 +14,22 @@
   });
   const architecture = main.querySelector('.purpose-architecture');
   if (architecture) {
-    function connectDetails(group, artwork) {
-      const symbols = architecture.querySelectorAll(artwork);
-      architecture.querySelectorAll(group + ' details').forEach((detail, i) => {
-        const sync = () => symbols[i]?.classList.toggle('is-lit', detail.open || detail.matches(':focus-within'));
+    const pillars = [...architecture.querySelectorAll('.purpose-pillars details')];
+    const standards = [...architecture.querySelectorAll('.purpose-standards details')];
+    const pairing = [0,2,5,10,1,11,8,6,4,9,7,3];
+    const symbols = [...architecture.querySelectorAll('.living-network .standard-arm')];
+    if (symbols.length === 12) {
+      const sync = () => symbols.forEach((symbol, i) => {
+        const related = [standards[i], pillars[pairing.indexOf(i)]];
+        symbol.classList.toggle('is-lit', related.some(detail => detail && (detail.open || detail.matches(':focus-within'))));
+      });
+      [...pillars, ...standards].forEach(detail => {
         detail.addEventListener('toggle', sync);
         detail.addEventListener('focusin', sync);
         detail.addEventListener('focusout', () => requestAnimationFrame(sync));
-        sync();
       });
+      sync();
     }
-    connectDetails('.purpose-pillars', '.purpose-columns span');
-    connectDetails('.purpose-standards', '.standard-arm');
   }
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const observer = new IntersectionObserver(entries => {
@@ -35,5 +39,5 @@
       observer.unobserve(entry.target);
     });
   }, {threshold: 0, rootMargin: '0px 0px -10% 0px'});
-  main.querySelectorAll('.fa-section-title, .fa-chapter, .fa-intro, .purpose-temple, .purpose-standards, .fa-kingdom-art').forEach(element => observer.observe(element));
+  main.querySelectorAll('.fa-section-title, .fa-chapter, .fa-intro, .living-network, .purpose-standards, .fa-kingdom-art').forEach(element => observer.observe(element));
 })();
