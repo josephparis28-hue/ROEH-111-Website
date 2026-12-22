@@ -2294,7 +2294,16 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
   .showcase-switcher :is(button, a), .journey-nav a, .page-chapters a, .journey-card {
     transition: background-color var(--ui-motion), color var(--ui-motion), border-color var(--ui-motion), box-shadow var(--ui-motion);
   }
-  .showcase-panel.is-entering, .section-heading.is-revealed, .journey-card.is-revealed, .subhero .container {
+  main :is(.showcase-panel.is-entering,.subhero .container) > .eyebrow {
+    animation: journey-enter .4s var(--ui-easing) both;
+  }
+  main :is(.showcase-panel.is-entering,.subhero .container) > :is(h1,h2) {
+    animation: journey-enter .7s .06s var(--ui-easing) both;
+  }
+  main :is(.showcase-panel.is-entering,.subhero .container) > p {
+    animation: journey-enter .6s .14s var(--ui-easing) both;
+  }
+  .showcase-panel.is-entering .stage-actions {
     animation: journey-enter 420ms var(--ui-easing) both;
   }
   @keyframes journey-enter {
@@ -2470,11 +2479,10 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
 }
 @media(prefers-reduced-motion:no-preference) {
 
-  .subhero::before { animation:camera 4.5s ease-out both; }
+  .subhero::before,.stage-background { animation:camera 1.2s ease-out both; }
   @keyframes camera { from { transform:scale(1.045); } to { transform:scale(1); } }
-  .showcase-panel.is-entering h2 em { animation:journey-enter .48s .06s both; }
   @view-transition { navigation:auto; }
-  ::view-transition-group(root) { animation-duration:.24s; }
+  ::view-transition-group(root) { animation-duration:.4s; }
   @supports (animation-timeline: scroll()) {
     @media (min-width:921px) {
       .subhero::before {
@@ -2552,7 +2560,7 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
 .stage[data-scene="digital"] [data-background="digital"],.stage[data-scene="restore"] [data-background="restore"],.stage[data-scene="life"] [data-background="life"]{opacity:1}
 .stage-backgrounds::after{content:"";position:absolute;inset:0;background:var(--hero-shade);pointer-events:none}
 .stage-inner{position:relative;z-index:1}
-@media(prefers-reduced-motion:no-preference){.stage-background{transition:opacity .65s ease-in-out}}
+@media(prefers-reduced-motion:no-preference){.stage-background{transition:opacity .55s ease-in-out}}
 @media(max-width:640px){.stage-background{background-position:65% center}.stage-backgrounds::after{background:linear-gradient(0deg,#071322fa 5%,#071322db 42%,#07132240 100%)}}
 @media print{.stage-backgrounds{display:none}}
 
@@ -2591,3 +2599,59 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
 .planning-panel select{min-height:44px;max-width:100%;font:inherit;color:#061923;background:#fff;border:1px solid #527e85;border-radius:8px;padding:.5rem}
 .planning-panel output{display:block;color:#123d49;font-weight:600}
 .planning-panel .button{justify-self:start}
+
+/* Shared section hierarchy and interaction states. */
+@media screen {
+  main :is(.section-heading,.cta-band) .eyebrow,
+  .guide article > .eyebrow {
+    display:flex;
+    align-items:center;
+    gap:.7rem;
+    line-height:1.5;
+  }
+  main :is(.section-heading,.cta-band) .eyebrow::before,
+  .guide article > .eyebrow::before {
+    content:"";
+    flex:0 0 2rem;
+    height:2px;
+    background:currentColor;
+    opacity:.72;
+  }
+  main .section > .container > h2, main .section-heading h2 {
+    margin-block:0 clamp(1.25rem,2.5vw,2rem);
+    text-wrap:balance;
+  }
+  main .section-heading h2 {margin-block:.65rem 0}
+  main :is(.service-tile,.resource-card,.value-grid article,.process-grid h3,.care-grid article,.price-preview-grid article) {
+    overflow-wrap:anywhere;
+  }
+  main :is(.service-tile,.resource-card,.value-grid,.process-grid,.care-grid,.price-preview-grid) h3 {
+    font-size:clamp(1.25rem,1.7vw,1.55rem);
+    line-height:1.22;
+    letter-spacing:-.025em;
+    text-wrap:balance;
+  }
+  .price-preview-grid article {display:flex;flex-direction:column;align-items:flex-start}
+  .price-preview-grid article>a:last-child,.resource-card>.text-link:last-child {
+    margin-top:auto;
+    padding-block-start:1rem;
+    line-height:1.45;
+  }
+  .page-chapters a[aria-current="location"] {box-shadow:inset 0 -2px var(--ink)}
+  .faq-card[open], .calc-card:focus-within, .planning-panel:focus-within {
+    border-color:var(--ink);
+  }
+  .faq-card[open] .faq-question {color:var(--ink)}
+  .pricing-table tbody tr:is(:hover,:focus-within) {background:#eaf4f2}
+  .cta-band {border-block-start:2px solid #c3a66e}
+  .cta-band h2 {line-height:1.12;letter-spacing:-.035em}
+}
+@media screen and (min-width:1051px) and (max-width:1199px) {
+  .page-chapters a {padding-inline:.6rem}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .page-chapters a,.faq-card,.calc-card,.planning-panel {
+    transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease;
+  }
+  .cta-band .button:focus-visible,.cta-band .button:hover {transform:translateY(-2px)}
+}

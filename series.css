@@ -9,7 +9,16 @@
 
 
 .guide{max-width:920px;padding-block:3rem;line-height:1.75}
-.guide h2{font-size:clamp(1.65rem,4vw,2.35rem);margin:.5em 0}
+.guide h2{font-size:clamp(1.65rem,4vw,2.35rem);margin:.5em 0;letter-spacing:-.035em}
+.guide article h2{font-family:Georgia,serif;font-weight:600}
+.guide article > .eyebrow{font-size:.78rem;letter-spacing:.12em}
+.guide article > .eyebrow + h2{margin-top:.6rem}
+.guide .reading:focus-within,.guide .reading:target{background:var(--life-soft);border-inline-start-color:var(--ink)}
+.guide #days details[open]{border-color:var(--ink)}
+.guide #days details:has(input:checked) summary{color:#075c50}
+@media screen and (prefers-reduced-motion:no-preference){
+ .guide article:target > h2{animation:journey-enter .45s ease-out both}
+}
 .guide h3{font-size:1.12rem;margin:1.4rem 0 .5rem}
 .guide a{color:#006557;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .guide article,#plan{padding:2rem 0;border-top:1px solid var(--border);margin-top:2rem}

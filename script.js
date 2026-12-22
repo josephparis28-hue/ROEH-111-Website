@@ -202,22 +202,6 @@
   window.addEventListener('load', queueReadingUpdate, { once: true });
   queueReadingUpdate();
 
-  // Animate headings/cards once as they enter the viewport. Content never
-  // starts hidden, even if an observer is unavailable or motion is disabled.
-  if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-revealed');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: .13 });
-    $$('.section-heading, .journey-card').forEach((element) => observer.observe(element));
-    prefersReducedMotion.addEventListener('change', (event) => {
-      if (event.matches) observer.disconnect();
-    });
-  }
-
   // ---------------------------------------------------------------------------
   // Feedback when a visitor changes a pricing calculator field
   // ---------------------------------------------------------------------------

@@ -17,7 +17,7 @@
 @media(prefers-reduced-motion:no-preference){
 .world-arrived .world-trace,.world-arrived .world-arch{stroke-dasharray:1200;animation:world-draw 1.8s ease-out both;animation-delay:calc(var(--i,0)*65ms)}
 .world-arrived .world-node,.world-arrived .world-solid{animation:world-form .8s ease-out both;animation-delay:calc(var(--i,0)*65ms);transform-box:fill-box;transform-origin:center}
- .world-arrived:is(.resource-card,.journey-card){animation:world-chapter .6s var(--ui-easing) both}
+ .world-arrived:is(.resource-card,.journey-card){animation:world-chapter .6s var(--ui-easing)}
 @keyframes world-draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
 @keyframes world-form{from{transform:scale(.8);opacity:.3}to{transform:scale(1);opacity:1}}
 @keyframes world-chapter{from{transform:translateY(8px)}to{transform:translateY(0)}}
@@ -55,7 +55,7 @@
 
 .resource-card>.world-scene,.service-tile>.world-scene{aspect-ratio: 16/7;margin-bottom:1rem;border-radius:10px}.resource-card>.world-scene svg,.service-tile>.world-scene svg{object-fit:contain}.service-tile:has(>.world-scene)>.service-symbol{display:none}
 
-@media(prefers-reduced-motion:no-preference){.world-arrived:is(.service-tile,.planning-panel){animation:world-chapter .65s var(--ui-easing) both}.world-arrived .world-object{animation:world-depth-arrive .9s ease-out both}@keyframes world-depth-arrive{from{transform:translateY(10px)}to{transform:translateY(0)}}}
+@media(prefers-reduced-motion:no-preference){.world-arrived:is(.service-tile,.planning-panel){animation:world-chapter .65s var(--ui-easing)}.world-arrived .world-object{animation:world-depth-arrive .9s ease-out both}@keyframes world-depth-arrive{from{transform:translateY(10px)}to{transform:translateY(0)}}}
 
 .world-foundation{filter:drop-shadow(0 5px 6px #061923)}.world-scene:not(.world-hero>.world-scene){border:1px solid #c3a66e}.world-solid{fill:var(--world-material,#123d49)}
 @media(prefers-reduced-motion:no-preference){.world-arrived .world-foundation{animation:world-depth-arrive .65s ease-out both}}
@@ -77,3 +77,85 @@
 .restore-explorer>.world-scene{aspect-ratio:5/2;background:transparent;border:0;border-radius:0}
 .restore-explorer .world-depth{transform:none}
 .restore-explorer [aria-live]{margin-top:1rem}
+
+/* The photo stays visible throughout. Movement ends with the scene at rest. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  .world-hero > .world-arrived .world-object {
+    animation:world-depth-arrive 1.4s var(--ui-easing) both;
+  }
+  .world-hero > .world-arrived .world-light {
+    transform-origin:center;
+    animation:light-settle 3.6s ease-out both;
+  }
+  .world-hero > .world-arrived .world-object > * {
+    transform-box:fill-box;
+    transform-origin:center;
+  }
+  .world-hero [data-world-scene="digital"] .world-solid {
+    animation:screen-on 1.15s calc(.12s + var(--i)*.16s) ease-out both;
+  }
+  .world-hero [data-world-scene="restore"] path[data-zone],
+  .world-hero [data-world-scene="about"] .world-object > path,
+  .world-hero [data-world-scene="privacy"] .world-object > path:not(.world-trace) {
+    animation:assemble .76s calc(var(--step)*85ms) var(--ui-easing) both;
+  }
+  .world-hero > .world-arrived[data-world-scene="life"] .world-object,
+  .world-hero :is([data-world-scene="kingdom"],[data-world-scene="deliverance"]) .world-gold {
+    animation:gold-light 3.4s ease-out both;
+  }
+  .world-hero [data-world-scene="pricing"] .world-trace,
+  .world-hero [data-world-scene="faith"] .world-trace {
+    animation-duration:1.4s;
+    animation-delay:calc(var(--step)*.16s);
+  }
+  .world-hero [data-world-scene="contact"] .world-paper {
+    animation:letter-open 1.25s var(--ui-easing) both;
+  }
+  .world-hero [data-world-scene="contact"] .world-trace {animation-delay:.55s}
+  .world-hero [data-world-scene="baptism"] .world-trace,
+  .world-hero [data-world-scene="tongues"] .world-trace {
+    animation:world-draw 1.6s ease-out both,ripple 2.6s ease-out both;
+    animation-delay:calc(var(--i)*.16s);
+  }
+  .world-hero :is([data-world-scene="studies"],[data-world-scene="tongues"],[data-world-scene="prosperity"]) .world-gold {
+    transform-origin:bottom center;
+    animation:sway 3s calc(var(--step)*65ms) ease-in-out both;
+  }
+  .world-hero [data-world-scene="renew"] .world-gold {
+    transform-origin:bottom center;
+    animation:leaf-open 1.4s .3s var(--ui-easing) both;
+  }
+  .world-hero [data-world-scene="deliverance"] .world-paper {
+    animation:open-doors 1.4s ease-out both;
+  }
+  .world-hero [data-world-scene="dreams"] .world-gold {
+    animation:starlight 2.9s calc(var(--step)*.18s) ease-in-out both;
+  }
+  .world-hero [data-world-scene="healing"] .world-ink {
+    animation:heart-pulse 1.55s .4s ease-in-out 2;
+  }
+  .world-hero > .world-arrived[data-world-scene="authority"] .world-object {
+    transform-box:fill-box;
+    transform-origin:25% 50%;
+    animation:key-turn 1.6s var(--ui-easing) both;
+  }
+  .world-hero [data-world-scene="prophecy"] .world-gold {
+    animation:beacon 3.6s ease-out both;
+  }
+  .world-arrived:is(.package,.value-grid article,.price-preview-grid article) {
+    animation:world-chapter .55s var(--ui-easing);
+  }
+  @keyframes light-settle {from{opacity:.48;transform:scale(.88)} to{opacity:1;transform:scale(1)}}
+  @keyframes screen-on {from{opacity:.35;transform:translateY(6px)} 65%{fill:#36848a} to{opacity:1;transform:none}}
+  @keyframes assemble {from{opacity:.32;transform:translateY(13px)} to{opacity:1;transform:none}}
+  @keyframes gold-light {from{opacity:.45} 48%{filter:drop-shadow(0 0 8px #ffd58e)} to{opacity:1;filter:none}}
+  @keyframes letter-open {from{transform:translateY(45px)} to{transform:none}}
+  @keyframes ripple {from{transform:scaleX(.74)} 60%{transform:scaleX(1.03)} to{transform:none}}
+  @keyframes sway {0%,100%{transform:none} 32%{transform:rotate(-3deg)} 70%{transform:rotate(2deg)}}
+  @keyframes leaf-open {from{transform:scale(.42)} to{transform:none}}
+  @keyframes open-doors {from{transform:scaleX(1.46)} to{transform:none}}
+  @keyframes starlight {0%,100%{opacity:1} 45%{opacity:.55;transform:translateY(-3px)}}
+  @keyframes heart-pulse {0%,100%{transform:none} 34%{transform:scale(1.032)}}
+  @keyframes key-turn {from{transform:rotate(-12deg)} to{transform:none}}
+  @keyframes beacon {0%,100%{filter:none} 50%{filter:drop-shadow(0 0 14px #ffcd75) brightness(1.25)}}
+}
