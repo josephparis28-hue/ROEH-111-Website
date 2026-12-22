@@ -63,6 +63,17 @@
 /* Keep the linework subtle over hero photos and gradients. */
 .world-hero>.world-scene :is(.world-trace,.world-node,.world-solid){stroke:#c8b48d}
 .world-hero>.world-scene :is(.world-arch,.world-ray){stroke:#bda87f}
+/* Keep interior header symbols clear of the title at every width. */
+.subhero.world-hero>.world-scene{
+ inset:clamp(92px,8vw,126px) max(var(--page-gutter),calc((100% - var(--container))/2)) 5% 53%;
+ mask-image:none;
+}
+@media(max-width:920px){
+ .subhero.world-hero>.world-scene{left:61%;right:0}
+}
+@media(max-width:640px){
+ .subhero.world-hero>.world-scene{inset:76px 0 auto;height:134px;opacity:.3}
+}
 .restore-explorer>.world-scene{aspect-ratio:5/2;background:transparent;border:0;border-radius:0}
 .restore-explorer .world-depth{transform:none}
 .restore-explorer [aria-live]{margin-top:1rem}

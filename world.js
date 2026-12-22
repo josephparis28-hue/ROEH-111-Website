@@ -8,10 +8,120 @@ const init=()=>{
  const studies=['baptism','studies','tongues','renew','deliverance','dreams','healing','prosperity','faith','kingdom','authority','prophecy'];
  const ns='http://www.w3.org/2000/svg';
  const make=(tag,attrs={},parent)=>{const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(parent)parent.append(e);return e;};
+ // Header emblems use the same stone, metal and ink as the service models.
+ // Card scenes below remain independent of these larger illustrations.
+ const headerArt={
+  life({shape,line,gold}){
+   shape('M228 108 Q320 69 400 118 Q480 69 572 108 V241 Q483 209 400 257 Q317 209 228 241 Z');
+   for(const side of [-1,1]){
+    const x=n=>400+side*n;
+    shape(`M400 112 Q${x(62)} 66 ${x(156)} 92 V223 Q${x(70)} 199 400 244 Z`,'paper');
+    for(let i=0;i<4;i++)line(`M${x(24)} ${135+i*20} Q${x(78)} ${107+i*20} ${x(132)} ${118+i*20}`,i);
+   }
+   gold('M396 33 H404 V53 H424 V61 H404 V95 H396 V61 H376 V53 H396 Z');
+   gold('M431 222 L450 217 V263 L440 252 L431 266 Z');
+  },
+  about({shape,line,gold}){
+   shape('M248 227 L400 182 L552 227 V250 L400 295 L248 250 Z');
+   line('M248 227 L400 272 L552 227 M400 272 V295');
+   shape('M306 207 L400 178 L494 207 V229 L400 257 L306 229 Z','paper');
+   gold('M382 38 H418 V88 H483 V121 H418 V218 L400 224 L382 218 V121 H317 V88 H382 Z');
+   line('M400 40 V222 M319 105 H481');
+  },
+  pricing({shape,line,gold}){
+   shape('M295 44 H458 L505 91 V266 H295 Z');
+   gold('M458 44 V91 H505 Z');
+   for(let i=0;i<3;i++){
+    const y=122+32*i;
+    line(`M319 ${y} l6 6 12 -14 M352 ${y} H412 M447 ${y} H481`,i);
+   }
+   line('M319 80 H404 M319 212 H481 M416 239 H481');
+  },
+  contact({shape,line,gold}){
+   shape('M252 126 L400 39 L548 126 V262 H252 Z');
+   shape('M299 156 V77 H501 V156 L400 222 Z','paper');
+   line('M331 109 H469 M331 133 H443 M331 157 H405');
+   shape('M252 126 L400 222 L548 126 V262 H252 Z');
+   line('M252 262 L366 200 M548 262 L434 200');
+   gold('M400 193 a20 20 0 1 0 0 40 a20 20 0 1 0 0 -40');
+  },
+  privacy({shape,line,gold}){
+   shape('M400 33 Q454 70 510 70 V144 Q510 225 400 281 Q290 225 290 144 V70 Q346 70 400 33 Z');
+   line('M400 54 Q437 80 492 86 V145 Q492 216 400 261 Q308 216 308 145 V86 Q363 80 400 54 Z');
+   line('M369 142 V123 a31 31 0 0 1 62 0 V142 M380 142 V123 a20 20 0 0 1 40 0 V142');
+   gold('M351 142 H449 V210 H351 Z');
+   shape('M396 180 a10 10 0 1 1 8 0 L408 196 H392 Z');
+  },
+  baptism({line,shape}){
+   shape('M400 34 C379 82 341 104 341 141 A59 59 0 0 0 459 141 C459 104 421 82 400 34 Z');
+   line('M360 135 Q355 165 390 181');
+   for(let i=0;i<3;i++)line(`M244 ${208+i*23} q39 -20 78 0 t78 0 t78 0 t78 0`,i);
+  },
+  studies({gold,shape}){
+   gold('M395 267 C255 227 365 127 324 96 Q364 108 371 157 Q406 86 389 31 Q469 94 437 174 Q478 149 469 107 C547 222 435 260 395 267 Z');
+   shape('M400 263 Q341 227 406 159 Q402 190 429 209 Q441 239 400 263 Z');
+  },
+  tongues({line,gold}){
+   for(let i=0;i<3;i++){
+    const x=304+i*96,y=i===1?35:70;
+    gold(`M${x} ${y} c45 54 37 89 0 99 c-43 -8 -36 -45 -16 -64 q9 18 15 16 q12 -19 1 -51 Z`);
+   }
+   for(let i=0;i<3;i++)line(`M235 ${201+i*18} C330 128 369 ${282+i*17} 469 ${201+i*18} S544 ${160+i*18} 565 ${201+i*18}`,i);
+  },
+  renew({shape,line,gold}){
+   shape('M342 265 V222 Q258 154 319 81 C387 0 510 67 496 145 L526 187 H491 L480 232 H426 V265 Z');
+   line('M400 207 Q370 169 355 134 M388 190 Q403 148 431 114');
+   gold('M375 167 Q315 162 325 104 Q385 110 375 167 Z M399 153 Q390 93 459 89 Q461 150 399 153 Z');
+  },
+  deliverance({shape,line,gold}){
+   shape('M269 261 V134 A131 100 0 0 1 531 134 V261 H487 V134 A87 67 0 0 0 313 134 V261 Z');
+   shape('M313 134 L373 154 V235 L313 261 Z M487 134 L427 154 V235 L487 261 Z','paper');
+   gold('M400 81 L406 103 L425 109 L406 115 L400 137 L394 115 L375 109 L394 103 Z');
+   line('M373 235 L332 283 M427 235 L468 283 M373 235 H427');
+  },
+  dreams({gold,line}){
+   gold('M429 43 A89 89 0 1 0 499 158 A82 82 0 0 1 429 43 Z');
+   for(const [x,y] of [[469,72],[517,116],[285,68],[265,172]])gold(`M${x} ${y-15} l4 11 10 4 -10 4 -4 11 -4 -11 -10 -4 10 -4 Z`);
+   line('M235 268 Q305 207 400 245 T565 236 M248 280 Q320 230 391 262');
+  },
+  healing({shape,line,gold}){
+   shape('M400 268 C345 224 231 142 291 78 Q346 21 400 95 Q454 21 509 78 C569 142 455 224 400 268 Z');
+   gold('M386 109 H414 V142 H448 V170 H414 V205 H386 V170 H352 V142 H386 Z');
+   line('M226 158 H294 L314 128 L331 188 L348 158 M452 158 H574');
+  },
+  prosperity({line,gold}){
+   for(const tilt of [-1,0,1]){
+    const x=400+tilt*80,y=tilt?83:42;
+    line(`M400 271 Q${x} 202 ${x} ${y+26}`);
+    gold(`M${x} ${y} q-19 24 0 43 q19 -19 0 -43 Z`);
+    for(let i=0;i<3;i++)gold(`M${x} ${y+69+30*i} q-31 -6 -33 -36 q30 6 33 36 q31 -6 33 -36 q-30 6 -33 36 Z`);
+   }
+  },
+  faith({shape,line,gold}){
+   shape('M201 258 L330 115 L365 149 L431 62 L596 258 Z');
+   gold('M365 149 L431 62 L504 149 L453 119 L428 150 L407 122 Z');
+   line('M431 64 V24 M416 38 H446 M384 262 Q337 226 422 212 T431 163');
+  },
+  kingdom({shape,gold,line}){
+   shape('M284 213 L244 87 L340 142 L400 51 L460 142 L556 87 L516 213 Z');
+   gold('M284 220 H516 V248 H284 Z M400 124 L421 164 L400 202 L379 164 Z');
+   line('M284 213 H516 M305 245 Q400 277 495 245');
+  },
+  authority({gold,line}){
+   gold('M373 176 A74 74 0 1 1 381 133 H554 V193 H523 V169 H494 V191 H462 V169 H377 Z M348 141 A40 40 0 1 0 268 141 A40 40 0 1 0 348 141 Z');
+   line('M367 159 H538 M300 55 V31 M261 64 L244 41 M340 64 L357 41');
+  },
+  prophecy({shape,line,gold}){
+   shape('M340 244 L349 102 H451 L460 244 Z M325 102 V64 H354 V82 H382 V64 H418 V82 H446 V64 H475 V102 Z');
+   gold('M383 168 V141 A17 17 0 0 1 417 141 V168 Z');
+   line('M232 276 Q400 214 568 276 M349 102 H451 M370 146 L220 119 M430 146 L580 119 M370 155 L220 188 M430 155 L580 188');
+  }
+ };
  let sceneCount=0;
- const scene=(kind)=>{
+ const scene=(kind,header=false)=>{
   const box=document.createElement('div');box.className='world-scene';box.dataset.worldScene=kind;box.setAttribute('aria-hidden','true');
   const svg=make('svg',{viewBox:'0 0 800 320',preserveAspectRatio:'xMidYMid meet',focusable:'false'},box);
+  if(header && page!=='index')svg.setAttribute('viewBox','160 0 480 320');
   const defs=make('defs',{},svg);
   const uid='world-'+(++sceneCount);
   const glow=make('radialGradient',{id:uid},defs);
@@ -32,7 +142,16 @@ const init=()=>{
   const art=make('g',{class:'world-object'},svg);
   const path=(d,i=0)=>make('path',{d,class:'world-trace',style:'--i:'+i},art);
   const circle=(x,y,r,i=0)=>make('circle',{cx:x,cy:y,r,class:'world-node',style:'--i:'+i},art);
-  if(kind==='digital'){for(let i=0;i<3;i++){make('rect',{x:245+i*100,y:90+i*25,width:180-i*50,height:115-i*15,rx:8,class:'world-solid',style:'--i:'+i,fill:'url(#'+uid+'-metal)'},art);path('M '+(260+i*100)+' '+(115+i*25)+' h '+(120-i*35),i);}}
+  if(header && Object.hasOwn(headerArt,kind)){
+   const shape=(d,material)=>make('path',{
+    d,fill:material?'url(#'+uid+'-stone)':'#0b3042',stroke:'#ead6a1','stroke-width':2,'fill-rule':'evenodd'
+   },art);
+   const gold=d=>make('path',{d,fill:'url(#'+uid+'-metal)',stroke:'#f2dfb3','stroke-width':2,'fill-rule':'evenodd'},art);
+   art.setAttribute('stroke-linejoin','round');
+   art.setAttribute('stroke-linecap','round');
+   headerArt[kind]({shape,gold,line:path});
+  }
+  else if(kind==='digital'){for(let i=0;i<3;i++){make('rect',{x:245+i*100,y:90+i*25,width:180-i*50,height:115-i*15,rx:8,class:'world-solid',style:'--i:'+i,fill:'url(#'+uid+'-metal)'},art);path('M '+(260+i*100)+' '+(115+i*25)+' h '+(120-i*35),i);}}
   else if(kind==='restore'){
    const poly=(d,fill,zone=1)=>make('path',{d,fill,stroke:'#c3a66e','stroke-width':1.5,'data-zone':zone},art);
    const wall='url(#'+uid+'-stone)';
@@ -66,7 +185,7 @@ const init=()=>{
   return box;
  };
  const hero=main.querySelector('.stage,.subhero');
- if(hero){const graphic=scene(page==='index'?'digital':page);hero.append(graphic);hero.classList.add('world-hero');if(page==='index'&&'MutationObserver'in window)new MutationObserver(()=>{const kind=hero.dataset.scene;if(kind&&graphic.dataset.worldScene!==kind){const next=scene(kind);graphic.replaceChildren(...next.childNodes);graphic.dataset.worldScene=kind;}}).observe(hero,{attributes:true,attributeFilter:['data-scene']});}
+ if(hero){const graphic=scene(page==='index'?'digital':page,true);hero.append(graphic);hero.classList.add('world-hero');if(page==='index'&&'MutationObserver'in window)new MutationObserver(()=>{const kind=hero.dataset.scene;if(kind&&graphic.dataset.worldScene!==kind){const next=scene(kind,true);graphic.replaceChildren(...next.childNodes);graphic.dataset.worldScene=kind;}}).observe(hero,{attributes:true,attributeFilter:['data-scene']});}
  if(studies.includes(page)){
  const guide=main.querySelector('.guide');const lessons=guide?[...guide.querySelectorAll('article[id^="piece-"]')].filter(a=>a.querySelector('h2')):[];
  if(lessons.length){const nav=document.createElement('nav');nav.className='world-lesson-nav';nav.setAttribute('aria-label','Study lesson navigation');const title=document.createElement('strong');title.textContent='Journey Through the Word';const links=document.createElement('div');lessons.forEach((article,i)=>{const a=document.createElement('a');a.href='#'+article.id;a.textContent=String(i+1).padStart(2,'0');a.setAttribute('aria-label',article.querySelector('h2').textContent);links.append(a);});nav.append(title,links);guide.prepend(nav);}
