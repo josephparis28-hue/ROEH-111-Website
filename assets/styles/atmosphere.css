@@ -42,21 +42,21 @@
  .fa-chapter .section-heading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:clamp(1rem,4vw,3rem);margin-block-end:clamp(1rem,3vw,2.5rem)}
  .fa-chapter .section-heading>*{min-width:0;margin-block:0}
  .fa-chapter .section-heading p{max-inline-size:52ch}
- .fa-chapter+.fa-chapter{border-block-start:1px solid var(--fa-edge)}
+ .fa-chapter+.fa-chapter{border-block-start:0}
  main :is(.journey-card,.service-tile,.resource-card,.price-preview-grid article,.care-grid article,.value-grid article,.planning-panel,.calc-card,.package,.faq-card,.study-foundation){background:linear-gradient(150deg,#fffffff5,#fffdf6dc);border:1px solid var(--fa-edge);border-radius:16px;box-shadow:0 12px 32px #12323d0b}
  main :is(.service-tile,.resource-card,.price-preview-grid article,.care-grid article,.value-grid article,.planning-panel,.calc-card){min-width:0}
  main :is(.resource-card,.service-tile)>.world-scene{border-radius:10px}
  .page-chapters{background:#f9faf7ed;border-color:var(--fa-edge)}
  .site-header.scrolled{background:#f9fbfaed;backdrop-filter:blur(10px)}
- .site-footer{background:radial-gradient(ellipse at 75% 0%,color-mix(in srgb,var(--fa-glow) 23%,var(--fa-night)),transparent 58%),linear-gradient(155deg,var(--fa-night),#061923);border-block-start:1px solid var(--fa-gold)}
- .cta-band{background:radial-gradient(ellipse at 86% 5%,color-mix(in srgb,var(--fa-glow) 26%,var(--fa-night)),transparent 65%),var(--fa-night);padding-block:clamp(2.5rem,5vw,4.5rem);border-block-start:1px solid var(--fa-gold)}
+ .site-footer{background:radial-gradient(ellipse at 75% 0%,color-mix(in srgb,var(--fa-glow) 23%,var(--fa-night)),transparent 58%),linear-gradient(155deg,var(--fa-night),#061923);border-block-start:0}
+ .cta-band{background:radial-gradient(ellipse at 86% 5%,color-mix(in srgb,var(--fa-glow) 26%,var(--fa-night)),transparent 65%),var(--fa-night);padding-block:clamp(2.5rem,5vw,4.5rem);border-block-start:0}
  .cta-band :is(h2,h3,p){color:#f4f7f4}
  .cta-band a:not(.button){color:#f8e3ad}
  .about-division-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
  .about-division-links a{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:.8rem 1rem;border:1px solid var(--fa-edge);border-radius:12px;background:#ffffffd9;color:var(--ink);font-weight:650;text-decoration:none}
  .about-division-links a:hover{text-decoration:underline}
  /* Heading photography and the branch feature images share a color-matched visual direction. */
- .stage,.subhero{background:var(--fa-night);border-block-end:1px solid #c3a66e8a}
+ .stage,.subhero{background:var(--fa-night);border-block-end:0}
  .subhero::before{--photo:var(--fa-hero);background:var(--fa-hero) 57% center / cover no-repeat}
  .stage-background[data-background="digital"]{background-image:url("../images/headers/hero-digital.webp")}
  .stage-background[data-background="restore"]{background-image:url("../images/headers/hero-restore.webp")}
@@ -185,4 +185,47 @@
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
  .branch-card-image{transition:transform .65s ease}
  .journey-card:hover .branch-card-image{transform:scale(1.035)}
+}
+
+/* Far Above — continuous atmospheric transitions and narrative typography. */
+@media screen {
+ :root{--flow-depth:clamp(2rem,6vw,5rem);--flow-strength:18%}
+ body[data-page] main{
+  background:radial-gradient(ellipse at 90% 15%,color-mix(in srgb,var(--fa-glow) 22%,transparent),transparent 42%),radial-gradient(ellipse at 10% 65%,color-mix(in srgb,var(--fa-glow) 16%,transparent),transparent 45%),linear-gradient(180deg,var(--fa-base),var(--fa-mist) 50%,var(--fa-base));
+ }
+ main .section:not(.purpose-architecture):not(.cta-band):not(.fa-kingdom){
+  position:relative;isolation:isolate;border-block:0;
+  background:radial-gradient(ellipse at 80% 50%,color-mix(in srgb,var(--fa-glow) var(--flow-strength),transparent),transparent 70%);
+ }
+ main .section:nth-of-type(even):not(.purpose-architecture):not(.cta-band):not(.fa-kingdom){
+  background:radial-gradient(ellipse at 20% 50%,color-mix(in srgb,var(--fa-glow) var(--flow-strength),transparent),transparent 70%);
+ }
+ main > :is(.stage,.subhero) + .section:not(.purpose-architecture):not(.cta-band):not(.fa-kingdom){
+  background:linear-gradient(to bottom,var(--fa-night),var(--fa-mist) var(--flow-depth),transparent);
+  padding-block-start:calc(var(--fa-space) + var(--flow-depth));
+ }
+ main > :is(.purpose-architecture,.fa-kingdom,.cta-band){
+  border-block:0;
+  box-shadow:0 calc(-1 * var(--flow-depth)) var(--flow-depth) calc(-1 * var(--flow-depth) / 2) color-mix(in srgb,var(--fa-night) 22%,transparent);
+ }
+ .site-footer{border-block-start:0}
+ main :is(.section,.pair-content,.study-foundation,.fa-kingdom) p{
+  text-indent:1.5em;line-height:1.8;overflow-wrap:break-word;
+ }
+ main :is(.section-heading,.journey-card,.service-tile,.resource-card,.planning-panel,.calc-card,.package,.faq-card,.stage,.subhero,.cta-band,form,.guide,.restore-explorer) p,
+ main p:is(.eyebrow,.network-caption,.caption){text-indent:0}
+}
+@media screen and (max-width:640px){
+ :root{--flow-depth:2.5rem;--flow-strength:12%}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ main .section:not(.purpose-architecture):not(.cta-band):not(.fa-kingdom){
+  background-size:110% 110%;
+  animation:fa-spiritual-flow 24s ease-in-out infinite alternate;
+ }
+ @keyframes fa-spiritual-flow{from{background-position:0 0}to{background-position:100% 100%}}
+ main > :is(.stage,.subhero) + .section{animation:none;background-size:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ main .section{animation:none!important}
 }
