@@ -73,7 +73,9 @@ Study notes and reading progress are stored locally in the visitor's browser. Re
 
 ## Testing and publishing
 
-GitHub Actions runs JavaScript syntax checks and automated Chromium checks at small-phone, mobile, tablet and desktop widths, with normal and reduced motion, including accessibility scans and pricing calculator checks.
+Run `python3 tools/check_site.py` with Python 3.10 or newer and Node installed. It checks internal links, IDs, Scripture destinations, study counts and JavaScript syntax.
+
+GitHub Actions runs these checks and automated Chromium checks at small-phone, mobile, tablet and desktop widths, with normal and reduced motion, including accessibility scans, calculator checks and study progress and journal tests.
 
 Before publishing:
 

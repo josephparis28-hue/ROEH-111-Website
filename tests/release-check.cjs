@@ -2,6 +2,9 @@ const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { execFileSync } = require('node:child_process');
+
+execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
 (async () => {
  const browser = await chromium.launch();
  const failures = [];
