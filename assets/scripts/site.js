@@ -7,15 +7,14 @@
  */
 (() => {
   const $ = (selector, parent = document) => parent.querySelector(selector);
-  const $$ = (selector, parent = document) => [
-    ...parent.querySelectorAll(selector)
-  ];
+  const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 
-  const money = (value) => Number(value).toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0
-  });
+  const money = (value) =>
+    Number(value).toLocaleString('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      maximumFractionDigits: 0
+    });
 
   const copyrightYear = $('#copyright-year');
   if (copyrightYear) {
@@ -96,7 +95,9 @@
       }
     });
     $$('.nav-more-links a', moreMenu).forEach((link) => {
-      link.addEventListener('click', () => { moreMenu.open = false; });
+      link.addEventListener('click', () => {
+        moreMenu.open = false;
+      });
     });
   }
 
@@ -158,10 +159,12 @@
   const header = $('.site-header');
   const chapterGroups = $$('[data-section-nav]').map((nav) => ({
     nav,
-    links: $$('a[href^="#"]', nav).map((link) => ({
-      link,
-      section: document.getElementById(link.hash.slice(1))
-    })).filter((item) => item.section)
+    links: $$('a[href^="#"]', nav)
+      .map((link) => ({
+        link,
+        section: document.getElementById(link.hash.slice(1))
+      }))
+      .filter((item) => item.section)
   }));
 
   let scrollFrame = 0;
@@ -171,18 +174,20 @@
     const progress = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
     // Read section geometry first to avoid forcing layout between DOM writes.
     const headerHeight = header?.getBoundingClientRect().height || 0;
-    const selections = chapterGroups.map(({ nav, links }) => {
-      if (!links.length) return null;
-      const chapterHeight = getComputedStyle(nav).position === 'sticky' ?
-        nav.getBoundingClientRect().height : 0;
-      const activationLine = headerHeight + chapterHeight + 40;
-      let active = links[0];
-      for (const item of links) {
-        if (item.section.getBoundingClientRect().top <= activationLine) active = item;
-      }
-      if (progress >= .995) active = links[links.length - 1];
-      return { links, active };
-    }).filter(Boolean);
+    const selections = chapterGroups
+      .map(({ nav, links }) => {
+        if (!links.length) return null;
+        const chapterHeight =
+          getComputedStyle(nav).position === 'sticky' ? nav.getBoundingClientRect().height : 0;
+        const activationLine = headerHeight + chapterHeight + 40;
+        let active = links[0];
+        for (const item of links) {
+          if (item.section.getBoundingClientRect().top <= activationLine) active = item;
+        }
+        if (progress >= 0.995) active = links[links.length - 1];
+        return { links, active };
+      })
+      .filter(Boolean);
 
     header?.classList.toggle('scrolled', window.scrollY > 24);
     header?.style.setProperty('--reading-progress', String(progress));
@@ -194,7 +199,10 @@
         } else if (!selected && link.hasAttribute('aria-current')) {
           link.removeAttribute('aria-current');
         }
-        if (section.classList.contains('journey-card') && section.dataset.active !== String(selected)) {
+        if (
+          section.classList.contains('journey-card') &&
+          section.dataset.active !== String(selected)
+        ) {
           section.dataset.active = String(selected);
         }
       });
@@ -239,10 +247,11 @@
   const rates = window.ROEH_CONFIG?.pricing;
   if (rates) {
     const digitalTier = $('#digital-tier');
-    document.querySelectorAll('[data-rate]').forEach(el => {
+    document.querySelectorAll('[data-rate]').forEach((el) => {
       const value = rates[el.dataset.rate];
       if (typeof value !== 'number') return;
-      if (el.tagName === 'OPTION' && el.parentElement.id === 'digital-tier') el.value = String(value);
+      if (el.tagName === 'OPTION' && el.parentElement.id === 'digital-tier')
+        el.value = String(value);
       el.textContent = (el.dataset.prefix || '') + money(value) + (el.dataset.suffix || '');
     });
 
@@ -252,16 +261,21 @@
       const copyPages = Math.max(0, Math.min(20, Number($('#copy-pages')?.value) || 0));
       const care = Boolean($('#care-add')?.checked);
       const monthly = care ? rates[$('#digital-care-plan')?.value || 'essential'] : 0;
-      const total = (Number(digitalTier?.value) || 0) +
-        pages * rates.extraPage + copyPages * rates.copyPage;
+      const total =
+        (Number(digitalTier?.value) || 0) + pages * rates.extraPage + copyPages * rates.copyPage;
       return { pages, copyPages, care, monthly, total };
     };
 
     const restoreEstimate = () => {
       const hours = Math.max(0, Math.min(100, Number($('#restore-hours')?.value) || 0));
-      const supplierCost = Math.max(0, Math.min(100000, Number($('#restore-material')?.value) || 0));
-      const total = Math.max(rates.restoreMinimum, rates.restoreHourly * hours) + supplierCost * rates.materialMultiplier;
-      return { hours, supplierCost, total, monthly:rates[$('#restore-care-plan')?.value] || 0 };
+      const supplierCost = Math.max(
+        0,
+        Math.min(100000, Number($('#restore-material')?.value) || 0)
+      );
+      const total =
+        Math.max(rates.restoreMinimum, rates.restoreHourly * hours) +
+        supplierCost * rates.materialMultiplier;
+      return { hours, supplierCost, total, monthly: rates[$('#restore-care-plan')?.value] || 0 };
     };
 
     // ---------------------------------------------------------------------------
@@ -292,32 +306,54 @@
     // Update the visible totals and estimate links using one calculation per
     // division. Keeping them together prevents mismatched quoted amounts.
     const breakdown = (id, rows) => {
-      const node = $(id); if (!node) return;
-      node.replaceChildren(...rows.map(([label,value])=>{const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;row.append(dt,dd);return row;}));
+      const node = $(id);
+      if (!node) return;
+      node.replaceChildren(
+        ...rows.map(([label, value]) => {
+          const row = document.createElement('div');
+          const dt = document.createElement('dt');
+          const dd = document.createElement('dd');
+          dt.textContent = label;
+          dd.textContent = value;
+          row.append(dt, dd);
+          return row;
+        })
+      );
     };
     const refreshEstimates = () => {
       if (digitalTier) {
         const pkg = tierLabels[digitalTier.value] || 'Custom project';
         const { pages, copyPages, care, monthly, total } = digitalEstimate();
-        breakdown('#digital-breakdown', [['Package',money(Number(digitalTier.value))],['Additional pages',money(pages*rates.extraPage)],['Copywriting',money(copyPages*rates.copyPage)],['Monthly care',money(monthly)+'/month']]);
+        breakdown('#digital-breakdown', [
+          ['Package', money(Number(digitalTier.value))],
+          ['Additional pages', money(pages * rates.extraPage)],
+          ['Copywriting', money(copyPages * rates.copyPage)],
+          ['Monthly care', money(monthly) + '/month']
+        ]);
         const totalOutput = $('#digital-total');
         if (totalOutput) totalOutput.textContent = money(total);
 
         if (digitalEstimateLink) {
-          const notes = `${pkg} package. Extra pages — ${pages}. Pages with copywriting — ${copyPages}. ` +
-            `Monthly care — ${care ? money(monthly)+'/month' : 'none'}. Estimated one-time cost before tax and third-party fees — ${money(total)}.`;
+          const notes =
+            `${pkg} package. Extra pages — ${pages}. Pages with copywriting — ${copyPages}. ` +
+            `Monthly care — ${care ? money(monthly) + '/month' : 'none'}. Estimated one-time cost before tax and third-party fees — ${money(total)}.`;
           digitalEstimateLink.href = estimateHref('Digital', notes, pkg);
         }
       }
 
       if ($('#restore-hours')) {
         const { hours, supplierCost, total, monthly } = restoreEstimate();
-        breakdown('#restore-breakdown',[['Labor',money(Math.max(rates.restoreMinimum,hours*rates.restoreHourly))],['Materials including handling',money(supplierCost*rates.materialMultiplier)],['Monthly care',money(monthly)+'/month']]);
+        breakdown('#restore-breakdown', [
+          ['Labor', money(Math.max(rates.restoreMinimum, hours * rates.restoreHourly))],
+          ['Materials including handling', money(supplierCost * rates.materialMultiplier)],
+          ['Monthly care', money(monthly) + '/month']
+        ]);
         const totalOutput = $('#restore-total');
         if (totalOutput) totalOutput.textContent = money(total);
 
         if (restoreEstimateLink) {
-          const notes = `Labor — ${hours} hours at ${money(rates.restoreHourly)}/hr with a ${money(rates.restoreMinimum)} minimum. ` +
+          const notes =
+            `Labor — ${hours} hours at ${money(rates.restoreHourly)}/hr with a ${money(rates.restoreMinimum)} minimum. ` +
             `Materials — ${money(supplierCost)} plus ${Math.round((rates.materialMultiplier - 1) * 100)}%. Estimated cost before tax and extras — ${money(total)}. Monthly care — ${money(monthly)}.`;
           restoreEstimateLink.href = estimateHref('Restore', notes);
         }
@@ -334,20 +370,56 @@
     };
 
     refreshEstimates();
-    const estimateFields={digital:['digital-tier','extra-pages','copy-pages','care-add','digital-care-plan'],restore:['restore-hours','restore-material','restore-care-plan']};
-    Object.keys(estimateFields).forEach(kind=>{
-      const fields=estimateFields[kind].map(id=>document.getElementById(id)).filter(Boolean);
+    const estimateFields = {
+      digital: ['digital-tier', 'extra-pages', 'copy-pages', 'care-add', 'digital-care-plan'],
+      restore: ['restore-hours', 'restore-material', 'restore-care-plan']
+    };
+    Object.keys(estimateFields).forEach((kind) => {
+      const fields = estimateFields[kind].map((id) => document.getElementById(id)).filter(Boolean);
       watchCalculator(fields, document.getElementById(kind + '-total'));
-      const status=document.getElementById(kind+'-estimate-status');
-      if(!fields.length||!status)return;
-      const key='roeh-estimate-'+kind;
-      document.querySelector('[data-save-estimate="'+kind+'"]')?.addEventListener('click',()=>{try{localStorage.setItem(key,JSON.stringify(fields.map(el=>el.type==='checkbox'?el.checked:el.value)));status.textContent='Estimate saved on this device.';}catch{status.textContent='Unable to save on this device.';}});
-      document.querySelector('[data-load-estimate="'+kind+'"]')?.addEventListener('click',()=>{try{const saved=JSON.parse(localStorage.getItem(key));if(!Array.isArray(saved)){status.textContent='No saved estimate.';return;}fields.forEach((el,i)=>{if(el.type==='checkbox')el.checked=Boolean(saved[i]);else if(saved[i]!=null)el.value=saved[i];});refreshEstimates();status.textContent='Saved selections restored at current rates.';}catch{status.textContent='Unable to restore estimate.';}});
-      document.querySelector('[data-print-estimate="'+kind+'"]')?.addEventListener('click',()=>window.print());
+      const status = document.getElementById(kind + '-estimate-status');
+      if (!fields.length || !status) return;
+      const key = 'roeh-estimate-' + kind;
+      document
+        .querySelector('[data-save-estimate="' + kind + '"]')
+        ?.addEventListener('click', () => {
+          try {
+            localStorage.setItem(
+              key,
+              JSON.stringify(fields.map((el) => (el.type === 'checkbox' ? el.checked : el.value)))
+            );
+            status.textContent = 'Estimate saved on this device.';
+          } catch {
+            status.textContent = 'Unable to save on this device.';
+          }
+        });
+      document
+        .querySelector('[data-load-estimate="' + kind + '"]')
+        ?.addEventListener('click', () => {
+          try {
+            const saved = JSON.parse(localStorage.getItem(key));
+            if (!Array.isArray(saved)) {
+              status.textContent = 'No saved estimate.';
+              return;
+            }
+            fields.forEach((el, i) => {
+              if (el.type === 'checkbox') el.checked = Boolean(saved[i]);
+              else if (saved[i] != null) el.value = saved[i];
+            });
+            refreshEstimates();
+            status.textContent = 'Saved selections restored at current rates.';
+          } catch {
+            status.textContent = 'Unable to restore estimate.';
+          }
+        });
+      document
+        .querySelector('[data-print-estimate="' + kind + '"]')
+        ?.addEventListener('click', () => window.print());
     });
-
-  } else if ($("#digital-tier")) {
-    document.querySelectorAll("#digital-total, #restore-total").forEach(el => { el.textContent = "Rates unavailable. Reload to try again."; });
+  } else if ($('#digital-tier')) {
+    document.querySelectorAll('#digital-total, #restore-total').forEach((el) => {
+      el.textContent = 'Rates unavailable. Reload to try again.';
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -366,8 +438,8 @@
   const preparedText = $('#prepared-text');
   const emailLink = $('#email-request');
   const config = window.ROEH_CONFIG || {};
-  const formConfigured = typeof config.formEndpoint === 'string' &&
-    /^https:\/\//i.test(config.formEndpoint.trim());
+  const formConfigured =
+    typeof config.formEndpoint === 'string' && /^https:\/\//i.test(config.formEndpoint.trim());
 
   if (formConfigured) {
     submitButton.textContent = 'Send inquiry ↗';
@@ -396,8 +468,8 @@
   }
 
   const estimateSummary = (prefill.get('estimate') || '').slice(0, 500);
-  let estimateDivision = ['Digital', 'Restore'].includes(division.value) &&
-    estimateSummary ? division.value : null;
+  let estimateDivision =
+    ['Digital', 'Restore'].includes(division.value) && estimateSummary ? division.value : null;
   const estimateContext = $('#estimate-context');
   const estimateField = $('#planning-estimate');
 
@@ -417,8 +489,7 @@
     // Keep a calculator's notes only with the division that generated them.
     // Disabled fields are not included in FormData submissions or copy fallback.
     if (estimateContext && estimateField) {
-      const showEstimate = Boolean(estimateDivision) &&
-        division.value === estimateDivision;
+      const showEstimate = Boolean(estimateDivision) && division.value === estimateDivision;
       estimateContext.hidden = !showEstimate;
       estimateField.disabled = !showEstimate;
     }
@@ -451,9 +522,13 @@
       return;
     }
 
-    emailLink.href = 'mailto:' + encodeURIComponent(address) +
-      '?subject=' + encodeURIComponent('ROEH 111 inquiry — ' + (division.value || 'General')) +
-      '&body=' + encodeURIComponent(preparedText.value);
+    emailLink.href =
+      'mailto:' +
+      encodeURIComponent(address) +
+      '?subject=' +
+      encodeURIComponent('ROEH 111 inquiry — ' + (division.value || 'General')) +
+      '&body=' +
+      encodeURIComponent(preparedText.value);
     emailLink.hidden = false;
   };
 
@@ -529,7 +604,7 @@
         form.reset();
         estimateDivision = null;
         const cleanUrl = new URL(window.location.href);
-        ['division', 'package', 'estimate'].forEach(key => cleanUrl.searchParams.delete(key));
+        ['division', 'package', 'estimate'].forEach((key) => cleanUrl.searchParams.delete(key));
         window.history.replaceState(null, '', cleanUrl);
         updateBranch();
         status.dataset.kind = 'success';
@@ -573,8 +648,7 @@
       preparedText.focus();
       preparedText.select();
       status.dataset.kind = 'error';
-      status.textContent =
-        'Automatic copy was unavailable. Select the text and copy it manually.';
+      status.textContent = 'Automatic copy was unavailable. Select the text and copy it manually.';
     }
   });
 })();

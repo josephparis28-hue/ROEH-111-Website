@@ -4,229 +4,448 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
 
-execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
+execFileSync('python3', ['tools/check_site.py'], { stdio: 'inherit' });
 (async () => {
- const browser = await chromium.launch(process.env.CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,args:['--no-sandbox']} : {});
- const failures = [];
- fs.mkdirSync('preview-screenshots',{recursive:true});
- try {
- for (const [width, reducedMotion] of [[320,'reduce'],[390,'reduce'],[768,'reduce'],[390,'no-preference'],[1440,'reduce'],[1440,'no-preference']]) {
-  const context = await browser.newContext({viewport:{width,height:900},reducedMotion});
-  const redirects = {"resources.html": "life.html#life-reflection", "faq.html": "pricing.html#common-questions", "work.html": "digital.html#our-work", "baptism.html": "water-baptism.html", "studies.html": "receiving-the-holy-spirit.html", "tongues.html": "speaking-in-tongues.html", "renew.html": "renewing-the-mind.html", "healing.html": "divine-healing.html", "prosperity.html": "biblical-prosperity.html", "faith.html": "living-by-faith.html", "kingdom.html": "kingdom-of-heaven.html", "authority.html": "spiritual-authority.html", "prophecy.html": "end-time-prophecy.html"};
-  for (const file of fs.readdirSync('.').filter(f=>f.endsWith('.html'))) {
-   const page = await context.newPage();
-   const errors = [];
-   const resourceErrors = [];
-   page.on('response', r => { if (r.url().startsWith('http://127.0.0.1:8080/') && r.status() >= 400) resourceErrors.push(r.status()+' '+r.url()); });
-   page.on('pageerror', e => errors.push(e.message));
-   try {
-    const response = await page.goto('http://127.0.0.1:8080/'+file);
-    assert(response.ok(), 'HTTP error');
-    if (redirects[file]) {
-     await page.waitForURL('http://127.0.0.1:8080/'+redirects[file], {waitUntil:'load'});
-     if(redirects[file].includes('#')) assert.equal(await page.locator('#'+redirects[file].split('#')[1]).count(),1,'Missing redirect destination');
-    }
-    await page.locator('main').waitFor({state:'attached'});
-    assert(await page.locator('main').count(), 'Missing main');
-    const overflow = await page.evaluate(() => {
-      const width = innerWidth;
-      return {width, scrollWidth: document.documentElement.scrollWidth, elements: [...document.querySelectorAll('body *')].map(el => {
-        const rect = el.getBoundingClientRect();
-        return {tag: el.tagName, id: el.id, class: el.getAttribute('class'), left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), scrollWidth: el.scrollWidth, clientWidth: el.clientWidth};
-      }).filter(el => el.right > width + 2 || el.left < -2).sort((a,b)=>b.right-a.right).slice(0,20)};
-    });
-    assert(overflow.scrollWidth <= overflow.width+2, 'Horizontal overflow: '+JSON.stringify(overflow));
-    if(!redirects[file] && file!=='404.html'){
-     assert.equal(await page.locator('main > :is(.stage,.subhero) > .world-heading').count(),1,'Expected one heading-only overlay');
-     const background = await page.locator('.subhero').count()
-       ? await page.locator('.subhero').evaluate(el=>getComputedStyle(el,'::before').backgroundImage)
-       : await page.locator('.stage-background[data-background="digital"]').evaluate(el=>getComputedStyle(el).backgroundImage);
-     assert.match(background,/assets\/images\/headers\/hero-.*\.webp/,'Expected the organized atmospheric hero asset');
-     if (file === 'digital.html' || file === 'restore.html') {
-      const variant = width <= 760 ? '-mobile' : '';
-      const hero = 'hero-' + file.replace('.html', '') + variant + '.webp';
-      assert(background.includes('/headers/' + hero), 'Expected the approved division hero: ' + hero);
-      assert.equal(await page.locator('link[rel="preload"][as="image"]').evaluateAll(links => links.filter(link => matchMedia(link.media).matches).map(link => link.href.split('/').pop()).join(',')), hero, 'Preload must match the displayed hero');
-      assert.equal(await page.locator('.subhero > .world-heading').isVisible(),false,'Approved artwork should not be obscured by the old overlay');
-     }
-    }
-    const branches = ['digital','restore','life'];
-    const expectedImages = file === 'index.html' ? branches : branches.filter(branch => file === branch+'.html');
-    for (const branch of expectedImages) {
-     const image = page.locator('img[src="assets/images/branches/'+branch+'.webp"]');
-     assert.equal(await image.count(),1,'Expected one shared '+branch+' photo');
-     await image.scrollIntoViewIfNeeded();
-     await image.evaluate(img=>img.decode());
-     assert.deepEqual(await image.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[768,branch === 'life' ? 512 : 432],'Incorrect or unavailable branch image');
-    }
-    const a11y = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
-    assert.equal(a11y.violations.length,0,a11y.violations.map(v=>v.id+': '+v.nodes.map(n=>n.target.join(' ')).join(', ')).join('; '));
-    if(!redirects[file] && reducedMotion==='reduce'){
-     await page.screenshot({path:'preview-screenshots/'+file.replace('.html','')+'-'+width+'.png',fullPage:true,animations:'disabled'});
-    }
-    if(file==='digital.html'){
-     assert.equal(await page.locator('.fa-demo').count(),0);
-     assert.equal(await page.locator('.digital-hero .art-label').count(),0);
-     const projects = page.locator('#our-work .portfolio-project');
-     assert.equal(await projects.count(),2);
-     assert.deepEqual(await projects.evaluateAll(links=>links.map(link=>link.href)),[
-      'https://josephparis28-hue.github.io/First-Webpage/',
-      'https://josephparis28-hue.github.io/Open-Door/'
-     ]);
-     for (const project of await projects.all()) {
-      assert.equal(await project.getAttribute('target'),'_blank');
-      assert.match(await project.getAttribute('rel'),/noopener/);
-      await project.scrollIntoViewIfNeeded();
-      await project.locator('img').evaluate(img=>img.decode());
-      assert(await project.locator('img').evaluate(img=>img.naturalWidth>0));
-      assert.match(await project.locator('figcaption').innerText(),/Homepage screenshot/);
-     }
-     await page.locator('#digital-planner input').first().check();
-     assert.match(await page.locator('#digital-planner output').innerText(),/New website/);
-     assert.match(await page.locator('#digital-planner a').getAttribute('href'),/estimate=/);
-    }
-    if(file==='about.html'){
-     assert.equal(await page.locator('#about-natalie h2').innerText(),'About Natalie Paris');
-     assert.match(await page.locator('#about-natalie').innerText(),/co-owner/i);
-     assert.equal(await page.locator('#about-natalie a[href*="/nkjv/phl/4/13/"]').count(),1);
-     if(width===1440){
-      for(const id of ['#about-joseph','#about-natalie']){
-       const top=await page.locator(id+' .split-feature').evaluate(el=>[...el.children].map(child=>child.getBoundingClientRect().top));
-       assert(Math.abs(top[0]-top[1])<2,'Owner profile panels should align at the top');
+  const browser = await chromium.launch(
+    process.env.CHROMIUM_EXECUTABLE_PATH
+      ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH, args: ['--no-sandbox'] }
+      : {}
+  );
+  const failures = [];
+  fs.mkdirSync('preview-screenshots', { recursive: true });
+  try {
+    for (const [width, reducedMotion] of [
+      [320, 'reduce'],
+      [390, 'reduce'],
+      [768, 'reduce'],
+      [390, 'no-preference'],
+      [1440, 'reduce'],
+      [1440, 'no-preference']
+    ]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion });
+      const redirects = {
+        'resources.html': 'life.html#life-reflection',
+        'faq.html': 'pricing.html#common-questions',
+        'work.html': 'digital.html#our-work',
+        'baptism.html': 'water-baptism.html',
+        'studies.html': 'receiving-the-holy-spirit.html',
+        'tongues.html': 'speaking-in-tongues.html',
+        'renew.html': 'renewing-the-mind.html',
+        'healing.html': 'divine-healing.html',
+        'prosperity.html': 'biblical-prosperity.html',
+        'faith.html': 'living-by-faith.html',
+        'kingdom.html': 'kingdom-of-heaven.html',
+        'authority.html': 'spiritual-authority.html',
+        'prophecy.html': 'end-time-prophecy.html'
+      };
+      for (const file of fs.readdirSync('.').filter((f) => f.endsWith('.html'))) {
+        const page = await context.newPage();
+        const errors = [];
+        const resourceErrors = [];
+        page.on('response', (r) => {
+          if (r.url().startsWith('http://127.0.0.1:8080/') && r.status() >= 400)
+            resourceErrors.push(r.status() + ' ' + r.url());
+        });
+        page.on('pageerror', (e) => errors.push(e.message));
+        try {
+          const response = await page.goto('http://127.0.0.1:8080/' + file);
+          assert(response.ok(), 'HTTP error');
+          if (redirects[file]) {
+            await page.waitForURL('http://127.0.0.1:8080/' + redirects[file], {
+              waitUntil: 'load'
+            });
+            if (redirects[file].includes('#'))
+              assert.equal(
+                await page.locator('#' + redirects[file].split('#')[1]).count(),
+                1,
+                'Missing redirect destination'
+              );
+          }
+          await page.locator('main').waitFor({ state: 'attached' });
+          assert(await page.locator('main').count(), 'Missing main');
+          const overflow = await page.evaluate(() => {
+            const width = innerWidth;
+            return {
+              width,
+              scrollWidth: document.documentElement.scrollWidth,
+              elements: [...document.querySelectorAll('body *')]
+                .map((el) => {
+                  const rect = el.getBoundingClientRect();
+                  return {
+                    tag: el.tagName,
+                    id: el.id,
+                    class: el.getAttribute('class'),
+                    left: Math.round(rect.left),
+                    right: Math.round(rect.right),
+                    width: Math.round(rect.width),
+                    scrollWidth: el.scrollWidth,
+                    clientWidth: el.clientWidth
+                  };
+                })
+                .filter((el) => el.right > width + 2 || el.left < -2)
+                .sort((a, b) => b.right - a.right)
+                .slice(0, 20)
+            };
+          });
+          assert(
+            overflow.scrollWidth <= overflow.width + 2,
+            'Horizontal overflow: ' + JSON.stringify(overflow)
+          );
+          if (!redirects[file] && file !== '404.html') {
+            assert.equal(
+              await page.locator('main > :is(.stage,.subhero) > .world-heading').count(),
+              1,
+              'Expected one heading-only overlay'
+            );
+            const background = (await page.locator('.subhero').count())
+              ? await page
+                  .locator('.subhero')
+                  .evaluate((el) => getComputedStyle(el, '::before').backgroundImage)
+              : await page
+                  .locator('.stage-background[data-background="digital"]')
+                  .evaluate((el) => getComputedStyle(el).backgroundImage);
+            assert.match(
+              background,
+              /assets\/images\/headers\/hero-.*\.webp/,
+              'Expected the organized atmospheric hero asset'
+            );
+            if (file === 'digital.html' || file === 'restore.html') {
+              const variant = width <= 760 ? '-mobile' : '';
+              const hero = 'hero-' + file.replace('.html', '') + variant + '.webp';
+              assert(
+                background.includes('/headers/' + hero),
+                'Expected the approved division hero: ' + hero
+              );
+              assert.equal(
+                await page.locator('link[rel="preload"][as="image"]').evaluateAll((links) =>
+                  links
+                    .filter((link) => matchMedia(link.media).matches)
+                    .map((link) => link.href.split('/').pop())
+                    .join(',')
+                ),
+                hero,
+                'Preload must match the displayed hero'
+              );
+              assert.equal(
+                await page.locator('.subhero > .world-heading').isVisible(),
+                false,
+                'Approved artwork should not be obscured by the old overlay'
+              );
+            }
+          }
+          const branches = ['digital', 'restore', 'life'];
+          const expectedImages =
+            file === 'index.html'
+              ? branches
+              : branches.filter((branch) => file === branch + '.html');
+          for (const branch of expectedImages) {
+            const image = page.locator('img[src="assets/images/branches/' + branch + '.webp"]');
+            assert.equal(await image.count(), 1, 'Expected one shared ' + branch + ' photo');
+            await image.scrollIntoViewIfNeeded();
+            await image.evaluate((img) => img.decode());
+            assert.deepEqual(
+              await image.evaluate((img) => [img.naturalWidth, img.naturalHeight]),
+              [768, branch === 'life' ? 512 : 432],
+              'Incorrect or unavailable branch image'
+            );
+          }
+          const a11y = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+            .analyze();
+          assert.equal(
+            a11y.violations.length,
+            0,
+            a11y.violations
+              .map((v) => v.id + ': ' + v.nodes.map((n) => n.target.join(' ')).join(', '))
+              .join('; ')
+          );
+          if (!redirects[file] && reducedMotion === 'reduce') {
+            await page.screenshot({
+              path: 'preview-screenshots/' + file.replace('.html', '') + '-' + width + '.png',
+              fullPage: true,
+              animations: 'disabled'
+            });
+          }
+          if (file === 'digital.html') {
+            assert.equal(await page.locator('.fa-demo').count(), 0);
+            assert.equal(await page.locator('.digital-hero .art-label').count(), 0);
+            const projects = page.locator('#our-work .portfolio-project');
+            assert.equal(await projects.count(), 2);
+            assert.deepEqual(
+              await projects.evaluateAll((links) => links.map((link) => link.href)),
+              [
+                'https://josephparis28-hue.github.io/First-Webpage/',
+                'https://josephparis28-hue.github.io/Open-Door/'
+              ]
+            );
+            for (const project of await projects.all()) {
+              assert.equal(await project.getAttribute('target'), '_blank');
+              assert.match(await project.getAttribute('rel'), /noopener/);
+              await project.scrollIntoViewIfNeeded();
+              await project.locator('img').evaluate((img) => img.decode());
+              assert(await project.locator('img').evaluate((img) => img.naturalWidth > 0));
+              assert.match(await project.locator('figcaption').innerText(), /Homepage screenshot/);
+            }
+            await page.locator('#digital-planner input').first().check();
+            assert.match(await page.locator('#digital-planner output').innerText(), /New website/);
+            assert.match(
+              await page.locator('#digital-planner a').getAttribute('href'),
+              /estimate=/
+            );
+          }
+          if (file === 'about.html') {
+            assert.equal(
+              await page.locator('#about-natalie h2').innerText(),
+              'About Natalie Paris'
+            );
+            assert.match(await page.locator('#about-natalie').innerText(), /co-owner/i);
+            assert.equal(
+              await page.locator('#about-natalie a[href*="/nkjv/phl/4/13/"]').count(),
+              1
+            );
+            if (width === 1440) {
+              for (const id of ['#about-joseph', '#about-natalie']) {
+                const top = await page
+                  .locator(id + ' .split-feature')
+                  .evaluate((el) =>
+                    [...el.children].map((child) => child.getBoundingClientRect().top)
+                  );
+                assert(
+                  Math.abs(top[0] - top[1]) < 2,
+                  'Owner profile panels should align at the top'
+                );
+              }
+            }
+            assert.match(await page.locator('#about-joseph').innerText(), /Lion Heart Church/);
+            assert.match(
+              await page.locator('#about-joseph').innerText(),
+              /Open Door Church website project/
+            );
+            assert.equal(await page.locator('#about-joseph a[href*="First-Webpage"]').count(), 2);
+          }
+          if (file === 'restore.html') {
+            assert.equal(await page.locator('.fa-demo').count(), 0);
+            assert.match(
+              await page.locator('#our-work').innerText(),
+              /Actual project photos will be added/
+            );
+            await page.locator('.restore-explorer button[data-area="2"]').click();
+            assert.equal(await page.locator('[data-area-title]').innerText(), 'Landscape');
+            assert.equal(
+              await page.locator('#restore-services .service-tile>.world-scene').count(),
+              6
+            );
+            await page.locator('#lawn-season').selectOption('winter');
+            assert.match(await page.locator('#lawn-planner output').innerText(), /drainage/);
+            await page.locator('#property-checklist input').first().check();
+            await page.reload();
+            assert(await page.locator('#property-checklist input').first().isChecked());
+          }
+          if (file === 'life.html') {
+            const bounds = await page.locator('.life-hero .world-object').evaluate((el) => {
+              const b = el.getBBox();
+              return { x: b.x + b.width / 2, y: b.y + b.height / 2, height: b.height };
+            });
+            assert(
+              Math.abs(bounds.x - 400) < 1 && Math.abs(bounds.y - 160) < 2 && bounds.height >= 200,
+              'Life cross must be centered and prominent'
+            );
+            assert.equal(
+              await page.locator('#study-dashboard,#bible-studies,.world-study-map').count(),
+              0
+            );
+            assert.equal(await page.locator('.resource-card>.world-scene').count(), 12);
+          }
+          if (file === 'index.html') {
+            const buttons = page.locator('.showcase-switcher button');
+            assert.equal(await buttons.count(), 3);
+            for (const [i, kind] of ['digital', 'restore', 'life'].entries()) {
+              await buttons.nth(i).click();
+              await page.waitForFunction(
+                (kind) =>
+                  document.querySelector('.stage .world-scene')?.dataset.worldScene === kind &&
+                  !document.getElementById('preview-' + kind).hidden,
+                kind
+              );
+              assert.equal(await buttons.nth(i).getAttribute('aria-pressed'), 'true');
+              assert.equal(await page.locator('.showcase-panel:not([hidden])').count(), 1);
+            }
+            const bounds = await page.locator('.stage .world-object').evaluate((el) => {
+              const b = el.getBBox();
+              return { x: b.x + b.width / 2, y: b.y + b.height / 2, height: b.height };
+            });
+            assert(
+              Math.abs(bounds.x - 400) < 1 && Math.abs(bounds.y - 160) < 2 && bounds.height >= 200,
+              'Homepage Life cross must match other overlays'
+            );
+            await buttons.first().click();
+            assert.equal(await page.locator('.purpose-pillars details').count(), 12);
+            assert.equal(await page.locator('.purpose-pairs details').count(), 12);
+            await page.locator('.network-node').nth(3).click();
+            assert.equal(
+              await page.locator('.network-node').nth(3).getAttribute('aria-current'),
+              'true'
+            );
+            assert.equal(await page.locator('#pillar-04').getAttribute('open'), '');
+            assert(
+              await page
+                .locator('.standard-arm')
+                .nth(3)
+                .evaluate((el) => el.classList.contains('is-lit'))
+            );
+            assert.equal(await page.locator('.purpose-pairs li:not([hidden])').count(), 1);
+            assert.equal(await page.locator('.network-node').count(), 12);
+            assert.equal(await page.locator('.network-fiber').count(), 36);
+            assert.equal(
+              await page.locator('#pillar-04 a[href*="blueletterbible.org"]').count(),
+              2
+            );
+          }
+          if (file === 'contact.html') {
+            for (const name of ['Digital', 'Restore', 'Life']) {
+              await page.locator('#division').selectOption(name);
+              const branches = await page.locator('.branch-specific').evaluateAll((els) =>
+                els.map((el) => ({
+                  name: el.dataset.visibleFor,
+                  hidden: el.hidden,
+                  disabled: [...el.querySelectorAll('input,select,textarea')].every(
+                    (field) => field.disabled
+                  )
+                }))
+              );
+              for (const branch of branches) {
+                assert.equal(branch.hidden, branch.name !== name);
+                assert.equal(branch.disabled, branch.name !== name);
+              }
+            }
+            assert.deepEqual(
+              await page
+                .locator('#life-topic option')
+                .evaluateAll((options) =>
+                  options
+                    .map((option) => option.textContent.trim())
+                    .filter((v) => v !== 'Choose an option')
+                ),
+              ['Baptism', 'Holy Spirit', 'Tongues', 'Deliverance', 'Dreams', 'Healing']
+            );
+            if (width === 390 && reducedMotion === 'reduce') {
+              // Intercept the provider: no actual inquiry is sent during tests.
+              let reject = true,
+                posted = '';
+              await page.route('https://formspree.io/f/**', async (route) => {
+                posted = route.request().postData() || '';
+                await route.fulfill({
+                  status: reject ? 500 : 200,
+                  contentType: 'application/json',
+                  headers: { 'access-control-allow-origin': '*' },
+                  body: '{}'
+                });
+              });
+              await page.goto(
+                'http://127.0.0.1:8080/contact.html?division=Digital&package=Launch&estimate=Automated%20test'
+              );
+              assert.equal(await page.locator('#project-type').inputValue(), 'Launch');
+              assert.equal(await page.locator('#planning-estimate').inputValue(), 'Automated test');
+              await page.locator('#full-name').fill('Automated test');
+              await page.locator('#email').fill('test@example.com');
+              await page.locator('#details').fill('Automated release test. No real inquiry.');
+              await page.locator('#privacy-consent').check();
+              await page.locator('#submit-btn').click();
+              await page.locator('#form-status[data-kind="error"]').waitFor();
+              assert.match(
+                await page.locator('#prepared-text').inputValue(),
+                /Automated release test/
+              );
+              assert.match(posted, /planningEstimate/);
+              await page.locator('#division').selectOption('Restore');
+              assert(await page.locator('#prepared-area').isHidden());
+              assert(await page.locator('#planning-estimate').isDisabled());
+              await page.locator('#division').selectOption('Digital');
+              reject = false;
+              await page.locator('#submit-btn').click();
+              await page.locator('#form-status[data-kind="success"]').waitFor();
+              assert.equal(await page.locator('#full-name').inputValue(), '');
+              assert(
+                !new URL(page.url()).searchParams.has('estimate'),
+                'Submitted estimate should not reappear'
+              );
+              await page.locator('#division').selectOption('Digital');
+              assert(await page.locator('#planning-estimate').isDisabled());
+            }
+          }
+          if (!redirects[file] && (await page.locator('#duration').count())) {
+            assert.equal(await page.locator('.trail a').count(), 12);
+            assert.equal(await page.locator('.guide article .reading').count(), 40);
+            assert.equal(await page.locator('.guide article [data-save]').count(), 12);
+            for (const n of ['7', '21', '40']) {
+              await page.locator('#duration').selectOption(n);
+              assert.equal(
+                await page.locator('#days > details').count(),
+                Number(n),
+                'Reading plan length'
+              );
+            }
+            if (width === 390 && reducedMotion === 'reduce') {
+              await page.locator('#days input').first().check();
+              await page.locator('.guide article details summary').first().click();
+              await page.locator('.guide textarea').first().fill('Release check');
+              await page.locator('.guide [data-save]').first().click();
+              await page.reload();
+              assert.equal(await page.locator('#duration').inputValue(), '40');
+              assert(await page.locator('#days input').first().isChecked());
+              assert.equal(
+                await page.locator('.guide textarea').first().inputValue(),
+                'Release check'
+              );
+            }
+          }
+          if (file === 'pricing.html') {
+            await page.locator('#digital-tier').selectOption('750');
+            assert.match(await page.locator('#digital-total').innerText(), /750/);
+            await page.locator('#extra-pages').fill('1');
+            assert.match(await page.locator('#digital-total').innerText(), /949/);
+            await page.locator('#care-add').check();
+            assert.match(await page.locator('#digital-total').innerText(), /949/);
+            await page.locator('[data-save-estimate="digital"]').click();
+            await page.locator('#extra-pages').fill('0');
+            await page.locator('[data-load-estimate="digital"]').click();
+            assert.equal(await page.locator('#extra-pages').inputValue(), '1');
+            await page.locator('#restore-hours').fill('1');
+            await page.locator('#restore-material').fill('100');
+            assert.match(await page.locator('#restore-total').innerText(), /190/);
+          }
+          assert.equal(errors.length, 0, errors.join('; '));
+          if (file === 'baptism.html' && width === 390 && reducedMotion === 'reduce') {
+            await page.goto('http://127.0.0.1:8080/baptism.html?source=bookmark#piece-2');
+            await page.waitForURL('**/water-baptism.html?source=bookmark#piece-2');
+            assert.equal(
+              await page.locator('#piece-2').count(),
+              1,
+              'Old study bookmark must preserve its lesson anchor'
+            );
+          }
+          assert.deepEqual(resourceErrors, [], 'Missing local resources');
+          console.log(
+            file,
+            width,
+            await page.evaluate(() =>
+              Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)
+            ),
+            'ms DOM ready'
+          );
+        } catch (e) {
+          failures.push(file + ' ' + width + ' ' + reducedMotion + ': ' + e.message);
+        } finally {
+          await page.close();
+        }
       }
-     }
-     assert.match(await page.locator('#about-joseph').innerText(),/Lion Heart Church/);
-     assert.match(await page.locator('#about-joseph').innerText(),/Open Door Church website project/);
-     assert.equal(await page.locator('#about-joseph a[href*="First-Webpage"]').count(),2);
+      await context.close();
     }
-    if(file==='restore.html'){
-     assert.equal(await page.locator('.fa-demo').count(),0);
-     assert.match(await page.locator('#our-work').innerText(),/Actual project photos will be added/);
-     await page.locator('.restore-explorer button[data-area="2"]').click();
-     assert.equal(await page.locator('[data-area-title]').innerText(),'Landscape');
-     assert.equal(await page.locator('#restore-services .service-tile>.world-scene').count(),6);
-     await page.locator('#lawn-season').selectOption('winter');
-     assert.match(await page.locator('#lawn-planner output').innerText(),/drainage/);
-     await page.locator('#property-checklist input').first().check();
-     await page.reload();
-     assert(await page.locator('#property-checklist input').first().isChecked());
-    }
-    if(file==='life.html'){
-     const bounds=await page.locator('.life-hero .world-object').evaluate(el=>{const b=el.getBBox();return {x:b.x+b.width/2,y:b.y+b.height/2,height:b.height};});
-     assert(Math.abs(bounds.x-400)<1 && Math.abs(bounds.y-160)<2 && bounds.height>=200,'Life cross must be centered and prominent');
-     assert.equal(await page.locator('#study-dashboard,#bible-studies,.world-study-map').count(),0);
-     assert.equal(await page.locator('.resource-card>.world-scene').count(),12);
-    }
-    if(file==='index.html'){
-     const buttons=page.locator('.showcase-switcher button');
-     assert.equal(await buttons.count(),3);
-     for(const [i,kind] of ['digital','restore','life'].entries()){
-      await buttons.nth(i).click();
-      await page.waitForFunction(kind=>document.querySelector('.stage .world-scene')?.dataset.worldScene===kind && !document.getElementById('preview-'+kind).hidden,kind);
-      assert.equal(await buttons.nth(i).getAttribute('aria-pressed'),'true');
-      assert.equal(await page.locator('.showcase-panel:not([hidden])').count(),1);
-     }
-     const bounds=await page.locator('.stage .world-object').evaluate(el=>{const b=el.getBBox();return {x:b.x+b.width/2,y:b.y+b.height/2,height:b.height};});
-     assert(Math.abs(bounds.x-400)<1 && Math.abs(bounds.y-160)<2 && bounds.height>=200,'Homepage Life cross must match other overlays');
-     await buttons.first().click();
-     assert.equal(await page.locator('.purpose-pillars details').count(),12);
-     assert.equal(await page.locator('.purpose-pairs details').count(),12);
-     await page.locator('.network-node').nth(3).click();
-     assert.equal(await page.locator('.network-node').nth(3).getAttribute('aria-current'),'true');
-     assert.equal(await page.locator('#pillar-04').getAttribute('open'),'');
-     assert(await page.locator('.standard-arm').nth(3).evaluate(el=>el.classList.contains('is-lit')));
-     assert.equal(await page.locator('.purpose-pairs li:not([hidden])').count(),1);
-     assert.equal(await page.locator('.network-node').count(),12);
-     assert.equal(await page.locator('.network-fiber').count(),36);
-     assert.equal(await page.locator('#pillar-04 a[href*="blueletterbible.org"]').count(),2);
-    }
-    if(file==='contact.html'){
-     for(const name of ['Digital','Restore','Life']){
-      await page.locator('#division').selectOption(name);
-      const branches=await page.locator('.branch-specific').evaluateAll(els=>els.map(el=>({name:el.dataset.visibleFor,hidden:el.hidden,disabled:[...el.querySelectorAll('input,select,textarea')].every(field=>field.disabled)})));
-      for(const branch of branches){
-       assert.equal(branch.hidden,branch.name!==name);
-       assert.equal(branch.disabled,branch.name!==name);
-      }
-     }
-     assert.deepEqual(await page.locator('#life-topic option').evaluateAll(options=>options.map(option=>option.textContent.trim()).filter(v=>v!=='Choose an option')),['Baptism','Holy Spirit','Tongues','Deliverance','Dreams','Healing']);
-     if(width===390 && reducedMotion==='reduce'){
-      // Intercept the provider: no actual inquiry is sent during tests.
-      let reject=true,posted='';
-      await page.route('https://formspree.io/f/**', async route=>{
-       posted=route.request().postData()||'';
-       await route.fulfill({status:reject?500:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{}'});
-      });
-      await page.goto('http://127.0.0.1:8080/contact.html?division=Digital&package=Launch&estimate=Automated%20test');
-      assert.equal(await page.locator('#project-type').inputValue(),'Launch');
-      assert.equal(await page.locator('#planning-estimate').inputValue(),'Automated test');
-      await page.locator('#full-name').fill('Automated test');
-      await page.locator('#email').fill('test@example.com');
-      await page.locator('#details').fill('Automated release test. No real inquiry.');
-      await page.locator('#privacy-consent').check();
-      await page.locator('#submit-btn').click();
-      await page.locator('#form-status[data-kind="error"]').waitFor();
-      assert.match(await page.locator('#prepared-text').inputValue(),/Automated release test/);
-      assert.match(posted,/planningEstimate/);
-      await page.locator('#division').selectOption('Restore');
-      assert(await page.locator('#prepared-area').isHidden());
-      assert(await page.locator('#planning-estimate').isDisabled());
-      await page.locator('#division').selectOption('Digital');
-      reject=false;
-      await page.locator('#submit-btn').click();
-      await page.locator('#form-status[data-kind="success"]').waitFor();
-      assert.equal(await page.locator('#full-name').inputValue(),'');
-      assert(!new URL(page.url()).searchParams.has('estimate'),'Submitted estimate should not reappear');
-      await page.locator('#division').selectOption('Digital');
-      assert(await page.locator('#planning-estimate').isDisabled());
-     }
-    }
-    if(!redirects[file] && await page.locator('#duration').count()){
-     assert.equal(await page.locator('.trail a').count(),12);
-     assert.equal(await page.locator('.guide article .reading').count(),40);
-     assert.equal(await page.locator('.guide article [data-save]').count(),12);
-     for(const n of ['7','21','40']){
-      await page.locator('#duration').selectOption(n);
-      assert.equal(await page.locator('#days > details').count(),Number(n),'Reading plan length');
-     }
-     if(width===390 && reducedMotion==='reduce'){
-      await page.locator('#days input').first().check();
-      await page.locator('.guide article details summary').first().click();
-      await page.locator('.guide textarea').first().fill('Release check');
-      await page.locator('.guide [data-save]').first().click();
-      await page.reload();
-      assert.equal(await page.locator('#duration').inputValue(),'40');
-      assert(await page.locator('#days input').first().isChecked());
-      assert.equal(await page.locator('.guide textarea').first().inputValue(),'Release check');
-     }
-    }
-    if(file==='pricing.html'){
-     await page.locator('#digital-tier').selectOption('750');
-     assert.match(await page.locator('#digital-total').innerText(), /750/);
-     await page.locator('#extra-pages').fill('1');
-     assert.match(await page.locator('#digital-total').innerText(), /949/);
-     await page.locator('#care-add').check();
-     assert.match(await page.locator('#digital-total').innerText(), /949/);
-     await page.locator('[data-save-estimate="digital"]').click();
-     await page.locator('#extra-pages').fill('0');
-     await page.locator('[data-load-estimate="digital"]').click();
-     assert.equal(await page.locator('#extra-pages').inputValue(),'1');
-     await page.locator('#restore-hours').fill('1');
-     await page.locator('#restore-material').fill('100');
-     assert.match(await page.locator('#restore-total').innerText(), /190/);
-    }
-    assert.equal(errors.length,0,errors.join('; '));
-    if(file==='baptism.html'&&width===390&&reducedMotion==='reduce'){
-     await page.goto('http://127.0.0.1:8080/baptism.html?source=bookmark#piece-2');
-     await page.waitForURL('**/water-baptism.html?source=bookmark#piece-2');
-     assert.equal(await page.locator('#piece-2').count(),1,'Old study bookmark must preserve its lesson anchor');
-    }
-    assert.deepEqual(resourceErrors,[], 'Missing local resources');
-    console.log(file,width,await page.evaluate(()=>Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)),'ms DOM ready');
-   } catch(e) { failures.push(file+' '+width+' '+reducedMotion+': '+e.message); } finally { await page.close(); }
+  } finally {
+    await browser.close();
   }
-  await context.close();
- }
- } finally { await browser.close(); }
- assert.equal(failures.length,0,failures.join('\n'));
-})().catch(e=>{console.error(e);process.exitCode=1});
+  assert.equal(failures.length, 0, failures.join('\n'));
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

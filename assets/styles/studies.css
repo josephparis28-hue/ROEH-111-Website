@@ -1,104 +1,426 @@
-
-.series-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:.8rem;margin:1.5rem 0}
-.series-links a{padding:1rem;background:var(--mist);border-radius:12px;color:#006557;font-weight:600;line-height:1.45;border:1px solid var(--border)}
-.series-links a:hover{background:var(--life-soft);text-decoration:underline}
-@media print{.series-links{display:none}}
-
-.guide{max-width:920px;padding-block:3rem;line-height:1.75}
-.guide h2{font-size:clamp(1.65rem,4vw,2.35rem);margin:.5em 0;letter-spacing:-.035em}
-.guide article h2{font-family:Georgia,serif;font-weight:600}
-.guide article > .eyebrow{font-size:.78rem;letter-spacing:.12em}
-.guide article > .eyebrow + h2{margin-top:.6rem}
-.guide .reading:focus-within,.guide .reading:target{background:var(--life-soft);border-inline-start-color:var(--ink)}
-.guide #days details[open]{border-color:var(--ink)}
-.guide #days details:has(input:checked) summary{color:#075c50}
-@media screen and (prefers-reduced-motion:no-preference){
- .guide article:target > h2{animation:journey-enter .45s ease-out both}
+.series-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 0.8rem;
+  margin: 1.5rem 0;
 }
-.guide h3{font-size:1.12rem;margin:1.4rem 0 .5rem}
-.guide a{color:#006557;text-decoration:underline;text-underline-offset:3px;font-weight:600}
-.guide article,#plan{padding:2rem 0;border-top:1px solid var(--border);margin-top:2rem}
-.guide [id]{scroll-margin-top:108px}
-.trail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:10px;margin:1rem 0}
-.trail a{background:var(--mist);border-radius:12px;padding:1rem;display:flex;gap:.65rem;align-items:center;text-decoration:none}
-.trail a:hover,.guide :target.reading{background:var(--life-soft)}
-.trail b{color:#78500f;font-variant-numeric:tabular-nums}
-.guide details,.guide blockquote{padding:1rem;background:var(--life-soft);border-radius:12px;margin:1rem 0}
-.guide blockquote{font:italic 1.2em/1.55 Georgia,serif}
-.guide details{background:var(--mist)}
-.guide summary{cursor:pointer;font-weight:700}
-.guide textarea{width:100%;display:block;margin:1rem 0;box-sizing:border-box;min-height:8rem;resize:vertical}
-.guide :is(select,button,textarea){font:inherit;padding:.55rem;border:1px solid var(--teal-dark);border-radius:8px;max-width:100%}
-.guide button{background:var(--navy);color:white;cursor:pointer;min-height:44px}
-.guide [role=status]{display:block;margin-top:.6rem}
-.reading,#days details{padding:.85rem;border-left:3px solid var(--teal-dark);margin:.8rem 0;background:var(--mist)}
-.guide p{margin:.5em 0}
-.guide .next{padding:1em;background:var(--navy);color:white;border-radius:12px}
-@media print{.guide details,.guide nav,#plan,.guide article>a{display:none}.guide article{break-before:page}}
+.series-links a {
+  padding: 1rem;
+  background: var(--mist);
+  border-radius: 12px;
+  color: #006557;
+  font-weight: 600;
+  line-height: 1.45;
+  border: 1px solid var(--border);
+}
+.series-links a:hover {
+  background: var(--life-soft);
+  text-decoration: underline;
+}
+@media print {
+  .series-links {
+    display: none;
+  }
+}
 
-.guide nav a,.guide article a{overflow-wrap:anywhere}
-.guide .reading strong{display:block}
-.guide article footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;margin:1.5rem 0}
-.guide #days ol{padding-left:1.3rem}
-.guide #days li{margin-block:.7rem}
-.guide progress{width:100%;accent-color:var(--teal-dark)}
-.guide :target{scroll-margin-top:8rem}
-@media print{.guide article footer,.guide button,.guide .previous{display:none}.reading,blockquote{break-inside:avoid}}
+.guide {
+  max-width: 920px;
+  padding-block: 3rem;
+  line-height: 1.75;
+}
+.guide h2 {
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  margin: 0.5em 0;
+  letter-spacing: -0.035em;
+}
+.guide article h2 {
+  font-family: Georgia, serif;
+  font-weight: 600;
+}
+.guide article > .eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+}
+.guide article > .eyebrow + h2 {
+  margin-top: 0.6rem;
+}
+.guide .reading:focus-within,
+.guide .reading:target {
+  background: var(--life-soft);
+  border-inline-start-color: var(--ink);
+}
+.guide #days details[open] {
+  border-color: var(--ink);
+}
+.guide #days details:has(input:checked) summary {
+  color: #075c50;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .guide article:target > h2 {
+    animation: journey-enter 0.45s ease-out both;
+  }
+}
+.guide h3 {
+  font-size: 1.12rem;
+  margin: 1.4rem 0 0.5rem;
+}
+.guide a {
+  color: #006557;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+.guide article,
+#plan {
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+.guide [id] {
+  scroll-margin-top: 108px;
+}
+.trail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 10px;
+  margin: 1rem 0;
+}
+.trail a {
+  background: var(--mist);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  text-decoration: none;
+}
+.trail a:hover,
+.guide :target.reading {
+  background: var(--life-soft);
+}
+.trail b {
+  color: #78500f;
+  font-variant-numeric: tabular-nums;
+}
+.guide details,
+.guide blockquote {
+  padding: 1rem;
+  background: var(--life-soft);
+  border-radius: 12px;
+  margin: 1rem 0;
+}
+.guide blockquote {
+  font:
+    italic 1.2em/1.55 Georgia,
+    serif;
+}
+.guide details {
+  background: var(--mist);
+}
+.guide summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.guide textarea {
+  width: 100%;
+  display: block;
+  margin: 1rem 0;
+  box-sizing: border-box;
+  min-height: 8rem;
+  resize: vertical;
+}
+.guide :is(select, button, textarea) {
+  font: inherit;
+  padding: 0.55rem;
+  border: 1px solid var(--teal-dark);
+  border-radius: 8px;
+  max-width: 100%;
+}
+.guide button {
+  background: var(--navy);
+  color: white;
+  cursor: pointer;
+  min-height: 44px;
+}
+.guide [role='status'] {
+  display: block;
+  margin-top: 0.6rem;
+}
+.reading,
+#days details {
+  padding: 0.85rem;
+  border-left: 3px solid var(--teal-dark);
+  margin: 0.8rem 0;
+  background: var(--mist);
+}
+.guide p {
+  margin: 0.5em 0;
+}
+.guide .next {
+  padding: 1em;
+  background: var(--navy);
+  color: white;
+  border-radius: 12px;
+}
+@media print {
+  .guide details,
+  .guide nav,
+  #plan,
+  .guide article > a {
+    display: none;
+  }
+  .guide article {
+    break-before: page;
+  }
+}
 
-.guide .series-links a{display:flex;align-items:center;min-height:48px}
-.guide article:target h2{color:#006557}
-.guide h2,.guide h3,.guide summary,.guide label{overflow-wrap:anywhere}
-.guide article label{display:block}
-.guide article button{margin:.4rem 0}
-.guide summary{padding:.35rem 0}
-.guide #days label{display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
-.guide #days input{width:1.15rem;height:1.15rem;accent-color:var(--teal-dark)}
+.guide nav a,
+.guide article a {
+  overflow-wrap: anywhere;
+}
+.guide .reading strong {
+  display: block;
+}
+.guide article footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 1.5rem 0;
+}
+.guide #days ol {
+  padding-left: 1.3rem;
+}
+.guide #days li {
+  margin-block: 0.7rem;
+}
+.guide progress {
+  width: 100%;
+  accent-color: var(--teal-dark);
+}
+.guide :target {
+  scroll-margin-top: 8rem;
+}
+@media print {
+  .guide article footer,
+  .guide button,
+  .guide .previous {
+    display: none;
+  }
+  .reading,
+  blockquote {
+    break-inside: avoid;
+  }
+}
+
+.guide .series-links a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+.guide article:target h2 {
+  color: #006557;
+}
+.guide h2,
+.guide h3,
+.guide summary,
+.guide label {
+  overflow-wrap: anywhere;
+}
+.guide article label {
+  display: block;
+}
+.guide article button {
+  margin: 0.4rem 0;
+}
+.guide summary {
+  padding: 0.35rem 0;
+}
+.guide #days label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+.guide #days input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--teal-dark);
+}
 
 /* Far Above 5: readable study rhythm, keyboard access and restrained motion. */
-.guide article{padding-block:clamp(2rem,5vw,4rem)}
-.guide h2{line-height:1.2;text-wrap:balance}
-.guide .reading{border-radius:0 12px 12px 0;padding:clamp(1rem,3vw,1.5rem)}
-.guide .trail a,.guide .series-links a{transition:background-color .2s,transform .2s}
-.guide :is(a,button,summary,input,select,textarea):focus-visible{outline:3px solid var(--teal-dark);outline-offset:4px}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.guide .trail a:hover,.guide .series-links a:hover{transform:translateY(-2px)}}
-@media(prefers-reduced-motion:reduce){.guide *{transition:none!important;animation:none!important}}
-@media print{.guide article{padding-block:1rem}}
+.guide article {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.guide h2 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.guide .reading {
+  border-radius: 0 12px 12px 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.guide .trail a,
+.guide .series-links a {
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+.guide :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 3px solid var(--teal-dark);
+  outline-offset: 4px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .guide .trail a:hover,
+  .guide .series-links a:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  .guide article {
+    padding-block: 1rem;
+  }
+}
 
-.study-tools{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:1rem;background:var(--mist);border-radius:12px}.study-tools label{display:flex;align-items:center;gap:.5rem}.study-tools select{min-height:44px}@media print{.study-tools{display:none}}
+.study-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--mist);
+  border-radius: 12px;
+}
+.study-tools label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.study-tools select {
+  min-height: 44px;
+}
+@media print {
+  .study-tools {
+    display: none;
+  }
+}
 
 /* Study reading journey: consistent chapter spacing and readable supporting text. */
 @media screen {
- .guide{padding-block:clamp(1.75rem,5vw,4rem)}
- .guide article{margin-top:clamp(1.5rem,4vw,3rem);border-top:1px solid var(--border)}
- .guide article p,.guide article li{max-inline-size:74ch}
- .guide article h2{margin-block:0 1rem}
- .guide article footer{gap:.75rem;align-items:center}
- .guide .trail a,.guide .series-links a{min-height:48px;align-items:center}
- .guide .reading,.guide blockquote{margin-block:1.25rem}
- .guide details summary{min-height:44px;align-content:center}
- .study-tools{margin-block:1.5rem}
+  .guide {
+    padding-block: clamp(1.75rem, 5vw, 4rem);
+  }
+  .guide article {
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    border-top: 1px solid var(--border);
+  }
+  .guide article p,
+  .guide article li {
+    max-inline-size: 74ch;
+  }
+  .guide article h2 {
+    margin-block: 0 1rem;
+  }
+  .guide article footer {
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .guide .trail a,
+  .guide .series-links a {
+    min-height: 48px;
+    align-items: center;
+  }
+  .guide .reading,
+  .guide blockquote {
+    margin-block: 1.25rem;
+  }
+  .guide details summary {
+    min-height: 44px;
+    align-content: center;
+  }
+  .study-tools {
+    margin-block: 1.5rem;
+  }
 }
 
 @media screen {
-  .guide {overflow-wrap:anywhere}
-  .guide article h3 {font-size:1.15em;color:#123d49}
-  .guide article p {text-wrap:pretty}
-  .guide .reading strong {color:#415866;font-size:.88em;letter-spacing:.035em;margin-bottom:.4em}
-  .guide .reading a {line-height:1.9}
-  .guide .reading p {margin:.65em 0 0}
-  .guide .trail a,.guide .series-links a {text-decoration:none;border:1px solid #cedcde}
-  .guide :is(.trail,.series-links) a:is(:hover,:focus-visible) {background:#123d49;color:white}
-  .guide .trail a:is(:hover,:focus-visible) b {color:#f5dca8}
-  .guide #days summary {padding-block:.6rem}
-  .guide #days details {padding-block:.35rem}
-  .guide #days label {display:flex;align-items:center;gap:.6rem;min-height:44px}
-  .guide #days input {width:1.25rem;height:1.25rem;accent-color:#075f54}
-  .study-tools label {flex-wrap:wrap}
-  .guide article footer a {padding-block:.65rem}
+  .guide {
+    overflow-wrap: anywhere;
+  }
+  .guide article h3 {
+    font-size: 1.15em;
+    color: #123d49;
+  }
+  .guide article p {
+    text-wrap: pretty;
+  }
+  .guide .reading strong {
+    color: #415866;
+    font-size: 0.88em;
+    letter-spacing: 0.035em;
+    margin-bottom: 0.4em;
+  }
+  .guide .reading a {
+    line-height: 1.9;
+  }
+  .guide .reading p {
+    margin: 0.65em 0 0;
+  }
+  .guide .trail a,
+  .guide .series-links a {
+    text-decoration: none;
+    border: 1px solid #cedcde;
+  }
+  .guide :is(.trail, .series-links) a:is(:hover, :focus-visible) {
+    background: #123d49;
+    color: white;
+  }
+  .guide .trail a:is(:hover, :focus-visible) b {
+    color: #f5dca8;
+  }
+  .guide #days summary {
+    padding-block: 0.6rem;
+  }
+  .guide #days details {
+    padding-block: 0.35rem;
+  }
+  .guide #days label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+  }
+  .guide #days input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: #075f54;
+  }
+  .study-tools label {
+    flex-wrap: wrap;
+  }
+  .guide article footer a {
+    padding-block: 0.65rem;
+  }
 }
-@media screen and (max-width:540px) {
-  .guide .series-links {grid-template-columns:1fr 1fr;gap:.5rem}
-  .guide .series-links a {padding:.75rem;font-size:.92em}
-  .guide .trail a {padding:.75rem 1rem}
-  .guide #days ol {padding-left:1.4rem}
+@media screen and (max-width: 540px) {
+  .guide .series-links {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .guide .series-links a {
+    padding: 0.75rem;
+    font-size: 0.92em;
+  }
+  .guide .trail a {
+    padding: 0.75rem 1rem;
+  }
+  .guide #days ol {
+    padding-left: 1.4rem;
+  }
 }

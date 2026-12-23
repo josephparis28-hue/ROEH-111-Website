@@ -10,11 +10,11 @@ ROEH 111 brings three divisions together with one purpose: serving people throug
 
 ## Our divisions
 
-| Division | Purpose |
-| --- | --- |
-| [Digital](https://josephparis28-hue.github.io/ROEH-111-Website/digital.html) | Websites, technology and ongoing digital support. |
-| [Restore](https://josephparis28-hue.github.io/ROEH-111-Website/restore.html) | Repairs, property maintenance and improvements. |
-| [Life](https://josephparis28-hue.github.io/ROEH-111-Website/life.html) | Free Bible studies, reflections and resources for living by God's Word. |
+| Division                                                                     | Purpose                                                                 |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [Digital](https://josephparis28-hue.github.io/ROEH-111-Website/digital.html) | Websites, technology and ongoing digital support.                       |
+| [Restore](https://josephparis28-hue.github.io/ROEH-111-Website/restore.html) | Repairs, property maintenance and improvements.                         |
+| [Life](https://josephparis28-hue.github.io/ROEH-111-Website/life.html)       | Free Bible studies, reflections and resources for living by God's Word. |
 
 Our Twelve Pillars of Purpose express biblical principles, and our Twelve Standards of Excellence describe their practical application. Jesus Christ alone is the foundation. Each pillar and standard includes an NKJV Scripture reference linked to Blue Letter Bible.
 
@@ -32,23 +32,23 @@ Pricing is proposed for planning purposes. Final scope, costs and service availa
 
 ## Website structure
 
-| Files | Purpose |
-| --- | --- |
-| `index.html` | Homepage |
-| `digital.html`, `restore.html`, `life.html` | Division pages |
-| `pricing.html`, `contact.html` | Estimates and inquiries |
-| `about.html` | Organization, co-owners Joseph and Natalie Paris, and purpose |
-| `receiving-the-holy-spirit.html`, `water-baptism.html`, `speaking-in-tongues.html`, `renewing-the-mind.html`, `deliverance.html`, `dreams.html`, `divine-healing.html`, `biblical-prosperity.html`, `living-by-faith.html`, `kingdom-of-heaven.html`, `spiritual-authority.html`, `end-time-prophecy.html` | Bible studies |
-| `privacy.html`, `404.html` | Privacy and missing-page information |
-| `assets/styles/` | Site, atmospheric design, visual system and study styles |
-| `assets/scripts/` | Navigation, atmospheric and visual interactions, study and planning functionality |
-| `assets/scripts/config.js` | Public pricing and inquiry configuration |
-| `assets/brand/` | Brand marks and wordmark |
-| `assets/images/headers/` | Cinematic page heading backgrounds |
-| `assets/images/branches/` | Three shared branch images used on the homepage and corresponding division pages |
-| `assets/images/portfolio/` | Actual portfolio screenshots, separate from illustrations |
-| `sitemap.xml`, `robots.txt` | Search engine discovery |
-| `tests/`, `.github/workflows/` | Automated release checks |
+| Files                                                                                                                                                                                                                                                                                                      | Purpose                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `index.html`                                                                                                                                                                                                                                                                                               | Homepage                                                                          |
+| `digital.html`, `restore.html`, `life.html`                                                                                                                                                                                                                                                                | Division pages                                                                    |
+| `pricing.html`, `contact.html`                                                                                                                                                                                                                                                                             | Estimates and inquiries                                                           |
+| `about.html`                                                                                                                                                                                                                                                                                               | Organization, co-owners Joseph and Natalie Paris, and purpose                     |
+| `receiving-the-holy-spirit.html`, `water-baptism.html`, `speaking-in-tongues.html`, `renewing-the-mind.html`, `deliverance.html`, `dreams.html`, `divine-healing.html`, `biblical-prosperity.html`, `living-by-faith.html`, `kingdom-of-heaven.html`, `spiritual-authority.html`, `end-time-prophecy.html` | Bible studies                                                                     |
+| `privacy.html`, `404.html`                                                                                                                                                                                                                                                                                 | Privacy and missing-page information                                              |
+| `assets/styles/`                                                                                                                                                                                                                                                                                           | Site, atmospheric design, visual system and study styles                          |
+| `assets/scripts/`                                                                                                                                                                                                                                                                                          | Navigation, atmospheric and visual interactions, study and planning functionality |
+| `assets/scripts/config.js`                                                                                                                                                                                                                                                                                 | Public pricing and inquiry configuration                                          |
+| `assets/brand/`                                                                                                                                                                                                                                                                                            | Brand marks and wordmark                                                          |
+| `assets/images/headers/`                                                                                                                                                                                                                                                                                   | Cinematic page heading backgrounds                                                |
+| `assets/images/branches/`                                                                                                                                                                                                                                                                                  | Three shared branch images used on the homepage and corresponding division pages  |
+| `assets/images/portfolio/`                                                                                                                                                                                                                                                                                 | Actual portfolio screenshots, separate from illustrations                         |
+| `sitemap.xml`, `robots.txt`                                                                                                                                                                                                                                                                                | Search engine discovery                                                           |
+| `tests/`, `.github/workflows/`                                                                                                                                                                                                                                                                             | Automated release checks                                                          |
 
 Public HTML routes intentionally remain at the repository root to preserve existing links, SEO and saved reading-plan progress. Only code and image assets move into categorized directories. Legacy `work.html`, `faq.html` and `resources.html` URLs redirect to consolidated content. Old study filenames redirect to the descriptive study URLs, preserving lesson anchors and query strings. Browser-saved progress continues to use the original study identifiers. All Life resources are on `life.html`.
 
@@ -105,7 +105,6 @@ Lighthouse logs a warning when a page scores below 90 for performance. Its hoste
 ### Inquiry delivery checks
 
 Test Digital, Restore and Life separately using nonsensitive test details. Confirm submissions in Formspree and the notification inbox, both locally and on the published website. A Digital/Launch inquiry was recorded as delivered on December 7, 2026; Restore and Life delivery still require confirmation. Review service area, privacy practices and operational readiness before accepting customer information.
-
 
 ### Portfolio and image accuracy
 

@@ -1,75 +1,325 @@
 /* Interconnected visual world — symbolic geometry, not depictions of Heaven. */
-.world-hero{position:relative;isolation:isolate;overflow:hidden}
-.world-hero>.container{position:relative;z-index:2}
-.world-scene{position:relative;overflow:hidden;min-width:0;aspect-ratio:5/2;color:#f3f1eb;pointer-events:none}
-.world-hero>.world-scene{position:absolute;inset:0;aspect-ratio:auto;z-index:-1;opacity:.35;mask-image:linear-gradient(90deg,transparent 5%,#000 65%);background:transparent}
-.world-scene svg{width:100%;height:100%;display:block}
-.world-arch,.world-ray,.world-trace{fill:none;stroke:#e8d3a2;stroke-width:1.5;vector-effect:non-scaling-stroke}
-.world-arch{opacity:.3;stroke-width:2}.world-ray{opacity:.2}.world-trace{stroke:#f8e6ad;stroke-width:2.2}.world-node,.world-solid{fill:#164c52;stroke:#e8d3a2;stroke-width:2}
-.world-depth{transform-origin:50% 50%;transform:scale(calc(1 + var(--world-scroll,0)*.12))}
-
-.study-foundation{border:1px solid #527e85;border-radius:16px;padding:clamp(1rem,3vw,2rem);margin-block:1.5rem;background:#f3f1eb;color:#071d2b}
-.study-foundation a{color:#164c52}
-@media(prefers-reduced-motion:no-preference){
-.world-arrived .world-trace,.world-arrived .world-arch{stroke-dasharray:1200;animation:world-draw 1.8s ease-out both;animation-delay:calc(var(--i,0)*65ms)}
-.world-arrived .world-node,.world-arrived .world-solid{animation:world-form .8s ease-out both;animation-delay:calc(var(--i,0)*65ms);transform-box:fill-box;transform-origin:center}
- .world-arrived:is(.resource-card,.journey-card){animation:world-chapter .6s var(--ui-easing)}
-@keyframes world-draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
-@keyframes world-form{from{transform:scale(.8);opacity:.3}to{transform:scale(1);opacity:1}}
-@keyframes world-chapter{from{transform:translateY(8px)}to{transform:translateY(0)}}
+.world-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
-@media(max-width:600px){.world-hero>.world-scene{opacity:.3;mask-image:none}}
-@media(prefers-reduced-motion:reduce){.world-scene *{animation:none!important;transition:none!important}}
-@media print{.world-scene{display:none}}
+.world-hero > .container {
+  position: relative;
+  z-index: 2;
+}
+.world-scene {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  aspect-ratio: 5/2;
+  color: #f3f1eb;
+  pointer-events: none;
+}
+.world-hero > .world-scene {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  z-index: -1;
+  opacity: 0.35;
+  mask-image: linear-gradient(90deg, transparent 5%, #000 65%);
+  background: transparent;
+}
+.world-scene svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.world-arch,
+.world-ray,
+.world-trace {
+  fill: none;
+  stroke: #e8d3a2;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.world-arch {
+  opacity: 0.3;
+  stroke-width: 2;
+}
+.world-ray {
+  opacity: 0.2;
+}
+.world-trace {
+  stroke: #f8e6ad;
+  stroke-width: 2.2;
+}
+.world-node,
+.world-solid {
+  fill: #164c52;
+  stroke: #e8d3a2;
+  stroke-width: 2;
+}
+.world-depth {
+  transform-origin: 50% 50%;
+  transform: scale(calc(1 + var(--world-scroll, 0) * 0.12));
+}
 
+.study-foundation {
+  border: 1px solid #527e85;
+  border-radius: 16px;
+  padding: clamp(1rem, 3vw, 2rem);
+  margin-block: 1.5rem;
+  background: #f3f1eb;
+  color: #071d2b;
+}
+.study-foundation a {
+  color: #164c52;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .world-arrived .world-trace,
+  .world-arrived .world-arch {
+    stroke-dasharray: 1200;
+    animation: world-draw 1.8s ease-out both;
+    animation-delay: calc(var(--i, 0) * 65ms);
+  }
+  .world-arrived .world-node,
+  .world-arrived .world-solid {
+    animation: world-form 0.8s ease-out both;
+    animation-delay: calc(var(--i, 0) * 65ms);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .world-arrived:is(.resource-card, .journey-card) {
+    animation: world-chapter 0.6s var(--ui-easing);
+  }
+  @keyframes world-draw {
+    from {
+      stroke-dashoffset: 1200;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes world-form {
+    from {
+      transform: scale(0.8);
+      opacity: 0.3;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes world-chapter {
+    from {
+      transform: translateY(8px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+@media (max-width: 600px) {
+  .world-hero > .world-scene {
+    opacity: 0.3;
+    mask-image: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-scene * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .world-scene {
+    display: none;
+  }
+}
 
 /* Architectural visual foundation */
-.world-scene{background:radial-gradient(ellipse at 50% 32%,#426e70 0%,#123d49 38%,#061923 80%);border-radius:16px}
-.world-hero>.world-scene{border-radius:0}
-.world-arch{stroke:#c3a66e;opacity:.48}
-.world-ray{stroke:#e8d8b0;opacity:.25}
-.world-object{filter:drop-shadow(0 4px 7px #061923)}
-.restore-explorer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:center;margin-block:2rem;padding:clamp(1rem,3vw,2rem);background:#061923;color:#f3f1eb;border:1px solid #c3a66e;border-radius:20px}
-.restore-explorer h3,.restore-explorer p,.restore-explorer [data-area-description]{color:#f3f1eb;opacity:1}
-.restore-explorer > *{min-inline-size:0}
-.restore-explorer svg{display:block;width:100%;max-width:100%;height:auto}
-.restore-explorer-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
-.restore-explorer button{min-height:44px;border:1px solid #c3a66e;border-radius:8px;background:#123d49;color:#f3f1eb;padding:.65rem;font:inherit;cursor:pointer;min-inline-size:0;overflow-wrap:anywhere}
-.restore-explorer button[aria-pressed=true]{background:#e8d8b0;color:#061923}
-.restore-explorer button:focus-visible{outline:3px solid #e8d8b0;outline-offset:3px}
-.restore-explorer [data-zone]{transition:fill .3s ease,stroke .3s ease}
-.restore-explorer [data-zone].active{fill:#e8d8b0;stroke:#fff4ce}
-.restore-explorer a{color:#e8d8b0}
-@media(max-width:720px){.restore-explorer{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:360px){.restore-explorer-controls{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.restore-explorer [data-zone]{transition:none}}
+.world-scene {
+  background: radial-gradient(ellipse at 50% 32%, #426e70 0%, #123d49 38%, #061923 80%);
+  border-radius: 16px;
+}
+.world-hero > .world-scene {
+  border-radius: 0;
+}
+.world-arch {
+  stroke: #c3a66e;
+  opacity: 0.48;
+}
+.world-ray {
+  stroke: #e8d8b0;
+  opacity: 0.25;
+}
+.world-object {
+  filter: drop-shadow(0 4px 7px #061923);
+}
+.restore-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: center;
+  margin-block: 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #061923;
+  color: #f3f1eb;
+  border: 1px solid #c3a66e;
+  border-radius: 20px;
+}
+.restore-explorer h3,
+.restore-explorer p,
+.restore-explorer [data-area-description] {
+  color: #f3f1eb;
+  opacity: 1;
+}
+.restore-explorer > * {
+  min-inline-size: 0;
+}
+.restore-explorer svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.restore-explorer-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.restore-explorer button {
+  min-height: 44px;
+  border: 1px solid #c3a66e;
+  border-radius: 8px;
+  background: #123d49;
+  color: #f3f1eb;
+  padding: 0.65rem;
+  font: inherit;
+  cursor: pointer;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.restore-explorer button[aria-pressed='true'] {
+  background: #e8d8b0;
+  color: #061923;
+}
+.restore-explorer button:focus-visible {
+  outline: 3px solid #e8d8b0;
+  outline-offset: 3px;
+}
+.restore-explorer [data-zone] {
+  transition:
+    fill 0.3s ease,
+    stroke 0.3s ease;
+}
+.restore-explorer [data-zone].active {
+  fill: #e8d8b0;
+  stroke: #fff4ce;
+}
+.restore-explorer a {
+  color: #e8d8b0;
+}
+@media (max-width: 720px) {
+  .restore-explorer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 360px) {
+  .restore-explorer-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .restore-explorer [data-zone] {
+    transition: none;
+  }
+}
 
-.resource-card>.world-scene,.service-tile>.world-scene{aspect-ratio: 16/7;margin-bottom:1rem;border-radius:10px}.resource-card>.world-scene svg,.service-tile>.world-scene svg{object-fit:contain}.service-tile:has(>.world-scene)>.service-symbol{display:none}
+.resource-card > .world-scene,
+.service-tile > .world-scene {
+  aspect-ratio: 16/7;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+}
+.resource-card > .world-scene svg,
+.service-tile > .world-scene svg {
+  object-fit: contain;
+}
+.service-tile:has(> .world-scene) > .service-symbol {
+  display: none;
+}
 
-@media(prefers-reduced-motion:no-preference){.world-arrived:is(.service-tile,.planning-panel){animation:world-chapter .65s var(--ui-easing)}.world-arrived .world-object{animation:world-depth-arrive .9s ease-out both}@keyframes world-depth-arrive{from{transform:translateY(10px)}to{transform:translateY(0)}}}
+@media (prefers-reduced-motion: no-preference) {
+  .world-arrived:is(.service-tile, .planning-panel) {
+    animation: world-chapter 0.65s var(--ui-easing);
+  }
+  .world-arrived .world-object {
+    animation: world-depth-arrive 0.9s ease-out both;
+  }
+  @keyframes world-depth-arrive {
+    from {
+      transform: translateY(10px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
 
-.world-foundation{filter:drop-shadow(0 5px 6px #061923)}.world-scene:not(.world-hero>.world-scene){border:1px solid #c3a66e}.world-solid{fill:var(--world-material,#123d49);stroke:#e8d8b0}
-@media(prefers-reduced-motion:no-preference){.world-arrived .world-foundation{animation:world-depth-arrive .65s ease-out both}}
+.world-foundation {
+  filter: drop-shadow(0 5px 6px #061923);
+}
+.world-scene:not(.world-hero > .world-scene) {
+  border: 1px solid #c3a66e;
+}
+.world-solid {
+  fill: var(--world-material, #123d49);
+  stroke: #e8d8b0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .world-arrived .world-foundation {
+    animation: world-depth-arrive 0.65s ease-out both;
+  }
+}
 
 /* Keep the linework subtle over hero photos and gradients. */
-.world-hero>.world-scene :is(.world-trace,.world-node,.world-solid){stroke:#c8b48d}
-.world-hero>.world-scene :is(.world-arch,.world-ray){stroke:#bda87f}
+.world-hero > .world-scene :is(.world-trace, .world-node, .world-solid) {
+  stroke: #c8b48d;
+}
+.world-hero > .world-scene :is(.world-arch, .world-ray) {
+  stroke: #bda87f;
+}
 /* Keep interior header symbols clear of the title at every width. */
-.subhero.world-hero>.world-scene{
- inset:clamp(92px,8vw,126px) max(var(--page-gutter),calc((100% - var(--container))/2)) 5% 53%;
- mask-image:none;
+.subhero.world-hero > .world-scene {
+  inset: clamp(92px, 8vw, 126px) max(var(--page-gutter), calc((100% - var(--container)) / 2)) 5% 53%;
+  mask-image: none;
 }
-@media(max-width:920px){
- .subhero.world-hero>.world-scene{left:61%;right:0}
+@media (max-width: 920px) {
+  .subhero.world-hero > .world-scene {
+    left: 61%;
+    right: 0;
+  }
 }
-@media(max-width:640px){
- .subhero.world-hero>.world-scene{inset:76px 0 auto;height:134px;opacity:.3}
+@media (max-width: 640px) {
+  .subhero.world-hero > .world-scene {
+    inset: 76px 0 auto;
+    height: 134px;
+    opacity: 0.3;
+  }
 }
-.restore-explorer>.world-scene{aspect-ratio:5/2;background:transparent;border:0;border-radius:0}
-.restore-explorer .world-depth{transform:none}
-.restore-explorer [aria-live]{margin-top:1rem}
+.restore-explorer > .world-scene {
+  aspect-ratio: 5/2;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.restore-explorer .world-depth {
+  transform: none;
+}
+.restore-explorer [aria-live] {
+  margin-top: 1rem;
+}
 
 /* Arrival for card components, independent of the heading overlays. */
-@media(prefers-reduced-motion:no-preference){
- .world-arrived:is(.package,.value-grid article,.price-preview-grid article){animation:world-chapter .55s var(--ui-easing)}
+@media (prefers-reduced-motion: no-preference) {
+  .world-arrived:is(.package, .value-grid article, .price-preview-grid article) {
+    animation: world-chapter 0.55s var(--ui-easing);
+  }
 }
