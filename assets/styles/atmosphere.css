@@ -275,3 +275,42 @@
   @keyframes living-light { from { opacity:.88; } to { opacity:1; } }
 }
 @media (prefers-reduced-motion:reduce) { .stage-background,.subhero::before,.subhero::after,.stage-backgrounds::after { animation:none!important; transition:none!important; transform:none!important; } }
+
+/* Motion is decorative, runs once per entrance and settles within five seconds. */
+.hero-motion {
+  position:absolute; pointer-events:none; overflow:hidden; max-width:none;
+  fill:none; stroke-linecap:round; opacity:0;
+}
+.subhero > .hero-motion { z-index:-2 }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .hero-motion { opacity:1 }
+  .subhero:is(.digital-hero,.restore-hero)::before { animation:none }
+  .signal { stroke:#bafcff; stroke-width:3; stroke-dasharray:5 100;
+    filter:drop-shadow(0 0 4px #27e5ed); animation:transmit 3.1s ease-in-out both }
+  .beacon { stroke:#ffedb3; stroke-width:2; transform-box:fill-box; transform-origin:center;
+    animation:beacon 1.25s ease-out both }
+  .ripple { stroke:#fff3c4; stroke-width:2.3; animation:ripple 1.14s ease-in-out 2 both }
+  .renewal { fill:#ffe07c; filter:blur(65px); animation:renewal 4.6s ease-in-out both }
+  @keyframes transmit {
+    from { stroke-dashoffset:5; opacity:0 }
+    15%,80% { opacity:.96 }
+    to { stroke-dashoffset:-100; opacity:0 }
+  }
+  @keyframes beacon { from { transform:scale(.4); opacity:1 } to { transform:scale(3); opacity:0 } }
+  @keyframes ripple {
+    from { opacity:0; transform:translateY(-4px) }
+    45% { opacity:.85 }
+    to { opacity:0; transform:translateY(9px) }
+  }
+  @keyframes renewal {
+    from { opacity:0; transform:translate(-340px,-70px) }
+    50% { opacity:.19 }
+    to { opacity:0; transform:translate(65px,45px) }
+  }
+  @supports (view-transition-name: division) {
+    .stage,.subhero { view-transition-name:division }
+    .site-header { view-transition-name:site-navigation }
+    ::view-transition-group(division) { animation-duration:.55s; animation-timing-function:cubic-bezier(.22,.61,.36,1) }
+    ::view-transition-group(site-navigation) { animation-duration:.24s }
+  }
+}
