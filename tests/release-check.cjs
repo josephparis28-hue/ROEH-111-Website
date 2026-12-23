@@ -43,7 +43,10 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
        : await page.locator('.stage-background[data-background="digital"]').evaluate(el=>getComputedStyle(el).backgroundImage);
      assert.match(background,/assets\/images\/headers\/hero-.*\.webp/,'Expected the organized atmospheric hero asset');
      if (file === 'digital.html' || file === 'restore.html') {
-      assert.match(background,new RegExp('hero-'+file.replace('.html','')+'\\.webp'),'Expected the approved division hero');
+      const variant = width <= 760 ? '-mobile' : '';
+      const hero = 'hero-' + file.replace('.html', '') + variant + '.webp';
+      assert(background.includes('/headers/' + hero), 'Expected the approved division hero: ' + hero);
+      assert.equal(await page.locator('link[rel="preload"][as="image"]').evaluateAll(links => links.filter(link => matchMedia(link.media).matches).map(link => link.href.split('/').pop()).join(',')), hero, 'Preload must match the displayed hero');
       assert.equal(await page.locator('.subhero > .world-heading').isVisible(),false,'Approved artwork should not be obscured by the old overlay');
      }
     }
