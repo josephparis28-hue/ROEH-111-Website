@@ -42,6 +42,13 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
        ? await page.locator('.subhero').evaluate(el=>getComputedStyle(el,'::before').backgroundImage)
        : await page.locator('.stage-background[data-background="digital"]').evaluate(el=>getComputedStyle(el).backgroundImage);
      assert.match(background,/assets\/images\/headers\/hero-.*\.webp/,'Expected the organized atmospheric hero asset');
+     if (file === 'digital.html' || file === 'restore.html') {
+      const variant = width <= 760 ? '-mobile' : '';
+      const hero = 'hero-' + file.replace('.html', '') + variant + '.webp';
+      assert(background.includes('/headers/' + hero), 'Expected the approved division hero: ' + hero);
+      assert.equal(await page.locator('link[rel="preload"][as="image"]').evaluateAll(links => links.filter(link => matchMedia(link.media).matches).map(link => link.href.split('/').pop()).join(',')), hero, 'Preload must match the displayed hero');
+      assert.equal(await page.locator('.subhero > .world-heading').isVisible(),false,'Approved artwork should not be obscured by the old overlay');
+     }
     }
     const branches = ['digital','restore','life'];
     const expectedImages = file === 'index.html' ? branches : branches.filter(branch => file === branch+'.html');
@@ -50,7 +57,7 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
      assert.equal(await image.count(),1,'Expected one shared '+branch+' photo');
      await image.scrollIntoViewIfNeeded();
      await image.evaluate(img=>img.decode());
-     assert.deepEqual(await image.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[768,512],'Incorrect or unavailable branch image');
+     assert.deepEqual(await image.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[768,branch === 'life' ? 512 : 432],'Incorrect or unavailable branch image');
     }
     const a11y = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     assert.equal(a11y.violations.length,0,a11y.violations.map(v=>v.id+': '+v.nodes.map(n=>n.target.join(' ')).join(', ')).join('; '));

@@ -257,6 +257,9 @@ p {
   border-bottom: 1.5px solid currentColor;
   padding-bottom: 2px;
   display: inline-block;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .text-link:hover {
