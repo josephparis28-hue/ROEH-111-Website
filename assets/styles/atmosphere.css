@@ -55,7 +55,7 @@
  /* Heading photography and the branch feature images share a color-matched visual direction. */
  .stage,.subhero{background:var(--fa-night);border-block-end:0}
  .subhero::before{--photo:var(--fa-hero);background:var(--fa-hero) 57% center / cover no-repeat}
- .subhero::after,.stage-backgrounds::after{background:linear-gradient(90deg,#071923ed 0%,#071923c9 38%,#0719233d 69%,#07192314 100%),linear-gradient(0deg,var(--fa-night) 0%,transparent 36%),radial-gradient(ellipse at 78% 30%,color-mix(in srgb,var(--fa-light) 20%,transparent),transparent 56%)}
+
  .stage h2,.subhero h1{max-width:min(16ch,49vw);font-family:inherit;text-shadow:0 3px 14px #06192366}
  .stage .eyebrow,.subhero .eyebrow{color:var(--fa-light)}
  .stage .showcase-panel{max-width:570px}
@@ -77,7 +77,7 @@
 }
 @media screen and (max-width:640px){
  .subhero::before{background-size:auto 350px;background-position:72% 0}
- .subhero::after,.stage-backgrounds::after{background:linear-gradient(0deg,var(--fa-night) 9%,#071923e8 35%,#07192394 63%,#07192318 100%)}
+
  .stage.world-hero>.world-heading,.subhero.world-hero>.world-heading{inset:76px 5% auto;height:132px;opacity:.89}
  .stage.world-hero>.world-heading{height:158px}
  .stage h2,.subhero h1{max-width:100%}
@@ -236,12 +236,6 @@
   .subhero:is(.digital-hero,.restore-hero) > .world-heading { display:none; }
   .stage-background:is([data-background="digital"],[data-background="restore"]),
   .subhero:is(.digital-hero,.restore-hero)::before { background-position:66% center; }
-  .stage:is([data-scene="digital"],[data-scene="restore"]) .stage-backgrounds::after,
-  .subhero:is(.digital-hero,.restore-hero)::after {
-    background:linear-gradient(90deg,color-mix(in srgb,var(--fa-night) 90%,transparent) 0%,color-mix(in srgb,var(--fa-night) 64%,transparent) 38%,transparent 75%),
-      linear-gradient(0deg,var(--fa-night),transparent 24%),
-      linear-gradient(180deg,#07192362,transparent 18%);
-  }
   .subhero:is(.digital-hero,.restore-hero) { min-height:clamp(440px,53vw,620px); display:grid; align-items:center; padding-block:120px 74px; }
   .stage :is(.showcase-panel,.stage-actions),.subhero>.container { min-width:0; }
   :is(.digital-card,.restore-card) .branch-card-image { object-position:70% center; }
@@ -261,10 +255,8 @@
 }
 @media screen and (max-width:640px) {
   .stage-background:is([data-background="digital"],[data-background="restore"]) { background-size:auto 50%; background-position:72% top; }
-  .stage:is([data-scene="digital"],[data-scene="restore"]) .stage-backgrounds::after { background:linear-gradient(0deg,var(--fa-night) 44%,transparent 76%),linear-gradient(180deg,#07192399,transparent 22%); }
   .stage:is([data-scene="digital"],[data-scene="restore"]) .stage-inner { min-height:clamp(640px,88svh,760px); padding-block:clamp(275px,42svh,360px) 22px; gap:28px; }
   .subhero:is(.digital-hero,.restore-hero)::before { background-size:auto 340px; background-position:72% top; }
-  .subhero:is(.digital-hero,.restore-hero)::after { background:linear-gradient(0deg,var(--fa-night) 42%,transparent 76%),linear-gradient(180deg,#07192399,transparent 22%); }
   .subhero:is(.digital-hero,.restore-hero) { min-height:520px; padding-block:265px 42px; align-items:end; }
   .journey-card:is(.digital-card,.restore-card) .journey-visual { min-height:180px; }
 }
@@ -313,4 +305,51 @@
     ::view-transition-group(division) { animation-duration:.55s; animation-timing-function:cubic-bezier(.22,.61,.36,1) }
     ::view-transition-group(site-navigation) { animation-duration:.24s }
   }
+}
+
+/* Shared contrast, accent and responsive image treatment. */
+@media screen{
+.world-hero{--header-glow:var(--fa-light);--header-shade:var(--fa-night)}
+.digital-hero,.stage[data-scene=digital]{--header-glow:#88f5e1;--header-shade:#071f32}
+.restore-hero,.stage[data-scene=restore]{--header-glow:#ffdc8e;--header-shade:#0c291f}
+.contact-hero{--header-glow:#a1efde}
+.privacy-hero{--header-glow:#c6e0ee}
+.world-hero .eyebrow{color:var(--header-glow)}
+.world-hero .eyebrow::before{background:linear-gradient(90deg,#cda353,var(--header-glow))}
+.world-hero .world-heading .heading-object>path,.world-hero .world-heading .heading-object>g{stroke:var(--header-glow);stroke-width:4;filter:drop-shadow(0 0 7px #ffd390ab)}
+.world-hero .world-heading .heading-halo{opacity:1}
+.world-hero>.world-heading[data-world-scene]{opacity:1}
+.privacy-hero .world-heading *{animation:none!important}
+.stage.world-hero .stage-backgrounds::after,.subhero.world-hero::after{background:linear-gradient(180deg,#031422aa,transparent 18%),linear-gradient(90deg,var(--header-shade),color-mix(in srgb,var(--header-shade) 75%,transparent) 36%,transparent 71%),linear-gradient(0deg,#061a26b0,transparent 22%)}
+}
+@media screen and (max-width:640px){
+.stage.world-hero .stage-backgrounds::after,.subhero.world-hero::after{background:linear-gradient(180deg,#031422aa,transparent 85px,transparent var(--clear,140px),color-mix(in srgb,var(--header-shade) 88%,transparent) var(--text,225px),var(--header-shade) var(--end,330px))}
+.subhero:is(.restore-hero,.digital-hero){--clear:183px;--text:265px;--end:335px}
+.stage:is([data-scene=digital],[data-scene=restore]){--clear:30%;--text:46%;--end:50%}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .world-heading path[pathLength] {
+    stroke-dasharray:100;
+    animation:draw-emblem 1.65s ease-out var(--delay) backwards;
+    transform-box:fill-box;
+    transform-origin:center;
+  }
+  [data-world-scene="studies"].world-heading .heading-object { animation:descend 1.6s ease-out both }
+  [data-world-scene="baptism"].world-heading path.line,
+  [data-world-scene="tongues"].world-heading path.line { animation-name:spread }
+  [data-world-scene="prosperity"].world-heading path[pathLength] { transform-origin:bottom; animation-name:sprout }
+  [data-world-scene="dreams"].world-heading path.line { animation:starlight 1.5s ease-in-out 2 }
+  .world-heading path.link-left { animation-name:release-left }
+  .world-heading path.link-right { animation-name:release-right }
+  .hero-motion .converge {
+    stroke:#ffeaba; stroke-width:2.5; stroke-dasharray:22 100;
+    animation:transmit 2.4s ease-out both;
+  }
+  @keyframes draw-emblem { from { stroke-dashoffset:100; fill-opacity:0 } to { stroke-dashoffset:0; fill-opacity:1 } }
+  @keyframes descend { from { transform:translateY(-40px); opacity:0 } }
+  @keyframes spread { from { transform:scaleX(.1); opacity:0 } }
+  @keyframes sprout { from { transform:scale(.35); opacity:0 } }
+  @keyframes starlight { 50% { opacity:.36 } }
+  @keyframes release-left { from { transform:translateX(19px) } }
+  @keyframes release-right { from { transform:translateX(-19px) } }
 }

@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH});
   fs.mkdirSync('preview-screenshots', {recursive:true});
   const overflow=[];
   try {
@@ -10,13 +10,20 @@ const fs = require('node:fs');
       const page = await browser.newPage({viewport:{width,height}});
       const errors=[];
       page.on('pageerror',e=>errors.push(e.message));
-      for (const name of ['index','digital','restore','life']) {
+      const pages=fs.readdirSync('.').filter(p=>p.endsWith('.html') && fs.readFileSync(p,'utf8').includes('assets/styles/atmosphere.css'));
+      assert.equal(pages.length,20);
+      for (const file of pages) {
+        const name=file.slice(0,-5);
         await page.goto('http://127.0.0.1:8080/'+name+'.html');
-        if(name!=='life') {
+        await page.locator('.world-heading').waitFor({state:'attached',timeout:4000});
+        if(['index','restore','digital'].includes(name)) {
           await page.locator('.hero-motion').waitFor({timeout:4000});
+          if(name==="index") assert.equal(await page.locator(".converge").count(),3);
           assert(await page.locator(name==='restore'?'.ripple':'.signal').count());
         }
-        await page.waitForTimeout(1200);
+        else if(name==='privacy') assert.equal(await page.locator('.world-heading').evaluate(el=>el.getAnimations({subtree:true}).length),0);
+        else assert(await page.locator('.world-heading path[pathLength]').count(),name);
+        await page.waitForTimeout(1450);
         const detail = await page.evaluate(() => {
           if (document.documentElement.scrollWidth<=innerWidth+1) return null;
           return [document.documentElement.scrollWidth,...Array.from(document.querySelectorAll('body *'))

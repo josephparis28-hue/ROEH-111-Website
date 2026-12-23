@@ -64,6 +64,14 @@
     const host=home ? hero.querySelector('[data-background="'+kind+'"]') : hero;
     layer=draw(host,'svg',{'aria-hidden':true,focusable:false,class:'hero-motion',viewBox:'0 0 1672 941'});
     fit();
+    if (home) {
+      // Three branches meet at the horizon of each active landscape.
+      const [x,y]=kind==='digital'?[1105,230]:[953,421];
+      for (const offset of [-100,0,100]) {
+        draw(layer,'path',{class:'converge',pathLength:100,
+          d:`M${x-300} ${y+offset+90} Q${x-140} ${y+offset} ${x} ${y}`});
+      }
+    }
     (kind==='digital'?network:water)(layer);
   }
   new ResizeObserver(fit).observe(hero);
