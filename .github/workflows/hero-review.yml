@@ -1,0 +1,26 @@
+name: Responsive hero review
+on:
+  push:
+    branches: [far-above-motion]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install --no-save playwright && npx playwright install chromium
+      - run: |
+          python3 -m http.server 8080 > /tmp/roeh-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://localhost:8080/ > /dev/null
+          node tests/hero-review.cjs
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: responsive-hero-review
+          path: preview-screenshots/

@@ -2416,7 +2416,6 @@ html:has(.page-chapters) { scroll-padding-top: 164px; }
 .stage[data-scene="digital"] [data-background="digital"],.stage[data-scene="restore"] [data-background="restore"],.stage[data-scene="life"] [data-background="life"]{opacity:1}
 .stage-backgrounds::after{content:"";position:absolute;inset:0;background:var(--hero-shade);pointer-events:none}
 .stage-inner{position:relative;z-index:1}
-@media(prefers-reduced-motion:no-preference){.stage-background{transition:opacity .55s ease-in-out}}
 @media(max-width:640px){.stage-background{background-position:65% center}.stage-backgrounds::after{background:linear-gradient(0deg,#071322fa 5%,#071322db 42%,#07132240 100%)}}
 @media print{.stage-backgrounds{display:none}}
 

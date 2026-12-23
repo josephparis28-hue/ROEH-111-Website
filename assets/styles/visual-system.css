@@ -22,7 +22,6 @@
 @media(prefers-reduced-motion:reduce){.world-scene *{animation:none!important;transition:none!important}}
 @media print{.world-scene{display:none}}
 
-@media(prefers-reduced-motion:no-preference){@supports(view-transition-name:root){@view-transition{navigation:auto}}}
 
 /* Architectural visual foundation */
 .world-scene{background:radial-gradient(ellipse at 50% 32%,#426e70 0%,#123d49 38%,#061923 80%);border-radius:16px}
