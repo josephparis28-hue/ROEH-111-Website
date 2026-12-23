@@ -23,25 +23,3 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: responsive-hero-review
-          path: preview-screenshots/
-      - if: always()
-        run: |
-          python3 -m pip install pillow
-          python3 - <<'PY'
-          from PIL import Image
-          import base64, io, pathlib
-          for page in ['index','digital','restore','life']:
-              sheet = Image.new('RGB',(1150,360),'#555555')
-              x = 0
-              for width in [320,390,768,1440]:
-                  path=pathlib.Path(f'preview-screenshots/{page}-{width}.jpg')
-                  if not path.exists(): continue
-                  im=Image.open(path)
-                  im.thumbnail((495,360))
-                  sheet.paste(im,(x,0))
-                  x += im.width+3
-              output=io.BytesIO()
-              sheet.save(output,'JPEG',quality=70)
-              data=base64.b64encode(output.getvalue()).decode()
-              for i in range(0,len(data),4000): print(f'REVIEW-{page} '+data[i:i+4000])
-          PY

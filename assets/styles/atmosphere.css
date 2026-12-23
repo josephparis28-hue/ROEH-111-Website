@@ -144,7 +144,7 @@
  @keyframes network-flow{to{stroke-dashoffset:-32}}
  .network-node{transition:border-color .18s,box-shadow .18s,background .18s}
 }
-@media(max-width:760px){
+@media(max-width:900px){
  .neural-map{aspect-ratio:1.15}
  .network-node{padding:5px;min-width:44px;min-height:44px;justify-content:center;border-radius:50%}
  .network-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
