@@ -28,7 +28,14 @@ execFileSync('python3', ['tools/check_site.py'], {stdio:'inherit'});
     }
     await page.locator('main').waitFor({state:'attached'});
     assert(await page.locator('main').count(), 'Missing main');
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2), 'Horizontal overflow');
+    const overflow = await page.evaluate(() => {
+      const width = innerWidth;
+      return {width, scrollWidth: document.documentElement.scrollWidth, elements: [...document.querySelectorAll('body *')].map(el => {
+        const rect = el.getBoundingClientRect();
+        return {tag: el.tagName, id: el.id, class: el.getAttribute('class'), left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), scrollWidth: el.scrollWidth, clientWidth: el.clientWidth};
+      }).filter(el => el.right > width + 2 || el.left < -2).sort((a,b)=>b.right-a.right).slice(0,20)};
+    });
+    assert(overflow.scrollWidth <= overflow.width+2, 'Horizontal overflow: '+JSON.stringify(overflow));
     if(!redirects[file] && file!=='404.html'){
      assert.equal(await page.locator('main > :is(.stage,.subhero) > .world-heading').count(),1,'Expected one heading-only overlay');
      const background = await page.locator('.subhero').count()
