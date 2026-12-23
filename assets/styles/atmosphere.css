@@ -284,7 +284,7 @@
   .ripple { stroke:#fff3c4; stroke-width:2.3; animation:ripple 1.14s ease-in-out 2 both }
   .renewal { fill:#ffe07c; filter:blur(65px); animation:renewal 4.6s ease-in-out both }
   @keyframes transmit {
-    from { stroke-dashoffset:5; opacity:0 }
+    from { stroke-dashoffset:22; opacity:0 }
     15%,80% { opacity:.96 }
     to { stroke-dashoffset:-100; opacity:0 }
   }
@@ -313,13 +313,12 @@
 .digital-hero,.stage[data-scene=digital]{--header-glow:#88f5e1;--header-shade:#071f32}
 .restore-hero,.stage[data-scene=restore]{--header-glow:#ffdc8e;--header-shade:#0c291f}
 .contact-hero{--header-glow:#a1efde}
-.privacy-hero{--header-glow:#c6e0ee}
+
 .world-hero .eyebrow{color:var(--header-glow)}
 .world-hero .eyebrow::before{background:linear-gradient(90deg,#cda353,var(--header-glow))}
 .world-hero .world-heading .heading-object>path,.world-hero .world-heading .heading-object>g{stroke:var(--header-glow);stroke-width:4;filter:drop-shadow(0 0 7px #ffd390ab)}
 .world-hero .world-heading .heading-halo{opacity:1}
 .world-hero>.world-heading[data-world-scene]{opacity:1}
-.privacy-hero .world-heading *{animation:none!important}
 .stage.world-hero .stage-backgrounds::after,.subhero.world-hero::after{background:linear-gradient(180deg,#031422aa,transparent 18%),linear-gradient(90deg,var(--header-shade),color-mix(in srgb,var(--header-shade) 75%,transparent) 36%,transparent 71%),linear-gradient(0deg,#061a26b0,transparent 22%)}
 }
 @media screen and (max-width:640px){
@@ -341,6 +340,18 @@
   [data-world-scene="dreams"].world-heading path.line { animation:starlight 1.5s ease-in-out 2 }
   .world-heading path.link-left { animation-name:release-left }
   .world-heading path.link-right { animation-name:release-right }
+  .world-heading[data-world-scene="life"] .heading-halo {
+    animation:bible-light 3.6s ease-out both;
+  }
+  @keyframes bible-light {
+    from { opacity:0; transform:translate(55px,155px) }
+    52% { opacity:1 }
+    to { opacity:.85; transform:translate(0,0) }
+  }
+  .hero-motion .gold-trail {
+    stroke:#fff0b5; stroke-width:4; stroke-dasharray:12 100;
+    animation:transmit 3.6s ease-in-out both;
+  }
   .hero-motion .converge {
     stroke:#ffeaba; stroke-width:2.5; stroke-dasharray:22 100;
     animation:transmit 2.4s ease-out both;

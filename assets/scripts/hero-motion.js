@@ -21,7 +21,11 @@
     parent.append(el);
     return el;
   }
+  function trace(svg,d) {
+    draw(svg,'path',{d,pathLength:100,class:'gold-trail'});
+  }
   function network(svg) {
+    trace(svg,'M1400 747 Q1150 678 920 684 C630 620 1350 670 1030 605 S1490 500 1290 440 S865 365 1110 222');
     routes.forEach((d,i) => {
       const line = draw(svg,'path',{d,pathLength:100,class:'signal'});
       line.style.animationDelay = (i * .32)+'s';
@@ -32,6 +36,7 @@
     });
   }
   function water(svg) {
+    trace(svg,'M817 925 C600 733 1370 675 1050 493 S1080 467 977 362 Q963 281 1002 169');
     // Reflections widen toward the viewer along the two bends in the river.
     const banks = [[421,953,57],[465,1030,69],[521,1110,67],[573,1107,116],
       [625,991,117],[678,941,131],[743,1050,118],[817,1060,135],[905,1025,128]];
@@ -46,7 +51,7 @@
     });
     draw(svg,'ellipse',{cx:1240,cy:545,rx:440,ry:188,class:'renewal'});
   }
-  let layer, visible=false;
+  let layer, visible=false, played;
   function fit() {
     if (!layer) return;
     const width=hero.clientWidth, height=hero.clientHeight;
@@ -57,10 +62,14 @@
       left:(width-w)*(small ? .72 : .66)+'px',top:(small?0:(height-h)/2)+'px'});
   }
   function refresh() {
+    if (layer && visible && !document.hidden && !reduced.matches && played===scene()) return;
     layer?.remove();
     layer=null;
     const kind=scene();
+    if (kind==='life') played=null;
     if (!visible || document.hidden || reduced.matches || !['digital','restore'].includes(kind)) return;
+    if (played===kind) return;
+    played=kind;
     const host=home ? hero.querySelector('[data-background="'+kind+'"]') : hero;
     layer=draw(host,'svg',{'aria-hidden':true,focusable:false,class:'hero-motion',viewBox:'0 0 1672 941'});
     fit();
