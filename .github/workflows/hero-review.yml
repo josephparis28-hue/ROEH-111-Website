@@ -1,7 +1,7 @@
 name: Responsive hero review
 on:
   push:
-    branches: [far-above-motion]
+    branches: [far-above-motion, header-light]
   workflow_dispatch:
 permissions:
   contents: read

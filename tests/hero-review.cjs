@@ -18,10 +18,10 @@ const fs = require('node:fs');
         await page.locator('.world-heading').waitFor({state:'attached',timeout:4000});
         if(['index','restore','digital'].includes(name)) {
           await page.locator('.hero-motion').waitFor({timeout:4000});
+          assert.equal(await page.locator('.gold-trail').count(),1);
           if(name==="index") assert.equal(await page.locator(".converge").count(),3);
           assert(await page.locator(name==='restore'?'.ripple':'.signal').count());
         }
-        else if(name==='privacy') assert.equal(await page.locator('.world-heading').evaluate(el=>el.getAnimations({subtree:true}).length),0);
         else assert(await page.locator('.world-heading path[pathLength]').count(),name);
         await page.waitForTimeout(1450);
         const detail = await page.evaluate(() => {

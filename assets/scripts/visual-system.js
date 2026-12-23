@@ -57,7 +57,7 @@ const init=()=>{
     glyph.innerHTML=headerArt[kind]||headerArt.about;
     glyph.querySelectorAll('.line').forEach(p=>p.setAttribute('fill','none'));
    }
-   if(!['privacy','digital','restore'].includes(kind)){
+   if(!['digital','restore'].includes(kind)){
     object.querySelectorAll('path').forEach((path,index)=>{
      path.setAttribute('pathLength','100');
      path.style.setProperty('--delay',Math.min(index,6)*.13+'s');
