@@ -1,7 +1,7 @@
 name: Performance audit
 on:
   push:
-    branches: [main, far-above-overhaul, far-above-5-preview, far-above-51-organization]
+    branches: [main, far-above-overhaul, far-above-5-preview, far-above-51-organization, far-above-living-kingdom]
   workflow_dispatch:
 permissions:
   contents: read

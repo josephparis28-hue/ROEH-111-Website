@@ -45,7 +45,7 @@ Pricing is proposed for planning purposes. Final scope, costs and service availa
 | `assets/scripts/config.js` | Public pricing and inquiry configuration |
 | `assets/brand/` | Brand marks and wordmark |
 | `assets/images/headers/` | Cinematic page heading backgrounds |
-| `assets/images/branches/` | Three shared branch photos used on the homepage and corresponding division pages |
+| `assets/images/branches/` | Three shared branch images used on the homepage and corresponding division pages |
 | `assets/images/portfolio/` | Actual portfolio screenshots, separate from illustrations |
 | `sitemap.xml`, `robots.txt` | Search engine discovery |
 | `tests/`, `.github/workflows/` | Automated release checks |
@@ -70,7 +70,7 @@ Open `http://localhost:8000` in a browser. VS Code Live Server is also suitable.
 
 Keep pricing and public inquiry settings in `assets/scripts/config.js`. When changing prices, update the corresponding static HTML fallback values and service terms. Never store private credentials or account tokens in client-side code.
 
-Maintain consistent navigation, typography, Ocean Depth colors, spacing and accessible interactions across all pages. Preserve Scripture references, study content, the Twelve Pillars and Twelve Standards when making presentation changes.
+Maintain consistent navigation, typography, Living Kingdom color architecture, spacing and accessible interactions across all pages. Preserve Scripture references, study content, the Twelve Pillars and Twelve Standards when making presentation changes.
 
 Study notes and reading progress are stored locally in the visitor's browser. Review the privacy page and verify inquiry delivery before accepting customer information.
 
@@ -113,4 +113,10 @@ The two Digital portfolio images are WebP copies of actual homepage screenshots 
 
 ### Far Above 5.1 — organized assets and branch imagery
 
-A shared color-matched atmospheric material system uses new optimized symbolic photographs, restrained light and glass effects, and heading-only dimensional overlays. The twelve paired pillar/standard nodes link to accessible details and illuminate related pathways. The three branch feature images are shared by the homepage and the relevant branch page; existing service illustrations and actual portfolio screenshots are preserved. Generated branch and header imagery is illustrative. Generated header imagery is illustrative and is not evidence of completed work.
+A shared color-matched atmospheric material system uses new optimized symbolic photographs, restrained light and glass effects, and heading-only dimensional overlays. The twelve paired pillar/standard nodes link to accessible details and illuminate related pathways. The three branch feature images are shared by the homepage and the relevant branch page; existing service illustrations and actual portfolio screenshots are preserved. Generated branch and header imagery is illustrative and is not evidence of completed work.
+
+### Living Kingdom — Far Above 6.0
+
+Digital uses the approved Global Connection — From Creation to Connection artwork; Restore uses From Barren to Flourishing. The images are conceptual representations of the divisions, not actual network coverage or completed projects. The same optimized WebP artwork appears in the homepage showcase, division headings and branch feature cards. The existing Life artwork, Bible studies, Twelve Pillars and Standards and actual portfolio screenshots remain unchanged. Shared branch design tokens, atmospheric backgrounds, lightweight transitions and reduced-motion styles coordinate the experience across content pages. Existing service illustrations remain in place until individual replacements have been approved.
+
+Release the candidate only after successful release checks, Lighthouse review and manual rendered inspection. Confirm the contact provider and inbox delivery separately; automated form tests intercept submissions and do not send real inquiries.
