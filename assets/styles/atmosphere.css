@@ -205,7 +205,7 @@
   text-indent:1.5em;line-height:1.8;overflow-wrap:break-word;
  }
  main :is(.section-heading,.journey-card,.service-tile,.resource-card,.planning-panel,.calc-card,.package,.faq-card,.stage,.subhero,.cta-band,form,.guide,.restore-explorer) p,
- main p:is(.eyebrow,.network-caption,.caption){text-indent:0}
+ main p:is(.eyebrow,.network-caption,.caption), main p:has(> .text-link:only-child){text-indent:0}
 }
 @media screen and (max-width:640px){
  :root{--flow-depth:2.5rem;--flow-strength:12%}
@@ -222,6 +222,12 @@
  main .section{animation:none!important}
 }
 
+@media screen and (max-width:760px) {
+  :root {
+    --digital-photo:url("../images/headers/hero-digital-mobile.webp");
+    --restore-photo:url("../images/headers/hero-restore-mobile.webp");
+  }
+}
 /* Far Above — Living Kingdom, shared release candidate.
    Approved Digital and Restore photography stays in focus; Life and pillars remain untouched. */
 @media screen {
