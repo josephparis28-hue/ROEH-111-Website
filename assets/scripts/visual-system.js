@@ -554,7 +554,7 @@
       );
       main
         .querySelectorAll(
-          '.world-scene,.resource-card,.journey-card,.service-tile,.planning-panel,.package,.price-preview-grid article,.value-grid article'
+          '.world-scene,.resource-card,.journey-card,.service-tile,.planning-panel,.package,.value-grid article'
         )
         .forEach((e) => observer.observe(e));
     }

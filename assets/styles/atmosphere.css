@@ -1,7 +1,5 @@
 /* ROEH 111 — Far Above 5.0: one color-matched architecture for all content pages. */
 :root {
-  --fa-gold: #c3a66e;
-  --fa-ivory: #faf7ef;
   --fa-space: clamp(2.75rem, 6vw, 5.5rem);
   --fa-base: #f4f7f5;
   --fa-mist: #e9f1ef;
@@ -169,7 +167,6 @@
       .journey-card,
       .service-tile,
       .resource-card,
-      .price-preview-grid article,
       .care-grid article,
       .value-grid article,
       .planning-panel,
@@ -187,7 +184,6 @@
     :is(
       .service-tile,
       .resource-card,
-      .price-preview-grid article,
       .care-grid article,
       .value-grid article,
       .planning-panel,
@@ -878,7 +874,7 @@
       .restore-explorer
     )
     p,
-  main p:is(.eyebrow, .network-caption, .caption),
+  main p:is(.eyebrow, .network-caption),
   main p:has(> .text-link:only-child) {
     text-indent: 0;
   }

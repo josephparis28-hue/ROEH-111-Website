@@ -319,7 +319,7 @@
 
 /* Arrival for card components, independent of the heading overlays. */
 @media (prefers-reduced-motion: no-preference) {
-  .world-arrived:is(.package, .value-grid article, .price-preview-grid article) {
+  .world-arrived:is(.package, .value-grid article) {
     animation: world-chapter 0.55s var(--ui-easing);
   }
 }

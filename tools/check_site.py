@@ -103,12 +103,15 @@ class Page(HTMLParser):
 
 
 pages = {path: Page(path) for path in ROOT.glob('*.html')}
+referenced_assets = set()
 for path, page in pages.items():
     for link in page.links:
         url = urlsplit(link)
         if url.scheme or url.netloc or url.path.startswith('/'):
             continue
         target = (path.parent / url.path).resolve() if url.path else path
+        if target.is_file() and target.is_relative_to(ROOT / 'assets'):
+            referenced_assets.add(target)
         if not target.is_file():
             errors.append(f'{path.name} — missing {link}')
         elif url.fragment and target in pages and url.fragment not in pages[target].ids:
@@ -117,8 +120,18 @@ for sheet in (ROOT / 'assets' / 'styles').rglob('*.css'):
     for match in re.finditer(r"url\(\s*['\"]?([^'\"\)]+)['\"]?\s*\)", sheet.read_text(encoding='utf-8')):
         link = match[1].strip()
         url = urlsplit(link)
-        if not url.scheme and not url.netloc and url.path and not url.path.startswith('/') and not (sheet.parent / url.path).is_file():
+        if url.scheme or url.netloc or not url.path or url.path.startswith('/'):
+            continue
+        target = (sheet.parent / url.path).resolve()
+        if not target.is_file():
             errors.append(f'{sheet.name} — missing asset {link}')
+        elif target.is_relative_to(ROOT / 'assets'):
+            referenced_assets.add(target)
+# This static site references deployed assets directly from HTML and CSS.
+# Review new dynamic asset loading before extending this check.
+for asset in (ROOT / 'assets').rglob('*'):
+    if asset.is_file() and asset.resolve() not in referenced_assets:
+        errors.append(f'Unreferenced site asset: {asset.relative_to(ROOT)}')
 # Ensure public pages use the organized asset paths, and no orphaned flat files remain.
 for path in ROOT.glob('*'):
     if path.suffix in {'.js', '.css'}:

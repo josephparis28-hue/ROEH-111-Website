@@ -156,12 +156,6 @@
 .guide p {
   margin: 0.5em 0;
 }
-.guide .next {
-  padding: 1em;
-  background: var(--navy);
-  color: white;
-  border-radius: 12px;
-}
 @media print {
   .guide details,
   .guide nav,
