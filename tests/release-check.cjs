@@ -39,6 +39,11 @@ async function checkShowcaseAlignment(browser) {
         await page.locator('.showcase-copy').evaluate(async (copy) => {
           await Promise.all(copy.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => {})));
         });
+        // Camera scale and crossfades are intentional transient transforms, not layout shifts.
+        // Measure settled geometry while retaining and checking the original motion layer.
+        await stage.locator('.stage-background').evaluateAll(async (images) => {
+          await Promise.all(images.flatMap((image) => image.getAnimations()).map((a) => a.finished.catch(() => {})));
+        });
         if (reducedMotion === 'no-preference' && kind !== 'life') {
           await stage.locator('.hero-motion').waitFor({ state: 'attached' });
         }
@@ -113,6 +118,9 @@ async function checkShowcaseAlignment(browser) {
             label + ': desktop action centers'
           );
         }
+        if (reducedMotion === 'reduce' || kind === 'life') {
+          assert(!layout.motion, label + ': unnecessary motion layer');
+        }
         if (layout.motion) {
           const g = layout.graphic;
           const motionHeight = Math.max(g.height, (g.width * 941) / 1672);
@@ -144,6 +152,15 @@ async function checkShowcaseAlignment(browser) {
           selectors: layout.selectors
         }));
         if (reducedMotion === 'reduce') {
+          await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+          if (layout.stage.height > height) {
+            await page.screenshot({
+              path: 'showcase-screenshots/' + kind + '-' + width + 'x' + height + '-top.jpg',
+              type: 'jpeg',
+              quality: 82,
+              animations: 'disabled'
+            });
+          }
           await stage.screenshot({
             path: 'showcase-screenshots/' + kind + '-' + width + 'x' + height + '.jpg',
             type: 'jpeg',
