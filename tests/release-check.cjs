@@ -73,6 +73,7 @@ async function checkShowcaseAlignment(browser) {
           return {
             stage: rect(el),
             graphic: rect(image),
+            graphicOverflow: getComputedStyle(image).overflow,
             copy: rect(el.querySelector('.showcase-copy')),
             label: q('.eyebrow'),
             heading: q('h2'),
@@ -110,6 +111,7 @@ async function checkShowcaseAlignment(browser) {
           near(button.width, layout.selectorButtons[0].width, label + ': equal selector widths');
         }
         if (stackedArt) {
+          assert.equal(layout.graphicOverflow, 'hidden', label + ': animation must stay inside the artwork frame');
           assert(layout.graphic.bottom <= layout.label.y + tolerance, label + ': image overlaps copy');
         }
         if (width <= 640) {

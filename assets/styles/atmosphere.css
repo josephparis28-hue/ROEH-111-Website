@@ -1005,6 +1005,7 @@
   .stage .stage-background {
     bottom: auto;
     height: var(--showcase-art-height);
+    overflow: hidden;
     background-size: cover;
     background-position: 72% top;
   }
