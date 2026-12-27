@@ -4,7 +4,11 @@
   if (!hero || !window.ResizeObserver || !window.IntersectionObserver) return;
   const home = hero.classList.contains('stage');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const phone = matchMedia('(max-width: 640px)');
+  const stacked = matchMedia(
+    home
+      ? '(max-width: 640px), (max-width: 1050px) and (orientation: portrait)'
+      : '(max-width: 640px)'
+  );
   const scene = () => (home ? hero.dataset.scene : document.body.dataset.branch);
   const routes = [
     'M922 708 C1140 586 844 593 1256 514 S702 409 1047 283',
@@ -79,7 +83,7 @@
     if (!layer) return;
     const width = hero.clientWidth,
       height = hero.clientHeight;
-    const small = phone.matches;
+    const small = stacked.matches;
     const h = small
       ? home
         ? Math.max(layer.parentElement.clientHeight, (width * 941) / 1672)
@@ -135,6 +139,6 @@
       attributeFilter: ['data-scene']
     });
   reduced.addEventListener('change', refresh);
-  phone.addEventListener('change', fit);
+  stacked.addEventListener('change', fit);
   document.addEventListener('visibilitychange', refresh);
 })();

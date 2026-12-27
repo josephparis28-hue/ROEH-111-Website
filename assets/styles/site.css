@@ -2809,6 +2809,7 @@ body[data-page='index']:has(.stage[data-scene='life']) .site-header {
 }
 .stage-background[data-background='life'] {
   background-image: var(--life-photo);
+  background-position: right center;
 }
 .stage[data-scene='digital'] [data-background='digital'],
 .stage[data-scene='restore'] [data-background='restore'],
@@ -3292,5 +3293,12 @@ body[data-page='index']:has(.stage[data-scene='life']) .site-header {
   }
   .stage .showcase-panel:not([hidden]) {
     justify-items: stretch;
+  }
+}
+
+@media screen and (min-width: 641px) and (max-width: 1050px) and (orientation: portrait) {
+  .stage .showcase-panel h2,
+  .stage .showcase-panel > p {
+    max-width: 100%;
   }
 }

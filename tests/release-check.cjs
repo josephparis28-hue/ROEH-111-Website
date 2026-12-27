@@ -13,14 +13,20 @@ async function checkShowcaseAlignment(browser) {
     [640, 800, 'reduce'],
     [641, 800, 'reduce'],
     [768, 1024, 'reduce'],
+    [1024, 1366, 'reduce'],
+    [1024, 768, 'reduce'],
+    [1050, 1200, 'reduce'],
+    [1051, 1200, 'reduce'],
     [1440, 900, 'reduce'],
     [390, 844, 'no-preference'],
+    [768, 1024, 'no-preference'],
     [1440, 900, 'no-preference']
   ];
   const tolerance = 2;
   const near = (actual, expected, label) =>
     assert(Math.abs(actual - expected) <= tolerance, label + ': ' + actual + ' vs ' + expected);
   for (const [width, height, reducedMotion] of cases) {
+    const stackedArt = width <= 640 || (width <= 1050 && height >= width);
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion });
     try {
       await page.goto('http://127.0.0.1:8080/index.html');
@@ -103,8 +109,10 @@ async function checkShowcaseAlignment(browser) {
           near(button.y, layout.selectorButtons[0].y, label + ': selector row');
           near(button.width, layout.selectorButtons[0].width, label + ': equal selector widths');
         }
-        if (width <= 640) {
+        if (stackedArt) {
           assert(layout.graphic.bottom <= layout.label.y + tolerance, label + ': image overlaps copy');
+        }
+        if (width <= 640) {
           assert(layout.secondary.y >= layout.primary.bottom - tolerance, label + ': mobile button overlap');
           near(layout.primary.x, layout.secondary.x, label + ': mobile button left edges');
           near(layout.primary.width, layout.secondary.width, label + ': mobile button widths');
@@ -127,8 +135,8 @@ async function checkShowcaseAlignment(browser) {
           const motionWidth = (motionHeight * 1672) / 941;
           near(layout.motion.width, motionWidth, label + ': artwork and animation width');
           near(layout.motion.height, motionHeight, label + ': artwork and animation height');
-          near(layout.motion.x, g.x + (g.width - motionWidth) * (width <= 640 ? 0.72 : 0.66), label + ': artwork and animation x');
-          near(layout.motion.y, g.y + (width <= 640 ? 0 : (g.height - motionHeight) / 2), label + ': artwork and animation y');
+          near(layout.motion.x, g.x + (g.width - motionWidth) * (stackedArt ? 0.72 : 0.66), label + ': artwork and animation x');
+          near(layout.motion.y, g.y + (stackedArt ? 0 : (g.height - motionHeight) / 2), label + ': artwork and animation y');
         }
         if (baseline) {
           for (const part of ['stage', 'graphic', 'copy', 'label', 'heading', 'description', 'actions', 'primary', 'secondary', 'selectors']) {

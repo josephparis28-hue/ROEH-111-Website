@@ -997,7 +997,8 @@
     border-top: 2px solid var(--living-line);
   }
 }
-@media screen and (max-width: 640px) {
+/* Portrait tablets use the same artwork-over-copy composition as phones. */
+@media screen and (max-width: 640px), screen and (max-width: 1050px) and (orientation: portrait) {
   .stage {
     --showcase-art-height: clamp(250px, 40svh, 350px);
   }
@@ -1019,6 +1020,17 @@
   .stage .showcase-panel {
     max-width: none;
   }
+}
+@media screen and (min-width: 641px) and (max-width: 1050px) and (orientation: portrait) {
+  .stage {
+    --showcase-art-height: clamp(320px, max(40svh, 50vw), 560px);
+  }
+  .stage.world-hero > .world-heading {
+    inset: 80px 5% auto;
+    height: clamp(158px, calc(var(--showcase-art-height) * 0.63), 240px);
+  }
+}
+@media screen and (max-width: 640px) {
   .subhero:is(.digital-hero, .restore-hero)::before {
     background-size: auto 340px;
     background-position: 72% top;
@@ -1224,7 +1236,6 @@
   }
 }
 @media screen and (max-width: 640px) {
-  .stage.world-hero .stage-backgrounds::after,
   .subhero.world-hero::after {
     background: linear-gradient(
       180deg,
@@ -1240,10 +1251,22 @@
     --text: 265px;
     --end: 335px;
   }
+}
+@media screen and (max-width: 640px), screen and (max-width: 1050px) and (orientation: portrait) {
   .stage {
     --clear: calc(var(--showcase-art-height) - 55px);
     --text: var(--showcase-art-height);
     --end: calc(var(--showcase-art-height) + 36px);
+  }
+  .stage.world-hero .stage-backgrounds::after {
+    background: linear-gradient(
+      180deg,
+      #031422aa,
+      transparent 85px,
+      transparent var(--clear),
+      color-mix(in srgb, var(--header-shade) 88%, transparent) var(--text),
+      var(--header-shade) var(--end)
+    );
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
