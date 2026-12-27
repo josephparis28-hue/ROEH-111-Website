@@ -14,7 +14,7 @@ BOOKS = dict(zip(
 ))
 SITE = 'https://josephparis28-hue.github.io/ROEH-111-Website/'
 REDIRECTS = {'studies.html', 'faq.html', 'resources.html', 'healing.html', 'faith.html', 'prosperity.html', 'work.html', 'authority.html', 'prophecy.html', 'baptism.html', 'tongues.html', 'kingdom.html', '404.html', 'renew.html'}
-ROLES = set('status group alert navigation presentation none img region search'.split())
+ROLES = set('status group alert navigation presentation none img region search list'.split())
 errors = []
 
 
