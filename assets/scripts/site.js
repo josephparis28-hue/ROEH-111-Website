@@ -361,7 +361,7 @@
     };
 
     const watchCalculator = (fields, output) => {
-      fields.filter(Boolean).forEach((element) => {
+      fields.forEach((element) => {
         element.addEventListener('input', () => {
           refreshEstimates();
           highlightEstimate(output);
@@ -610,7 +610,7 @@
         status.dataset.kind = 'success';
         status.textContent =
           'Your inquiry was accepted by Formspree. Thank you! We will review it once received.';
-      } catch (error) {
+      } catch {
         status.dataset.kind = 'error';
         status.textContent =
           'We couldn’t confirm delivery. Your details are still here. ' +
@@ -644,7 +644,7 @@
       await navigator.clipboard.writeText(preparedText.value);
       status.dataset.kind = 'success';
       status.textContent = 'Prepared message copied. It has NOT been sent.';
-    } catch (_) {
+    } catch {
       preparedText.focus();
       preparedText.select();
       status.dataset.kind = 'error';

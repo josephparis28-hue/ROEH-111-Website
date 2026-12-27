@@ -37,7 +37,6 @@
         '<path d="M52 82 196 48 350 91 207 125Z"/><path d="M52 82V245L207 291V125Z"/><path d="M207 125 350 91V250L207 291Z"/><path class="line" d="M73 117 184 149 M73 137 184 169 M73 176 184 209 M230 147 329 123 M230 170 329 146 M230 193 288 179 M73 228 184 261"/><circle cx="86" cy="100" r="3"/><circle cx="99" cy="103" r="3"/><circle cx="112" cy="106" r="3"/>',
       restore:
         '<path d="M58 162 197 58 340 162 340 286 58 286Z"/><path class="line" d="M39 175 197 43 358 175 M81 187H317 M155 286V224H230V286 M91 204H134V245H91Z M257 204H300V245H257Z M197 60V187 M49 300H349 M58 295V305 M340 295V305"/><path class="line" d="M112 132 195 73 282 132"/>',
-      life: '<path d="M175 48H225V128H306V177H225V311H175V177H94V128H175Z"/><path class="line" d="M185 57H215V138H296V167H215V301H185V167H104V138H185Z"/>',
       about:
         '<path d="M68 194 200 129 332 194 200 259Z"/><path d="M68 194V220L200 291V259Z"/><path d="M200 259 332 194V220L200 291Z"/><path d="M185 41H215V95H268V125H215V194H185V125H132V95H185Z"/>',
       pricing:
@@ -176,7 +175,7 @@
       const glow = make('radialGradient', { id: uid }, defs);
       make('stop', { offset: '0', 'stop-color': '#fff4ce', 'stop-opacity': '.8' }, glow);
       make('stop', { offset: '1', 'stop-color': '#527e85', 'stop-opacity': '0' }, glow);
-      const light = make(
+      make(
         'ellipse',
         { cx: 400, cy: 125, rx: 310, ry: 155, fill: 'url(#' + uid + ')' },
         svg
@@ -271,7 +270,7 @@
         }
       } else if (kind === 'restore') {
         const poly = (d, fill, zone = 1) => {
-          const panel = make(
+          make(
             'path',
             { d, fill, stroke: '#c3a66e', 'stroke-width': 1.5, 'data-zone': zone },
             art

@@ -14,8 +14,6 @@
     section.classList.add('fa-chapter');
     const heading = section.querySelector('h2');
     if (heading) heading.classList.add('fa-section-title');
-    const intro = section.querySelector('.section-heading');
-    if (intro) intro.classList.add('fa-intro');
   });
   const architecture = main.querySelector('.purpose-architecture');
   if (architecture) {
@@ -85,7 +83,5 @@
     },
     { threshold: 0, rootMargin: '0px 0px -10% 0px' }
   );
-  main
-    .querySelectorAll('.fa-section-title, .fa-chapter, .fa-intro, .living-network, .fa-kingdom-art')
-    .forEach((element) => observer.observe(element));
+  main.querySelectorAll('.fa-section-title').forEach((element) => observer.observe(element));
 })();
