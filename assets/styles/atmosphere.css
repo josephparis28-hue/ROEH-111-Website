@@ -998,13 +998,21 @@
   }
 }
 @media screen and (max-width: 640px) {
-  .stage-background:is([data-background='digital'], [data-background='restore']) {
-    background-size: auto 50%;
+  .stage {
+    --showcase-art-height: clamp(250px, 40svh, 350px);
+  }
+  .stage .stage-background {
+    bottom: auto;
+    height: var(--showcase-art-height);
+    background-size: cover;
     background-position: 72% top;
   }
-  .stage:is([data-scene='digital'], [data-scene='restore']) .stage-inner {
+  .stage .stage-background[data-background='life'] {
+    background-position: right top;
+  }
+  .stage .stage-inner {
     min-height: clamp(640px, 88svh, 760px);
-    padding-block: clamp(275px, 42svh, 360px) 22px;
+    padding-block: calc(var(--showcase-art-height) + 12px) 22px;
     gap: 28px;
   }
   .subhero:is(.digital-hero, .restore-hero)::before {
@@ -1228,10 +1236,10 @@
     --text: 265px;
     --end: 335px;
   }
-  .stage:is([data-scene='digital'], [data-scene='restore']) {
-    --clear: 30%;
-    --text: 46%;
-    --end: 50%;
+  .stage {
+    --clear: calc(var(--showcase-art-height) - 55px);
+    --text: var(--showcase-art-height);
+    --end: calc(var(--showcase-art-height) + 36px);
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {

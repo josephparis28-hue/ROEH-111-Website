@@ -132,6 +132,7 @@
         buttons.forEach((button, i) => {
           button.setAttribute('aria-pressed', String(i === index));
           panels[i].hidden = i !== index;
+          panels[i].toggleAttribute('inert', i !== index);
           panels[i].classList.remove('is-entering');
         });
         if (!prefersReducedMotion.matches) {

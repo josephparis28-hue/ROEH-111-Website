@@ -4,6 +4,158 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
 
+// Compare the actual rendered positions of every homepage showcase piece across scenes.
+async function checkShowcaseAlignment(browser) {
+  fs.mkdirSync('showcase-screenshots', { recursive: true });
+  const cases = [
+    [320, 568, 'reduce'],
+    [390, 844, 'reduce'],
+    [640, 800, 'reduce'],
+    [641, 800, 'reduce'],
+    [768, 1024, 'reduce'],
+    [1440, 900, 'reduce'],
+    [390, 844, 'no-preference'],
+    [1440, 900, 'no-preference']
+  ];
+  const tolerance = 2;
+  const near = (actual, expected, label) =>
+    assert(Math.abs(actual - expected) <= tolerance, label + ': ' + actual + ' vs ' + expected);
+  for (const [width, height, reducedMotion] of cases) {
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion });
+    try {
+      await page.goto('http://127.0.0.1:8080/index.html');
+      await page.evaluate(() => document.fonts.ready);
+      const stage = page.locator('.stage');
+      const buttons = stage.locator('.showcase-switcher button');
+      let baseline;
+      for (const [i, kind] of ['digital', 'restore', 'life'].entries()) {
+        await buttons.nth(i).click();
+        await page.waitForFunction(
+          (scene) =>
+            document.querySelector('.stage')?.dataset.scene === scene &&
+            document.querySelector('.stage .world-heading')?.dataset.worldScene === scene,
+          kind
+        );
+        await page.locator('.showcase-copy').evaluate(async (copy) => {
+          await Promise.all(copy.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => {})));
+        });
+        if (reducedMotion === 'no-preference' && kind !== 'life') {
+          await stage.locator('.hero-motion').waitFor({ state: 'attached' });
+        }
+        const layout = await stage.evaluate((el) => {
+          const stageBox = el.getBoundingClientRect();
+          const active = el.querySelector('.showcase-panel:not([hidden])');
+          const rect = (item) => {
+            const b = item.getBoundingClientRect();
+            return {
+              x: b.left - stageBox.left,
+              y: b.top - stageBox.top,
+              width: b.width,
+              height: b.height,
+              right: b.right - stageBox.left,
+              bottom: b.bottom - stageBox.top
+            };
+          };
+          const q = (sel) => rect(active.querySelector(sel));
+          const image = el.querySelector('[data-background="' + el.dataset.scene + '"]');
+          const motion = image.querySelector('.hero-motion');
+          return {
+            stage: rect(el),
+            graphic: rect(image),
+            copy: rect(el.querySelector('.showcase-copy')),
+            label: q('.eyebrow'),
+            heading: q('h2'),
+            description: q('p'),
+            actions: q('.stage-actions'),
+            primary: q('.stage-actions .button'),
+            secondary: q('.stage-actions a:last-child'),
+            selectors: rect(el.querySelector('.showcase-switcher')),
+            selectorButtons: [...el.querySelectorAll('.showcase-switcher button')].map(rect),
+            motion: motion && rect(motion),
+            hiddenSafe: [...el.querySelectorAll('.showcase-panel[hidden]')].every(
+              (panel) =>
+                panel.inert &&
+                (getComputedStyle(panel).visibility === 'hidden' ||
+                  getComputedStyle(panel).display === 'none')
+            ),
+            activeSafe: !active.inert && !active.hidden,
+            scrollWidth: document.documentElement.scrollWidth
+          };
+        });
+        const label = width + 'x' + height + ' ' + reducedMotion + ' ' + kind;
+        assert(layout.hiddenSafe && layout.activeSafe, label + ': inactive content must remain inaccessible');
+        assert(layout.scrollWidth <= width + tolerance, label + ': horizontal overflow');
+        for (const part of ['copy', 'label', 'heading', 'description', 'primary', 'secondary', 'selectors']) {
+          const box = layout[part];
+          assert(box.x >= -tolerance && box.right <= layout.stage.width + tolerance, label + ': ' + part + ' outside frame');
+          assert(box.y >= -tolerance && box.bottom <= layout.stage.height + tolerance, label + ': ' + part + ' outside stage');
+        }
+        assert(layout.heading.y >= layout.label.bottom - tolerance, label + ': label overlaps heading');
+        assert(layout.description.y >= layout.heading.bottom - tolerance, label + ': heading overlaps description');
+        assert(layout.actions.y >= layout.description.bottom - tolerance, label + ': description overlaps actions');
+        assert(layout.selectors.y >= layout.actions.bottom - tolerance, label + ': actions overlap selectors');
+        for (const button of layout.selectorButtons) {
+          near(button.y, layout.selectorButtons[0].y, label + ': selector row');
+          near(button.width, layout.selectorButtons[0].width, label + ': equal selector widths');
+        }
+        if (width <= 640) {
+          assert(layout.graphic.bottom <= layout.label.y + tolerance, label + ': image overlaps copy');
+          assert(layout.secondary.y >= layout.primary.bottom - tolerance, label + ': mobile button overlap');
+          near(layout.primary.x, layout.secondary.x, label + ': mobile button left edges');
+          near(layout.primary.width, layout.secondary.width, label + ': mobile button widths');
+          assert(layout.primary.height >= 44 && layout.secondary.height >= 44, label + ': mobile touch targets');
+        } else {
+          near(
+            layout.primary.y + layout.primary.height / 2,
+            layout.secondary.y + layout.secondary.height / 2,
+            label + ': desktop action centers'
+          );
+        }
+        if (layout.motion) {
+          const g = layout.graphic;
+          const motionHeight = Math.max(g.height, (g.width * 941) / 1672);
+          const motionWidth = (motionHeight * 1672) / 941;
+          near(layout.motion.width, motionWidth, label + ': artwork and animation width');
+          near(layout.motion.height, motionHeight, label + ': artwork and animation height');
+          near(layout.motion.x, g.x + (g.width - motionWidth) * (width <= 640 ? 0.72 : 0.66), label + ': artwork and animation x');
+          near(layout.motion.y, g.y + (width <= 640 ? 0 : (g.height - motionHeight) / 2), label + ': artwork and animation y');
+        }
+        if (baseline) {
+          for (const part of ['stage', 'graphic', 'copy', 'label', 'heading', 'description', 'actions', 'primary', 'secondary', 'selectors']) {
+            near(layout[part].x, baseline[part].x, label + ': ' + part + ' x');
+            near(layout[part].y, baseline[part].y, label + ': ' + part + ' y');
+          }
+          for (const part of ['stage', 'graphic', 'copy', 'actions', 'primary', 'secondary', 'selectors']) {
+            near(layout[part].width, baseline[part].width, label + ': ' + part + ' width');
+            near(layout[part].height, baseline[part].height, label + ': ' + part + ' height');
+          }
+        } else {
+          baseline = layout;
+        }
+        console.log('Showcase alignment PASS', label, JSON.stringify({
+          graphic: layout.graphic,
+          label: layout.label,
+          heading: layout.heading,
+          description: layout.description,
+          primary: layout.primary,
+          secondary: layout.secondary,
+          selectors: layout.selectors
+        }));
+        if (reducedMotion === 'reduce') {
+          await stage.screenshot({
+            path: 'showcase-screenshots/' + kind + '-' + width + 'x' + height + '.jpg',
+            type: 'jpeg',
+            quality: 82,
+            animations: 'disabled'
+          });
+        }
+      }
+    } finally {
+      await page.close();
+    }
+  }
+}
+
 execFileSync('python3', ['tools/check_site.py'], { stdio: 'inherit' });
 (async () => {
   const browser = await chromium.launch(
@@ -14,6 +166,7 @@ execFileSync('python3', ['tools/check_site.py'], { stdio: 'inherit' });
   const failures = [];
   fs.mkdirSync('preview-screenshots', { recursive: true });
   try {
+    await checkShowcaseAlignment(browser);
     for (const [width, reducedMotion] of [
       [320, 'reduce'],
       [390, 'reduce'],

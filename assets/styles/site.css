@@ -2498,6 +2498,10 @@ body[data-page='index']:has(.stage[data-scene='life']) .site-header {
   color: var(--accent);
   border-color: currentColor;
 }
+.showcase-switcher [aria-pressed='true'] {
+  box-shadow: inset 0 2px 0 currentColor;
+  font-weight: 700;
+}
 .stage :focus-visible,
 .site-header:not(.scrolled) :focus-visible {
   outline-color: #fbad45;
@@ -3222,10 +3226,15 @@ body[data-page='index']:has(.stage[data-scene='life']) .site-header {
   }
 }
 
-/* Shared homepage overlay geometry across Digital, Restore and Life. */
+/* All three homepage panels share the same four content tracks. */
+.stage .showcase-copy {
+  width: 100%;
+  max-width: 570px;
+  min-width: 0;
+}
 .stage .showcase-panel:not([hidden]) {
   display: grid;
-  grid-template-rows: auto auto auto auto auto;
+  grid-template-rows: repeat(4, auto);
   align-content: start;
   justify-items: start;
 }
@@ -3240,5 +3249,48 @@ body[data-page='index']:has(.stage[data-scene='life']) .site-header {
   margin-top: 0;
 }
 .stage .showcase-panel .stage-actions {
+  display: grid;
+  grid-template-columns: 11.5rem max-content;
   align-self: start;
+  width: max-content;
+  max-width: 100%;
+}
+
+/* Let the longest panel size each track without exposing inactive content.
+   Hidden panels also remain inert, including their links. */
+@media screen {
+  @supports (grid-template-rows: subgrid) {
+    .stage .showcase-copy {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: repeat(4, auto);
+    }
+    .stage .showcase-panel {
+      grid-area: 1 / 1 / span 4 / 2;
+      grid-template-rows: subgrid;
+      align-items: start;
+      justify-items: start;
+      min-width: 0;
+    }
+    .stage .showcase-panel:not([hidden]) {
+      grid-template-rows: subgrid;
+    }
+    .stage .showcase-panel[hidden] {
+      display: grid !important;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+}
+@media screen and (max-width: 640px) {
+  .stage .showcase-panel .stage-actions {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  .stage .showcase-panel {
+    justify-items: stretch;
+  }
+  .stage .showcase-panel:not([hidden]) {
+    justify-items: stretch;
+  }
 }

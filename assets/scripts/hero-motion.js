@@ -80,7 +80,11 @@
     const width = hero.clientWidth,
       height = hero.clientHeight;
     const small = phone.matches;
-    const h = small ? (home ? height / 2 : 340) : Math.max(height, (width * 941) / 1672);
+    const h = small
+      ? home
+        ? Math.max(layer.parentElement.clientHeight, (width * 941) / 1672)
+        : 340
+      : Math.max(height, (width * 941) / 1672);
     const w = (h * 1672) / 941;
     Object.assign(layer.style, {
       width: w + 'px',
