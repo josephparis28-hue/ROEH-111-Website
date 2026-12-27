@@ -1015,6 +1015,10 @@
     padding-block: calc(var(--showcase-art-height) + 12px) 22px;
     gap: 28px;
   }
+  .stage .showcase-copy,
+  .stage .showcase-panel {
+    max-width: none;
+  }
   .subhero:is(.digital-hero, .restore-hero)::before {
     background-size: auto 340px;
     background-position: 72% top;

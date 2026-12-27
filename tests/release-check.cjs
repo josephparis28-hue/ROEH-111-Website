@@ -103,6 +103,8 @@ async function checkShowcaseAlignment(browser) {
           assert(layout.secondary.y >= layout.primary.bottom - tolerance, label + ': mobile button overlap');
           near(layout.primary.x, layout.secondary.x, label + ': mobile button left edges');
           near(layout.primary.width, layout.secondary.width, label + ': mobile button widths');
+          near(layout.primary.x, layout.selectors.x, label + ': mobile control left edges');
+          near(layout.primary.right, layout.selectors.right, label + ': mobile control right edges');
           assert(layout.primary.height >= 44 && layout.secondary.height >= 44, label + ': mobile touch targets');
         } else {
           near(

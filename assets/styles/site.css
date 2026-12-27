@@ -3250,7 +3250,7 @@ body[data-page='index']:has(.stage[data-scene='life']) .site-header {
 }
 .stage .showcase-panel .stage-actions {
   display: grid;
-  grid-template-columns: 11.5rem max-content;
+  grid-template-columns: 13rem max-content;
   align-self: start;
   width: max-content;
   max-width: 100%;
