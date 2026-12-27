@@ -31,6 +31,53 @@ async function checkShowcaseAlignment(browser) {
     try {
       await page.goto('http://127.0.0.1:8080/index.html');
       await page.evaluate(() => document.fonts.ready);
+      const scripture = await page
+        .locator('section[aria-labelledby="kingdom-purpose"]')
+        .evaluate((section) => {
+          const row = section.querySelector('.kingdom-scripture-references');
+          const bounds = (element) => {
+            const { left, top, right, bottom } = element.getBoundingClientRect();
+            return { left, top, right, bottom };
+          };
+          return {
+            heading: bounds(section.querySelector('h2')),
+            row: bounds(row),
+            links: [...row.querySelectorAll('a')].map((link) => ({
+              ...bounds(link),
+              text: link.textContent.trim(),
+              href: link.href
+            })),
+            separators: [...row.querySelectorAll('.kingdom-scripture-separator')].map(
+              (separator) => getComputedStyle(separator).display
+            )
+          };
+        });
+      const scriptureLabel = width + 'x' + height + ': Scripture references';
+      assert.deepEqual(
+        scripture.links.map((link) => [link.text, link.href]),
+        [
+          ['Matthew 6:33 — NKJV', 'https://www.blueletterbible.org/nkjv/mat/6/33/'],
+          ['1 Corinthians 3:11 — NKJV', 'https://www.blueletterbible.org/nkjv/1co/3/11/'],
+          ['Ephesians 2:6 — NKJV', 'https://www.blueletterbible.org/nkjv/eph/2/6/']
+        ]
+      );
+      near(scripture.links[0].left, scripture.heading.left, scriptureLabel + ' heading alignment');
+      for (const [i, link] of scripture.links.entries()) {
+        assert(link.right <= scripture.row.right + tolerance, scriptureLabel + ' overflow');
+        if (width <= 820) {
+          near(link.left, scripture.heading.left, scriptureLabel + ' stacked left edges');
+          if (i > 0)
+            assert(link.top >= scripture.links[i - 1].bottom, scriptureLabel + ' stacked overlap');
+        } else {
+          near(link.top, scripture.links[0].top, scriptureLabel + ' inline alignment');
+          if (i > 0)
+            assert(link.left > scripture.links[i - 1].right, scriptureLabel + ' inline overlap');
+        }
+      }
+      assert(
+        scripture.separators.every((display) => (display === 'none') === (width <= 820)),
+        scriptureLabel + ' responsive separators'
+      );
       const stage = page.locator('.stage');
       const buttons = stage.locator('.showcase-switcher button');
       let baseline;
