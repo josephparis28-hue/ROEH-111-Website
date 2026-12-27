@@ -31,6 +31,7 @@
   // ---------------------------------------------------------------------------
   const menuToggle = $('.nav-toggle');
   const navigation = $('#primary-nav');
+  const moreMenu = $('.nav-more');
 
   const closeNavigation = () => {
     if (!navigation || !menuToggle) {
@@ -38,6 +39,7 @@
     }
 
     navigation.classList.remove('is-open');
+    if (moreMenu) moreMenu.open = false;
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Open menu');
     document.body.classList.remove('menu-open');
@@ -45,26 +47,21 @@
 
   if (menuToggle && navigation) {
     menuToggle.addEventListener('click', () => {
-      const isOpen = !navigation.classList.contains('is-open');
-
-      navigation.classList.toggle('is-open', isOpen);
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-      document.body.classList.toggle('menu-open', isOpen);
+      if (navigation.classList.contains('is-open')) {
+        closeNavigation();
+        return;
+      }
+      navigation.classList.add('is-open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.setAttribute('aria-label', 'Close menu');
+      document.body.classList.add('menu-open');
     });
 
     $$('a', navigation).forEach((link) => {
       link.addEventListener('click', closeNavigation);
     });
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && navigation.classList.contains('is-open')) {
-        closeNavigation();
-        menuToggle.focus();
-      }
-    });
-
-    document.addEventListener('click', (event) => {
+    const closeWhenOutside = (event) => {
       const open = navigation.classList.contains('is-open');
       const outsideMenu = !navigation.contains(event.target);
       const outsideToggle = !menuToggle.contains(event.target);
@@ -72,7 +69,9 @@
       if (open && outsideMenu && outsideToggle) {
         closeNavigation();
       }
-    });
+    };
+    document.addEventListener('click', closeWhenOutside);
+    document.addEventListener('focusin', closeWhenOutside);
 
     window.matchMedia('(min-width:1051px)').addEventListener('change', (event) => {
       if (event.matches) {
@@ -83,23 +82,30 @@
 
   // The More menu holds the same destination links as the footer.
   // Close it when clicking elsewhere, when leaving the page, or with Escape.
-  const moreMenu = $('.nav-more');
   if (moreMenu) {
-    document.addEventListener('click', (event) => {
+    const closeMoreWhenOutside = (event) => {
       if (!moreMenu.contains(event.target)) moreMenu.open = false;
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && moreMenu.open) {
-        moreMenu.open = false;
-        moreMenu.querySelector('summary')?.focus();
-      }
-    });
+    };
+    document.addEventListener('click', closeMoreWhenOutside);
+    document.addEventListener('focusin', closeMoreWhenOutside);
     $$('.nav-more-links a', moreMenu).forEach((link) => {
       link.addEventListener('click', () => {
         moreMenu.open = false;
       });
     });
   }
+
+  // Escape closes the innermost open disclosure first and restores visible focus.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (moreMenu?.open) {
+      moreMenu.open = false;
+      moreMenu.querySelector('summary')?.focus();
+    } else if (navigation?.classList.contains('is-open')) {
+      closeNavigation();
+      menuToggle?.focus();
+    }
+  });
 
   // Motion preference is used for short interactive feedback only.
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

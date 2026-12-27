@@ -257,6 +257,37 @@ execFileSync('python3', ['tools/check_site.py'], { stdio: 'inherit' });
             assert.equal(await page.locator('.resource-card>.world-scene').count(), 12);
           }
           if (file === 'index.html') {
+            // The nested More disclosure closes before its mobile parent.
+            const toggle = page.locator('.nav-toggle');
+            const more = page.locator('.nav-more');
+            const summary = more.locator('summary');
+            const mobile = width <= 1050;
+            assert.equal(await page.locator('.site-header .brand').getAttribute('aria-current'), 'page');
+            if (mobile) {
+              await toggle.click();
+              assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+            }
+            await summary.click();
+            assert.equal(await more.getAttribute('open'), '');
+            await page.keyboard.press('Escape');
+            assert.equal(await more.getAttribute('open'), null);
+            assert(await summary.evaluate((el) => el === document.activeElement));
+            if (mobile) {
+              assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+              await page.keyboard.press('Escape');
+              assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+              assert(await toggle.evaluate((el) => el === document.activeElement));
+              await toggle.click();
+              await summary.click();
+              await page.locator('.site-header .brand').focus();
+              assert.equal(await more.getAttribute('open'), null);
+              assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+              assert.equal(await page.locator('body').evaluate((el) => el.classList.contains('menu-open')), false);
+            } else {
+              await summary.click();
+              await page.locator('.primary-nav .nav-contact').focus();
+              assert.equal(await more.getAttribute('open'), null);
+            }
             const buttons = page.locator('.showcase-switcher button');
             assert.equal(await buttons.count(), 3);
             for (const [i, kind] of ['digital', 'restore', 'life'].entries()) {
@@ -269,6 +300,11 @@ execFileSync('python3', ['tools/check_site.py'], { stdio: 'inherit' });
               );
               assert.equal(await buttons.nth(i).getAttribute('aria-pressed'), 'true');
               assert.equal(await page.locator('.showcase-panel:not([hidden])').count(), 1);
+              assert.equal(
+                await page.locator('.site-header').evaluate((el) => getComputedStyle(el).getPropertyValue('--accent').trim()),
+                await page.locator('.stage').evaluate((el) => getComputedStyle(el).getPropertyValue('--accent').trim()),
+                'Header accent should follow the selected showcase division'
+              );
             }
             const bounds = await page.locator('.stage .world-object').evaluate((el) => {
               const b = el.getBBox();
@@ -374,6 +410,11 @@ execFileSync('python3', ['tools/check_site.py'], { stdio: 'inherit' });
             }
           }
           if (!redirects[file] && (await page.locator('#duration').count())) {
+            assert.equal(
+              await page.locator('.primary-nav > a[href="life.html"]').getAttribute('aria-current'),
+              'true',
+              'Study pages should identify Life as the current navigation section'
+            );
             assert.equal(await page.locator('.trail a').count(), 12);
             assert.equal(await page.locator('.guide article .reading').count(), 40);
             assert.equal(await page.locator('.guide article [data-save]').count(), 12);
